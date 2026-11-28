@@ -16,7 +16,7 @@
 <li><strong>発生</strong>：攻撃判定が出たフレームです。技の1コマ目を1Fと数えます。</li>
 <li><strong>無敵</strong>：食らい判定がないフレームです（打撃・飛び道具が当たらない）。分身や影など、本人とは別に出る部分の食らい判定も含めて見ています。投げに対する無敵は別の仕組みなので、この表には入れていません。</li>
 <li><sup>†</sup>は、攻撃判定が本人の体とは別に出る技（炎・竜巻・飛び道具・ビットなど）です。発生はその判定が出たフレームです。</li>
-<li>突進技・飛び道具は相手との距離で当たるまでの時間が変わります。発生と近くの相手に当たるフレームが3F以上違う技は、両方を載せています（「近くの相手」はキャラの中心どうしが40ドット離れた位置）。</li>
+<li><strong>計測の条件</strong>：相手と密着した位置（体が触れ合うところ）で出した値です。攻撃判定が出るフレームは、ほとんどの技で相手との距離によって変わりません。攻撃判定は出ていても密着した相手にまだ届かない技には、当たる判定が出るフレームを「密着でも当たるのは○Fから」と添えています。</li>
 <li><strong>MAX版</strong>は、体力が点滅している状態でパワーゲージがMAXのときに出る版です。体力点滅だけ、またはパワーMAXだけのときは通常版が出ます。</li>
 <li>コマンドは、計測でその技が出た入力です。技名とコマンドは外部のコマンド表（下の出典）と照合しました。</li>
 </ul>
@@ -42,7 +42,7 @@
 
 <h2>例外その1：近づくと出した瞬間につかむ技</h2>
 <p>大門の地獄極楽落とし、クラークのウルトラアルゼンチンバックブリーカー、バイスのネガティブゲイン、ゲーニッツのやみどうこくは、つかめる間合いで出すと<strong>出したフレームで相手をつかみます</strong>。MAX版も同じでした。離れた位置で出すと超必殺技にならず、同じボタンの通常技（ゲーニッツは63214＋Cの必殺技）が出ます。</p>
-<p>一方、ラルフの馬乗りバルカンパンチは出した瞬間にはつかまず、前に走って相手に届いたところでつかみにいく技です。届くまでの時間は距離で変わり、近くの相手（中心どうし40ドット）なら23F、100ドットなら30Fで当たります（2011年の表の発生23Fと同じ）。ガードもできます。［弱］は届く距離が短く、中心どうし220ドットでは届きませんでした（［強］は44Fで届きます）。無敵はありません。</p>
+<p>一方、ラルフの馬乗りバルカンパンチは出した瞬間にはつかまず、前に走って相手に届いたところでつかみにいく技です。届くまでの時間は距離で変わり、密着なら23F（キャラの中心どうしが40ドット離れていても同じ）、100ドットなら30Fで当たります（2011年の表の発生23Fと同じ）。ガードもできます。［弱］は届く距離が短く、中心どうし220ドットでは届きませんでした（［強］は44Fで届きます）。無敵はありません。</p>
 
 <h2>例外その2：ゲーニッツの超必殺技はいつでも出る</h2>
 <p>ゲーニッツの真八稚女・みずちとやみどうこくは、体力が減っていなくても、パワーゲージがなくても出ます。体力点滅中にパワーMAXで出すと、別の技の真八稚女・じっそうこく（MAX版）になります。</p>
@@ -102,8 +102,8 @@
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>版</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
 <tr><th scope="row" rowspan="2"><a href="frame/leona.html">レオナ</a></th><td rowspan="2">Vスラッシャー<br><span class="note">空中で2363214＋A/C</span></td><td>通常弱強</td><td class="num">14F</td><td>1〜13F</td><td class="j-good">○ 発生の直前まで無敵</td></tr>
 <tr><td>MAX弱強</td><td class="num">12F</td><td>1〜11F</td><td class="j-good">○ 発生の直前まで無敵</td></tr>
-<tr><th scope="row" rowspan="6"><a href="frame/ralf.html">ラルフ</a></th><td rowspan="2">馬乗りバルカンパンチ<br><span class="note">2363214＋B/D</span></td><td>通常弱強</td><td class="num">—<span class="note">（近くの相手に当たるのは23F。中心どうし100ドットでは30F）</span></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
-<tr><td>MAX弱強</td><td class="num">—<span class="note">（近くの相手に当たるのは23F。中心どうし100ドットでは30F）</span></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row" rowspan="6"><a href="frame/ralf.html">ラルフ</a></th><td rowspan="2">馬乗りバルカンパンチ<br><span class="note">2363214＋B/D</span></td><td>通常弱強</td><td class="num">23F<span class="note">（密着で出したとき。中心どうし100ドットでは30F）</span></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><td>MAX弱強</td><td class="num">23F<span class="note">（密着で出したとき。中心どうし100ドットでは30F）</span></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
 <tr><td rowspan="4">バリバリバルカンパンチ<br><span class="note">2363214＋A/C</span></td><td>通常弱</td><td class="num">18F</td><td>1〜14F</td><td class="j-gap">△ 発生の3F前に切れる</td></tr>
 <tr><td>通常強</td><td class="num">21F</td><td>1〜13F</td><td class="j-gap">△ 発生の7F前に切れる</td></tr>
 <tr><td>MAX弱</td><td class="num">18F</td><td>1〜14F</td><td class="j-gap">△ 発生の3F前に切れる</td></tr>
@@ -113,12 +113,12 @@
 </tbody></table></div>
 <h3>サイコソルジャーチーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>版</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
-<tr><th scope="row" rowspan="7">アテナ</th><td rowspan="4">シャイニングクリスタルビット<br><span class="note">463214＋A/C</span></td><td>通常弱</td><td class="num">7F<sup>†</sup><span class="note">（近くの相手に当たるのは18F）</span></td><td>1〜15F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
-<tr><td>通常強</td><td class="num">13F<sup>†</sup><span class="note">（近くの相手に当たるのは24F）</span></td><td>1〜11F</td><td class="j-gap">△ 発生の1F前に切れる</td></tr>
-<tr><td>MAX弱</td><td class="num">7F<sup>†</sup><span class="note">（近くの相手に当たるのは18F）</span></td><td>1〜15F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
-<tr><td>MAX強</td><td class="num">13F<sup>†</sup><span class="note">（近くの相手に当たるのは24F）</span></td><td>1〜14F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
-<tr><td rowspan="2">空中シャイニングクリスタルビット<br><span class="note">空中で463214＋A/C</span></td><td>通常弱強</td><td class="num">1F<sup>†</sup><span class="note">（近くの相手に当たるのは9〜12F）</span></td><td>1〜12F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
-<tr><td>MAX弱強</td><td class="num">1F<sup>†</sup><span class="note">（近くの相手に当たるのは9〜12F）</span></td><td>1〜12F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
+<tr><th scope="row" rowspan="7">アテナ</th><td rowspan="4">シャイニングクリスタルビット<br><span class="note">463214＋A/C</span></td><td>通常弱</td><td class="num">7F<sup>†</sup><span class="note">（密着でも当たるのは17Fから）</span></td><td>1〜15F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
+<tr><td>通常強</td><td class="num">13F<sup>†</sup><span class="note">（密着でも当たるのは23Fから）</span></td><td>1〜11F</td><td class="j-gap">△ 発生の1F前に切れる</td></tr>
+<tr><td>MAX弱</td><td class="num">7F<sup>†</sup><span class="note">（密着でも当たるのは17Fから）</span></td><td>1〜15F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
+<tr><td>MAX強</td><td class="num">13F<sup>†</sup><span class="note">（密着でも当たるのは23Fから）</span></td><td>1〜14F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
+<tr><td rowspan="2">空中シャイニングクリスタルビット<br><span class="note">空中で463214＋A/C</span></td><td>通常弱強</td><td class="num">1F<sup>†</sup><span class="note">（密着でも当たるのは10Fから）</span></td><td>1〜12F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
+<tr><td>MAX弱強</td><td class="num">1F<sup>†</sup><span class="note">（密着でも当たるのは10Fから）</span></td><td>1〜12F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
 <tr><td rowspan="1">クリスタルシュート<br><span class="note">ビット中に214＋A/C</span></td><td>通常・MAX</td><td class="num">32F<sup>†</sup><span class="note">（玉が飛び出す）</span></td><td>—</td><td>—</td></tr>
 <tr><th scope="row" rowspan="4">拳崇</th><td rowspan="2">神龍凄煌裂脚<br><span class="note">2363214＋B</span></td><td>通常</td><td class="num">23F</td><td>1〜17F</td><td class="j-gap">△ 発生の5F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">25F</td><td>1〜24F</td><td class="j-good">○ 発生の直前まで無敵</td></tr>
@@ -134,13 +134,13 @@
 <tr><td>MAX弱</td><td class="num">22F<sup>†</sup></td><td>1〜8F</td><td class="j-gap">△ 発生の13F前に切れる</td></tr>
 <tr><td>MAX強</td><td class="num">30F<sup>†</sup></td><td>1〜12F</td><td class="j-gap">△ 発生の17F前に切れる</td></tr>
 <tr><th scope="row" rowspan="4"><a href="frame/mai.html">舞</a></th><td rowspan="4">超必殺忍蜂<br><span class="note">2141236＋B/D</span></td><td>通常弱</td><td class="num">6F</td><td>1〜5F</td><td class="j-good">○ 発生の直前まで無敵</td></tr>
-<tr><td>通常強</td><td class="num">7F<span class="note">（近くの相手に当たるのは10F）</span></td><td>1〜12F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
+<tr><td>通常強</td><td class="num">7F<span class="note">（密着でも当たるのは10Fから）</span></td><td>1〜12F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
 <tr><td>MAX弱</td><td class="num">6F</td><td>1〜11F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
 <tr><td>MAX強</td><td class="num">6F</td><td>1〜14F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
 <tr><th scope="row" rowspan="4"><a href="frame/king.html">キング</a></th><td rowspan="4">イリュージョンダンス<br><span class="note">2363214＋B/D</span></td><td>通常弱</td><td class="num">17F</td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
-<tr><td>通常強</td><td class="num">24F<span class="note">（近くの相手に当たるのは29F）</span></td><td>1〜23F</td><td class="j-good">○ 発生の直前まで無敵</td></tr>
+<tr><td>通常強</td><td class="num">24F<span class="note">（密着でも当たるのは29Fから）</span></td><td>1〜23F</td><td class="j-good">○ 発生の直前まで無敵</td></tr>
 <tr><td>MAX弱</td><td class="num">17F</td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
-<tr><td>MAX強</td><td class="num">24F<span class="note">（近くの相手に当たるのは29F）</span></td><td>1〜23F</td><td class="j-good">○ 発生の直前まで無敵</td></tr>
+<tr><td>MAX強</td><td class="num">24F<span class="note">（密着でも当たるのは29Fから）</span></td><td>1〜23F</td><td class="j-good">○ 発生の直前まで無敵</td></tr>
 </tbody></table></div>
 <h3>キムチーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>版</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
@@ -197,7 +197,7 @@
 <h2>気になること</h2>
 <ul>
 <li>2011年のフレームデータと無敵の長さが違う技があります。チョイの真！超絶竜巻真空斬［強］は2011年の表では無敵1〜30F、このページでは1〜26Fです。Mr.ビッグのブラスターウェイブ MAX［強］は2011年の表では全身無敵1〜26F、このページでは1〜24Fです。舞の超必殺忍蜂 MAX［強］は2011年の表では出始めの無敵13F、このページでは1〜14Fです。</li>
-<li>ラルフの馬乗りバルカンパンチは、コマンド表では2141236＋B/Dとされていますが、2363214＋B/Dで出ました。2141236＋B/Dでは、近くの相手にスーパーアルゼンチンバックブリーカー（必殺技）が出ます。</li>
+<li>ラルフの馬乗りバルカンパンチは、コマンド表では2141236＋B/Dとされていますが、2363214＋B/Dで出ました。2141236＋B/Dでは、相手が近くにいるとスーパーアルゼンチンバックブリーカー（必殺技）が出ます。</li>
 <li>クラークのウルトラアルゼンチンバックブリーカーは、コマンド表ではA・Cのどちらでも出るとされていますが、今回の入力ではAでは出ず、Cだけで出ました。</li>
 </ul>
 
