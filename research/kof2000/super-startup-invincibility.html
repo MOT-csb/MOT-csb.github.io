@@ -18,7 +18,8 @@
 <li><strong>暗転中は数えません。</strong>暗転中は相手が止まっているので、相手が動けるフレームだけを数えています。<strong>暗転前</strong>は、技を出してから暗転が始まるまでに相手が動けるフレーム数です（0Fなら出した瞬間に暗転）。</li>
 <li><strong>無敵</strong>：食らい判定がないフレームです（打撃・飛び道具が当たらない）。技によっては、本人とは別の部品が本人の位置に食らい判定を出すことがあり、そこに当たると本人がやられます。この部品の食らい判定も「食らい判定あり」として数えています。投げに対する無敵は別の仕組みなので、この表には入れていません。</li>
 <li>暗転中にも本人が動く技があります（表の<sup>※</sup>）。その分は相手から見ると0Fなので、本人の動きより発生が早く見えます。</li>
-<li>攻撃判定が本人ではなく、飛び道具や本人から離れた部品に出る技には<sup>†</sup>を付けています。突進技・飛び道具は、相手との距離で当たるまでの時間が変わります。</li>
+<li>攻撃判定が本人ではなく、飛び道具や本人から離れた部品に出る技には<sup>†</sup>を付けています。</li>
+<li><strong>計測の条件</strong>：相手と密着した位置（体が触れ合うところ）で出した値です。発生は攻撃判定が出たフレームなので、ほとんどの技は相手との距離で変わりません。前に進んでから攻撃判定が出る技（真吾の外式・駆け鳳燐、麟の飛賊奥義 影向、アンディの斬影流星拳）だけは、密着で出したときの発生を載せていて、離れるほど遅くなります。攻撃判定が相手から離れたところに出るなどして、密着でも当たるのが3F以上あとになる技は、表に「密着でも当たるのは○Fから」と付けています。</li>
 <li>空中で出す超必殺技は、垂直ジャンプの上昇中に出した値です。</li>
 <li><strong>MAX版</strong>は、パワーゲージのストックが3つ（満タン）のときにAC同時押し（キック技はBD）で出ます。ストックを3つとも使います。ストックが2つ以下のときにACやBDで入力すると、ストックを1つ使う通常版が出ます。</li>
 <li>技名とコマンドは<a href="./move-list.html">KOF2000 技表</a>（出典の外部コマンド表2つ）によります。資料によってコマンドが違うものは、実際に出た入力を書いています（<a href="#kininaru">気になること</a>）。</li>
@@ -31,7 +32,7 @@
 <tr><td>K’</td><td>チェーンドライブ</td><td>MAX：12F／1〜21F</td></tr>
 <tr><td>マキシマ</td><td>バンカーバスター</td><td>通常弱：16F／1〜2F、16〜21F 通常強：26F／1〜2F、26〜31F</td></tr>
 <tr><td>真吾</td><td>バーニングSHINGO</td><td>MAX：12F／1〜45F</td></tr>
-<tr><td>麟</td><td>飛賊奥義 影向</td><td>通常弱強：28F／1〜6F、28F〜</td></tr>
+<tr><td>麟</td><td>飛賊奥義 影向</td><td>通常弱強：8F／1〜6F、8F〜</td></tr>
 <tr><td>アンディ</td><td>超裂破弾</td><td>MAX：15F／1〜18F</td></tr>
 <tr><td>ジョー</td><td>スクリューアッパー</td><td>MAX：9F／1〜18F</td></tr>
 <tr><td>マリー</td><td>M.ダイナマイトスウィング</td><td>通常弱：3F／1〜5F、36F〜 通常強：3F／1〜18F、35F〜 MAX：3F／1〜18F、35F〜</td></tr>
@@ -55,11 +56,11 @@
 <tr><td>ゼロ</td><td>獄鎖斬陣</td><td>通常弱強：5F／1〜10F</td></tr>
 <tr><td>ゼロ</td><td>白羅滅精</td><td>通常弱強：25F／1〜133F</td></tr>
 </tbody></table></div>
-<p>マキシマのバンカーバスター、麟の飛賊奥義 影向、ユリの飛燕鳳凰脚 通常弱は、出始めの無敵がいったん切れ、攻撃判定が出る少し前から再び無敵になる技です。出始めに重ねられた攻撃には負けますが、攻撃判定が出るところでは相手の攻撃が当たりません。</p>
+<p>マキシマのバンカーバスター、麟の飛賊奥義 影向、ユリの飛燕鳳凰脚 通常弱は、出始めの無敵がいったん切れ、攻撃判定が出るフレームから再び無敵になる技です。出始めに重ねられた攻撃には負けますが、攻撃判定が出るところでは相手の攻撃が当たりません。</p>
 
 <h2>発生の直前まで無敵の技</h2>
 <p>攻撃判定が出る1F前まで無敵で、攻撃判定と同時に食らい判定が出る技です。相手の攻撃と同時に出ると相打ちになる可能性があります。</p>
-<p>ラモン：エル・ディアブロ・アマリロ・ラモン（通常弱&nbsp;15F／1〜14F、147F〜 通常強&nbsp;17F／1〜16F、149F〜）　ヴァネッサ：クレイジーパンチャー（通常弱強&nbsp;10F／1〜9F MAX&nbsp;10F／1〜9F、30F〜）　紅丸：幻影ハリケーン（通常弱強&nbsp;16F／1〜15F、39F〜）　麟：飛賊奥義 乱舞・毒蛾（通常弱強&nbsp;7F／1〜6F MAX&nbsp;7F／1〜6F）　セス：双掌昇陽（通常弱強&nbsp;5F／1〜4F）　テリー：パワーゲイザー（MAX&nbsp;19F／1〜18F）　アンディ：超裂破弾（通常弱&nbsp;14F／1〜13F 通常強&nbsp;17F／1〜16F）　ジョー：爆裂ハリケーンタイガーカカト（通常弱&nbsp;3F／1〜2F 通常強&nbsp;3F／1〜2F、5〜7F）　マリー：M.スプラッシュローズ（通常弱強&nbsp;12F／1〜11F、20〜144F）　リョウ：龍虎乱舞（MAX&nbsp;16F／1〜15F）　ロバート：龍虎乱舞（通常弱&nbsp;19F／1〜18F 通常強&nbsp;21F／1〜20F MAX&nbsp;15F／1〜14F）　キング：サイレントフラッシュ（通常弱&nbsp;9F／1〜8F）　タクマ：龍虎乱舞（通常弱&nbsp;6F／1〜5F、138F〜）　レオナ：Vスラッシャー（通常弱&nbsp;3F／1〜2F 通常強&nbsp;3F／1〜2F、8〜47F MAX&nbsp;6F／1〜5F、11〜105F）　レオナ：リボルスパーク（通常強&nbsp;11F／1〜10F、19F〜）　ラルフ：バリバリバルカンパンチ（通常弱&nbsp;13F／1〜12F 通常強&nbsp;14F／1〜13F）　鎮：轟欄炎炮（通常弱&nbsp;7F／1〜6F 通常強&nbsp;9F／1〜8F MAX&nbsp;7F／1〜6F）　舞：超必殺忍蜂（通常弱&nbsp;6F／1〜5F 通常強&nbsp;8F／1〜7F）　ユリ：飛燕烈孔（通常弱強&nbsp;12F／1〜11F）　キム：鳳凰脚（通常弱強&nbsp;9F／1〜8F MAX&nbsp;9F／1〜8F）　チャン：鉄球大暴走（通常弱強&nbsp;19F／1〜18F）　チョイ：鳳凰脚（通常弱強&nbsp;3F／1〜2F MAX&nbsp;3F／1〜2F）　チョイ：真！超絶輪回転突刃（通常弱強&nbsp;6F／1〜5F）　ジョン：鳳凰天舞脚（通常弱強&nbsp;8F／1〜7F）　京：百八拾弐式（通常強&nbsp;21F／1〜20F）　庵：禁千弐百拾壱式・八稚女（通常弱強&nbsp;7F／1〜6F、110F〜 MAX&nbsp;7F／1〜6F、110F〜）</p>
+<p>ラモン：エル・ディアブロ・アマリロ・ラモン（通常弱&nbsp;15F／1〜14F、147F〜 通常強&nbsp;17F／1〜16F、149F〜）　ヴァネッサ：クレイジーパンチャー（通常弱強&nbsp;10F／1〜9F MAX&nbsp;10F／1〜9F、30F〜）　紅丸：幻影ハリケーン（通常弱強&nbsp;16F／1〜15F、39F〜）　麟：飛賊奥義 乱舞・毒蛾（通常弱強&nbsp;7F／1〜6F MAX&nbsp;7F／1〜6F）　セス：双掌昇陽（通常弱強&nbsp;5F／1〜4F）　テリー：パワーゲイザー（MAX&nbsp;19F／1〜18F）　アンディ：超裂破弾（通常弱&nbsp;14F／1〜13F 通常強&nbsp;17F／1〜16F）　アンディ：斬影流星拳（通常弱強&nbsp;7F／1〜6F）　ジョー：爆裂ハリケーンタイガーカカト（通常弱&nbsp;3F／1〜2F 通常強&nbsp;3F／1〜2F、5〜7F）　マリー：M.スプラッシュローズ（通常弱強&nbsp;12F／1〜11F、20〜144F）　リョウ：龍虎乱舞（MAX&nbsp;16F／1〜15F）　ロバート：龍虎乱舞（通常弱&nbsp;19F／1〜18F 通常強&nbsp;21F／1〜20F MAX&nbsp;15F／1〜14F）　キング：サイレントフラッシュ（通常弱&nbsp;9F／1〜8F）　タクマ：龍虎乱舞（通常弱&nbsp;6F／1〜5F、138F〜）　レオナ：Vスラッシャー（通常弱&nbsp;3F／1〜2F 通常強&nbsp;3F／1〜2F、8〜47F MAX&nbsp;6F／1〜5F、11〜105F）　レオナ：リボルスパーク（通常強&nbsp;11F／1〜10F、19F〜）　ラルフ：バリバリバルカンパンチ（通常弱&nbsp;13F／1〜12F 通常強&nbsp;14F／1〜13F）　鎮：轟欄炎炮（通常弱&nbsp;7F／1〜6F 通常強&nbsp;9F／1〜8F MAX&nbsp;7F／1〜6F）　舞：超必殺忍蜂（通常弱&nbsp;6F／1〜5F 通常強&nbsp;8F／1〜7F）　ユリ：飛燕烈孔（通常弱強&nbsp;12F／1〜11F）　キム：鳳凰脚（通常弱強&nbsp;9F／1〜8F MAX&nbsp;9F／1〜8F）　チャン：鉄球大暴走（通常弱強&nbsp;19F／1〜18F）　チョイ：鳳凰脚（通常弱強&nbsp;3F／1〜2F MAX&nbsp;3F／1〜2F）　チョイ：真！超絶輪回転突刃（通常弱強&nbsp;6F／1〜5F）　ジョン：鳳凰天舞脚（通常弱強&nbsp;8F／1〜7F）　京：百八拾弐式（通常強&nbsp;21F／1〜20F）　庵：禁千弐百拾壱式・八稚女（通常弱強&nbsp;7F／1〜6F、110F〜 MAX&nbsp;7F／1〜6F、110F〜）</p>
 
 <h2>例外その1：通常版とMAX版、弱と強で性質が違う技</h2>
 <ul>
@@ -73,7 +74,7 @@
 <h2 id="cm">例外その2：カウンターモード中の超必殺技</h2>
 <p>カウンターモード中は超必殺技を出してもストックが減らず、モードの残り時間が減り続けるだけです。このとき<strong>暗転がなくなり</strong>、技の最初に通常時とは別の動きが入ります。そのぶん、相手が動けるフレームで数えた発生は、通常時より遅くなる技がほとんどです（下の68技のうち45技は2〜12F遅く、中央値は6Fです。覇王翔吼拳、タクマの覇王至高拳、舞の水鳥の舞、包のサイコボールアタック MAXなど10技は26F以上遅くなります。逆に早くなる技はごくわずかです）。</p>
 <p>無敵の長さも変わり、<strong>通常時に発生直前・発生後まで無敵だった技の多くが、発生前に無敵が切れる</strong>ようになります（通常時に○◎だった36技のうち、カウンターモード中も○◎なのは18技）。マキシマのバンカーバスター、アテナのシャイニングクリスタルビット、ユリの飛燕鳳凰脚は◎から△に変わります。反対に、レオナのグレイトフルデッドは△から◎になります。テリーのパワーゲイザーでは、ストックが3つあってもカウンターモード中にACで入力するとこの同じ版が出ました。</p>
-<p class="legend">弱で出した値です（拳崇の神龍天舞脚・神龍凄煌裂脚はそれぞれのボタン）。発生は暗転がないので、技を出した1F目から数えています。</p>
+<p class="legend">弱で出した値です（拳崇の神龍天舞脚・神龍凄煌裂脚はそれぞれのボタン）。発生は暗転がないので、技を出した1F目から数えています。この表だけは、通常時とカウンターモード中を同じ条件で比べるため、キャラの中心どうし110ドット離れた位置で出した値です。前に進んでから攻撃判定が出る真吾の外式・駆け鳳燐、麟の飛賊奥義 影向、アンディの斬影流星拳は、密着で出すと通常時の発生がそれぞれ12F、8F、7Fになります（全キャラの表の値）。</p>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技（弱）</th><th>通常時：発生／無敵</th><th>カウンターモード中：発生／無敵</th><th>カウンターモード中の発生と無敵</th></tr></thead><tbody>
 <tr><td>K’</td><td>ヒートドライブ</td><td>18F／1〜7F、20〜22F</td><td>34F／1〜3F、36〜38F</td><td class="j-gap">△ 発生の30F前に切れる</td></tr>
 <tr><td>K’</td><td>チェーンドライブ</td><td>11F／1〜6F</td><td>15F／1〜4F</td><td class="j-gap">△ 発生の10F前に切れる</td></tr>
@@ -151,7 +152,7 @@
 <h2>似ているが別の話</h2>
 <ul>
 <li><strong>その場でつかむ超必殺技</strong>（マキシマ・リベンジャー、ウルトラアルゼンチンバックブリーカー、M.タイフーン、麟の飛賊奥義 毒手功）は、投げ間合いで出すと<strong>出した1F目に相手をつかみます</strong>。ラモンのタイガースピンだけは2F目につかみました。</li>
-<li><strong>前に進んでからつかむ超必殺技</strong>（馬乗りバルカンパンチ、ランニングスリー、合掌ひねり）は、近くの相手をつかむまでのフレームを載せています。間合いで早さが変わります。</li>
+<li><strong>前に進んでからつかむ超必殺技</strong>（馬乗りバルカンパンチ、ランニングスリー、合掌ひねり）は、密着の相手をつかむまでのフレームを載せています。離れるほど遅くなります。</li>
 <li>セスの胴取り七悶殺と香澄の心眼 葛落としは、相手の攻撃を受け止める技です。発生の代わりに受け止めが始まるフレームを書いています（どちらも暗転の直後の2F目から）。</li>
 <li>京の裏百八式・大蛇薙は、ボタンを押しっぱなしにしない出し方での値です。</li>
 <li>アテナのクリスタルシュート（シャイニングクリスタルビット中の追加入力）はまだ調べていません。</li>
@@ -159,7 +160,7 @@
 </ul>
 
 <h2>全キャラの表</h2>
-<p class="legend">暗転前・発生・無敵は、すべて相手が動けるフレームで数えています（カウンターモード中ではない通常時の値）。<sup>※</sup>は暗転中にも本人が動く技、<sup>†</sup>は攻撃判定が本人から離れたところに出る技。MAX版はAC（キック技はBD）同時押しで出した値です。「147F〜」のような書き方は、調べた範囲（160F前後まで）の終わりまで無敵が続いていたものです。</p>
+<p class="legend">暗転前・発生・無敵は、すべて相手が動けるフレームで数えています（カウンターモード中ではない通常時の値）。相手と密着した位置で出した値です。<sup>※</sup>は暗転中にも本人が動く技、<sup>†</sup>は攻撃判定が本人から離れたところに出る技。MAX版はAC（キック技はBD）同時押しで出した値です。「147F〜」のような書き方は、調べた範囲（160F前後まで）の終わりまで無敵が続いていたものです。</p>
 <h3>主人公チーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>版</th><th>暗転前</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
 <tr><th scope="row" rowspan="5">K’</th><td rowspan="2">ヒートドライブ<br><span class="note">236236＋AかC</span></td><td>通常弱</td><td class="num">1F</td><td class="num">18F</td><td>1〜7F、20〜22F</td><td class="j-gap">△ 発生の10F前に切れる</td></tr>
@@ -185,13 +186,13 @@
 <tr><td>通常強</td><td class="num">1F</td><td class="num">13F<sup>†</sup></td><td>1〜5F</td><td class="j-gap">△ 発生の7F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">10F<sup>†</sup></td><td>1〜5F</td><td class="j-gap">△ 発生の4F前に切れる</td></tr>
 <tr><td rowspan="1">幻影ハリケーン<br><span class="note">214214＋BかD</span></td><td>通常弱強</td><td class="num">2F</td><td class="num">16F<sup>†</sup></td><td>1〜15F、39F〜</td><td class="j-good">○ 発生直前まで</td></tr>
-<tr><th scope="row" rowspan="4">真吾</th><td rowspan="1">外式・駆け鳳燐<br><span class="note">236236＋AかC</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">13F</td><td>1〜2F</td><td class="j-gap">△ 発生の10F前に切れる</td></tr>
+<tr><th scope="row" rowspan="4">真吾</th><td rowspan="1">外式・駆け鳳燐<br><span class="note">236236＋AかC</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">12F<span class="note">（密着で出したとき。離れると遅くなる）</span></td><td>1〜2F</td><td class="j-gap">△ 発生の9F前に切れる</td></tr>
 <tr><td rowspan="3">バーニングSHINGO<br><span class="note">2141236＋AかC</span></td><td>通常弱</td><td class="num">1F</td><td class="num">14F</td><td>1〜8F</td><td class="j-gap">△ 発生の5F前に切れる</td></tr>
 <tr><td>通常強</td><td class="num">1F</td><td class="num">19F</td><td>1〜10F</td><td class="j-gap">△ 発生の8F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">12F</td><td>1〜45F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><th scope="row" rowspan="4">麟</th><td rowspan="2">飛賊奥義 乱舞・毒蛾<br><span class="note">2141236＋AかC</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">7F</td><td>1〜6F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">7F</td><td>1〜6F</td><td class="j-good">○ 発生直前まで</td></tr>
-<tr><td rowspan="1">飛賊奥義 影向<br><span class="note">(41236)×2＋BかD</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">28F</td><td>1〜6F、28F〜</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><td rowspan="1">飛賊奥義 影向<br><span class="note">(41236)×2＋BかD</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">8F<span class="note">（密着で出したとき。離れると遅くなる）</span></td><td>1〜6F、8F〜</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><td rowspan="1">飛賊奥義 毒手功<br><span class="note">近距離で222＋AC</span></td><td>MAX</td><td class="num">1F</td><td class="num">1F<span class="note">（つかみ）</span></td><td>—</td><td>—（つかみ技）</td></tr>
 <tr><th scope="row" rowspan="5">セス</th><td rowspan="2">胴取り七悶殺<br><span class="note">2363214＋AかC</span></td><td>通常弱強</td><td class="num">0F</td><td class="num">2F目から受け止め</td><td>1F<sup>※</sup></td><td>—（当て身技）</td></tr>
 <tr><td>MAX</td><td class="num">0F</td><td class="num">2F目から受け止め</td><td>1〜4F<sup>※</sup></td><td>—（当て身技）</td></tr>
@@ -209,7 +210,7 @@
 <tr><th scope="row" rowspan="4">アンディ</th><td rowspan="3">超裂破弾<br><span class="note">2141236＋BかD</span></td><td>通常弱</td><td class="num">1F</td><td class="num">14F</td><td>1〜13F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td>通常強</td><td class="num">1F</td><td class="num">17F</td><td>1〜16F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">15F</td><td>1〜18F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><td rowspan="1">斬影流星拳<br><span class="note">2141236＋AかC</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">10F</td><td>1〜6F<sup>※</sup></td><td class="j-gap">△ 発生の3F前に切れる</td></tr>
+<tr><td rowspan="1">斬影流星拳<br><span class="note">2141236＋AかC</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">7F<span class="note">（密着で出したとき。離れると遅くなる）</span></td><td>1〜6F<sup>※</sup></td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><th scope="row" rowspan="6">ジョー</th><td rowspan="3">スクリューアッパー<br><span class="note">236236＋AかC</span></td><td>通常弱</td><td class="num">1F</td><td class="num">9F<sup>†</sup></td><td>1〜7F<sup>※</sup></td><td class="j-gap">△ 発生の1F前に切れる</td></tr>
 <tr><td>通常強</td><td class="num">6F</td><td class="num">14F<sup>†</sup></td><td>7〜12F<sup>※</sup></td><td class="j-gap">△ 発生の1F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">9F<sup>†</sup></td><td>1〜18F<sup>※</sup></td><td class="j-best">◎ 発生後も無敵</td></tr>
@@ -238,9 +239,9 @@
 <tr><td>通常強</td><td class="num">1F</td><td class="num">21F</td><td>1〜20F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">15F</td><td>1〜14F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td rowspan="1">九頭龍閃<br><span class="note">236236＋BかD</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">7F</td><td>1〜11F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><th scope="row" rowspan="5">キング</th><td rowspan="3">イリュージョンダンス<br><span class="note">2363214＋BかD</span></td><td>通常弱</td><td class="num">1F</td><td class="num">21F</td><td>1〜37F、127〜133F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><td>通常強</td><td class="num">1F</td><td class="num">23F</td><td>1〜39F、129〜135F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><td>MAX</td><td class="num">1F</td><td class="num">23F</td><td>1〜39F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><th scope="row" rowspan="5">キング</th><td rowspan="3">イリュージョンダンス<br><span class="note">2363214＋BかD</span></td><td>通常弱</td><td class="num">1F</td><td class="num">21F<span class="note">（密着でも当たるのは25Fから）</span></td><td>1〜37F、127〜133F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><td>通常強</td><td class="num">1F</td><td class="num">23F<span class="note">（密着でも当たるのは27Fから）</span></td><td>1〜39F、129〜135F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><td>MAX</td><td class="num">1F</td><td class="num">23F<span class="note">（密着でも当たるのは26Fから）</span></td><td>1〜39F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><td rowspan="2">サイレントフラッシュ<br><span class="note">214214＋BかD</span></td><td>通常弱</td><td class="num">1F</td><td class="num">9F</td><td>1〜8F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td>通常強</td><td class="num">1F</td><td class="num">9F</td><td>1〜6F</td><td class="j-gap">△ 発生の2F前に切れる</td></tr>
 <tr><th scope="row" rowspan="6">タクマ</th><td rowspan="2">覇王至高拳<br><span class="note">641236＋AかC</span></td><td>通常弱</td><td class="num">1F</td><td class="num">14F<sup>†</sup></td><td>1〜3F</td><td class="j-gap">△ 発生の10F前に切れる</td></tr>
@@ -261,11 +262,11 @@
 <tr><th scope="row" rowspan="5">ラルフ</th><td rowspan="3">バリバリバルカンパンチ<br><span class="note">2363214＋AかC</span></td><td>通常弱</td><td class="num">1F</td><td class="num">13F</td><td>1〜12F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td>通常強</td><td class="num">1F</td><td class="num">14F</td><td>1〜13F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">14F</td><td>1〜25F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><td rowspan="1">馬乗りバルカンパンチ<br><span class="note">2141236＋BかD</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">—<span class="note">（近くの相手をつかむのは11F）</span></td><td>1〜7F、12F〜</td><td>—（つかみ技）</td></tr>
+<tr><td rowspan="1">馬乗りバルカンパンチ<br><span class="note">2141236＋BかD</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">—<span class="note">（密着の相手をつかむのは11F）</span></td><td>1〜7F、12F〜</td><td>—（つかみ技）</td></tr>
 <tr><td rowspan="1">ギャラクティカファントム<br><span class="note">236236＋AC</span></td><td>MAX</td><td class="num">1F</td><td class="num">80F</td><td>1〜34F</td><td class="j-gap">△ 発生の45F前に切れる</td></tr>
 <tr><th scope="row" rowspan="3">クラーク</th><td rowspan="2">ウルトラアルゼンチンバックブリーカー<br><span class="note">近距離で(63214)×2＋AかC</span></td><td>通常</td><td class="num">—</td><td class="num">1F<span class="note">（つかみ）</span></td><td>—</td><td>—（つかみ技）</td></tr>
 <tr><td>MAX</td><td class="num">—</td><td class="num">1F<span class="note">（つかみ）</span></td><td>—</td><td>—（つかみ技）</td></tr>
-<tr><td rowspan="1">ランニングスリー<br><span class="note">(41236)×2＋BかD</span></td><td>通常</td><td class="num">1F</td><td class="num">—<span class="note">（近くの相手をつかむのは12F）</span></td><td>1〜7F、13〜152F</td><td>—（つかみ技）</td></tr>
+<tr><td rowspan="1">ランニングスリー<br><span class="note">(41236)×2＋BかD</span></td><td>通常</td><td class="num">1F</td><td class="num">—<span class="note">（密着の相手をつかむのは12F）</span></td><td>1〜7F、13〜152F</td><td>—（つかみ技）</td></tr>
 <tr><th scope="row" rowspan="3">ウィップ</th><td rowspan="3">ソニックスローター“コード:KW”<br><span class="note">2141236＋AかC</span></td><td>通常弱</td><td class="num">1F</td><td class="num">6F</td><td>1〜9F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><td>通常強</td><td class="num">1F</td><td class="num">7F</td><td>1〜11F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">9F</td><td>1〜13F</td><td class="j-best">◎ 発生後も無敵</td></tr>
@@ -290,12 +291,12 @@
 <tr><th scope="row" rowspan="4">包</th><td rowspan="2">サイコボールアタック MAX<br><span class="note">214214＋AかC</span></td><td>通常弱強</td><td class="num">2F</td><td class="num">4F<sup>†</sup></td><td>1〜6F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><td>MAX</td><td class="num">2F</td><td class="num">4F<sup>†</sup></td><td>1〜10F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><td rowspan="1">サイコボールクラッシュ SP<br><span class="note">214214＋BかD</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">9F<sup>†</sup></td><td>1〜29F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><td rowspan="1">サイコボールアタック ⅡDX<br><span class="note">641236＋BD</span></td><td>MAX</td><td class="num">1F</td><td class="num">46F<sup>†</sup></td><td>1〜12F</td><td class="j-gap">△ 発生の33F前に切れる</td></tr>
+<tr><td rowspan="1">サイコボールアタック ⅡDX<br><span class="note">641236＋BD</span></td><td>MAX</td><td class="num">1F</td><td class="num">46F<sup>†</sup><span class="note">（密着でも当たるのは53Fから）</span></td><td>1〜12F</td><td class="j-gap">△ 発生の33F前に切れる</td></tr>
 </tbody></table></div>
 <h3>女性格闘家チーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>版</th><th>暗転前</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
 <tr><th scope="row" rowspan="7">舞</th><td rowspan="3">超必殺忍蜂<br><span class="note">2141236＋BかD</span></td><td>通常弱</td><td class="num">1F</td><td class="num">6F</td><td>1〜5F</td><td class="j-good">○ 発生直前まで</td></tr>
-<tr><td>通常強</td><td class="num">1F</td><td class="num">8F</td><td>1〜7F</td><td class="j-good">○ 発生直前まで</td></tr>
+<tr><td>通常強</td><td class="num">1F</td><td class="num">8F<span class="note">（密着でも当たるのは11Fから）</span></td><td>1〜7F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">7F</td><td>1〜7F</td><td class="j-best">◎ 発生時も無敵</td></tr>
 <tr><td rowspan="2">鳳凰の舞<br><span class="note">214214＋AかC</span></td><td>通常弱</td><td class="num">1F</td><td class="num">30F</td><td>1〜5F</td><td class="j-gap">△ 発生の24F前に切れる</td></tr>
 <tr><td>通常強</td><td class="num">1F</td><td class="num">30F</td><td>1〜7F</td><td class="j-gap">△ 発生の22F前に切れる</td></tr>
@@ -310,8 +311,8 @@
 <tr><td>通常強</td><td class="num">1F</td><td class="num">24F<sup>†</sup></td><td>1〜9F</td><td class="j-gap">△ 発生の14F前に切れる</td></tr>
 <tr><td rowspan="2">心眼 葛落とし<br><span class="note">2363214＋AかC</span></td><td>通常弱強</td><td class="num">0F</td><td class="num">2F目から受け止め</td><td>1F<sup>※</sup></td><td>—（当て身技）</td></tr>
 <tr><td>MAX</td><td class="num">0F</td><td class="num">2F目から受け止め</td><td>1F<sup>※</sup></td><td>—（当て身技）</td></tr>
-<tr><th scope="row" rowspan="2">雛子</th><td rowspan="2">合掌ひねり<br><span class="note">(41236)×2＋BかD</span></td><td>通常</td><td class="num">1F</td><td class="num">—<span class="note">（近くの相手をつかむのは32F）</span></td><td>1〜11F、32〜137F</td><td>—（つかみ技）</td></tr>
-<tr><td>MAX</td><td class="num">1F</td><td class="num">—<span class="note">（近くの相手をつかむのは32F）</span></td><td>1〜18F、32〜152F</td><td>—（つかみ技）</td></tr>
+<tr><th scope="row" rowspan="2">雛子</th><td rowspan="2">合掌ひねり<br><span class="note">(41236)×2＋BかD</span></td><td>通常</td><td class="num">1F</td><td class="num">—<span class="note">（密着の相手をつかむのは32F）</span></td><td>1〜11F、32〜137F</td><td>—（つかみ技）</td></tr>
+<tr><td>MAX</td><td class="num">1F</td><td class="num">—<span class="note">（密着の相手をつかむのは32F）</span></td><td>1〜18F、32〜152F</td><td>—（つかみ技）</td></tr>
 </tbody></table></div>
 <h3>キムチーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>版</th><th>暗転前</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
@@ -351,7 +352,7 @@
 <tr><td>MAX</td><td class="num">1F</td><td class="num">16F<sup>†</sup></td><td>1〜12F</td><td class="j-gap">△ 発生の3F前に切れる</td></tr>
 <tr><td rowspan="1">フリーズエクスキュージョン<br><span class="note">(63214)×2＋AC</span></td><td>MAX</td><td class="num">1F</td><td class="num">4F<sup>†</sup></td><td>1〜13F、28〜85F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><th scope="row" rowspan="2">ゼロ</th><td rowspan="1">獄鎖斬陣<br><span class="note">236236＋AかC</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">5F</td><td>1〜10F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><td rowspan="1">白羅滅精<br><span class="note">236236＋BかD</span></td><td>通常弱強</td><td class="num">12F</td><td class="num">25F<sup>†</sup></td><td>1〜133F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><td rowspan="1">白羅滅精<br><span class="note">236236＋BかD</span></td><td>通常弱強</td><td class="num">12F</td><td class="num">25F<sup>†</sup><span class="note">（密着でも当たるのは36Fから）</span></td><td>1〜133F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 </tbody></table></div>
 
 <h2 id="kininaru">気になること</h2>
