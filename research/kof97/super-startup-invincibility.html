@@ -18,7 +18,7 @@
 <li><strong>無敵</strong>：食らい判定がないフレームです（打撃・飛び道具が当たらない）。ちづるの影のように、本人とは別に出る部分でも、当たると本人がダメージを受ける食らい判定は含めています。投げに対する無敵は別の仕組みなので、この表には入れていません。</li>
 <li>暗転中にも本人が動く技があります（表の<sup>※</sup>）。その分は相手から見ると0Fなので、本人の動きより発生が早く見えます。</li>
 <li><sup>†</sup>は、攻撃判定が本人の体とは別に出る技（炎・竜巻・飛び道具・ビットなど）です。発生はその判定が出たフレームです。</li>
-<li><strong>計測の条件</strong>：相手と密着した位置（体が触れ合うところ）で出した値です。攻撃判定が出るフレームは、ほとんどの技で相手との距離によって変わりません。距離で変わるのは、前に進んで相手に届いたところで攻撃判定が出る技と、走ってからつかむ技です。攻撃判定は出ていても密着した相手にまだ届かない技には、当たる判定が出るフレームを「密着でも当たるのは○Fから」と添えています。</li>
+<li><strong>計測の条件</strong>：技が出る瞬間に相手と密着している位置（体が触れ合うところ）で出した値です。コマンドの途中で後ろに下がる分は、技が出る直前に詰め直しています。攻撃判定が出るフレームは、ほとんどの技で相手との距離によって変わりません。距離で変わるのは、前に進んで相手に届いたところで攻撃判定が出る技と、走ってからつかむ技です。攻撃判定は出ていても密着した相手にまだ届かない技には、当たる判定が出るフレームを「密着でも当たるのは○Fから」と添えています。</li>
 <li><strong>MAX版</strong>は、ADVANCEDモードでABC同時押しのMAX発動中に出した値です。EXTRAモードでは測っていません。</li>
 <li>コマンドは、計測でその技が出た入力です。技名とコマンドはサイトの<a href="move-list.html">技表</a>（外部のコマンド表からの引用）と照合しました。KOF'97も、必殺技・超必殺技はボタンを2F以上押さないと出ません（1Fだと通常技になります）。</li>
 </ul>
@@ -181,9 +181,9 @@
 <tr><th scope="row" rowspan="8">アテナ</th><td rowspan="3">シャイニングクリスタルビット<br><span class="note">463214＋P</span></td><td>通常弱</td><td class="num">1F</td><td class="num">3F<sup>†</sup><sup>※</sup></td><td>1〜2F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td>通常強</td><td class="num">1F</td><td class="num">3F<sup>†</sup></td><td>1〜9F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">3F<sup>†</sup></td><td>1〜11F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><td rowspan="3">空中シャイニングクリスタルビット<br><span class="note">空中で463214＋P</span></td><td>通常弱</td><td class="num">1F</td><td class="num">3F<sup>†</sup><sup>※</sup><span class="note">（密着でも当たるのは11Fから）</span></td><td>1〜2F</td><td class="j-good">○ 発生直前まで</td></tr>
-<tr><td>通常強</td><td class="num">1F</td><td class="num">3F<sup>†</sup><span class="note">（密着でも当たるのは11Fから）</span></td><td>1〜9F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><td>MAX</td><td class="num">1F</td><td class="num">3F<sup>†</sup><span class="note">（密着でも当たるのは11Fから）</span></td><td>1〜11F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><td rowspan="3">空中シャイニングクリスタルビット<br><span class="note">空中で463214＋P</span></td><td>通常弱</td><td class="num">1F</td><td class="num">3F<sup>†</sup><sup>※</sup><span class="note">（相手のそばで垂直ジャンプして出したとき、当たるのは11F）</span></td><td>1〜2F</td><td class="j-good">○ 発生直前まで</td></tr>
+<tr><td>通常強</td><td class="num">1F</td><td class="num">3F<sup>†</sup><span class="note">（相手のそばで垂直ジャンプして出したとき、当たるのは11F）</span></td><td>1〜9F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><td>MAX</td><td class="num">1F</td><td class="num">3F<sup>†</sup><span class="note">（相手のそばで垂直ジャンプして出したとき、当たるのは11F）</span></td><td>1〜11F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><td rowspan="2">フェニックスファングアロー<br><span class="note">空中で236236＋P</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">15F<sup>†</sup></td><td>1〜2F</td><td class="j-gap">△ 発生の12F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">15F<sup>†</sup></td><td>1〜2F</td><td class="j-gap">△ 発生の12F前に切れる</td></tr>
 <tr><th scope="row" rowspan="6">拳崇</th><td rowspan="2">神龍凄煌裂脚<br><span class="note">2363214＋B</span></td><td>通常</td><td class="num">1F</td><td class="num">14F</td><td>1〜8F</td><td class="j-gap">△ 発生の5F前に切れる</td></tr>
@@ -211,13 +211,13 @@
 <tr><td>通常強</td><td class="num">1F</td><td class="num">8F<span class="note">（密着でも当たるのは11Fから）</span></td><td>1〜7F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">7F</td><td>1〜6F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><td rowspan="3">鳳凰の舞<br><span class="note">214214＋P</span></td><td>通常弱</td><td class="num">1F</td><td class="num">30F<span class="note">（密着でも当たるのは34Fから）</span></td><td>1〜5F</td><td class="j-gap">△ 発生の24F前に切れる</td></tr>
-<tr><td>通常強</td><td class="num">1F</td><td class="num">30F<span class="note">（密着でも当たるのは36Fから）</span></td><td>1〜7F</td><td class="j-gap">△ 発生の22F前に切れる</td></tr>
+<tr><td>通常強</td><td class="num">1F</td><td class="num">30F<span class="note">（密着で出すと当たらない）</span></td><td>1〜7F</td><td class="j-gap">△ 発生の22F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">16F<span class="note">（密着でも当たるのは35Fから）</span></td><td>1〜8F</td><td class="j-gap">△ 発生の7F前に切れる</td></tr>
 <tr><td rowspan="2">水鳥の舞<br><span class="note">236236＋P</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">7F<sup>†</sup><sup>※</sup></td><td>1〜2F</td><td class="j-gap">△ 発生の4F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">7F<sup>†</sup><sup>※</sup></td><td>1〜2F、6〜9F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><th scope="row" rowspan="5">キング</th><td rowspan="3">イリュージョンダンス<br><span class="note">2363214＋K</span></td><td>通常弱</td><td class="num">1F</td><td class="num">24F<span class="note">（密着でも当たるのは29Fから）</span></td><td>1〜16F</td><td class="j-gap">△ 発生の7F前に切れる</td></tr>
-<tr><td>通常強</td><td class="num">1F</td><td class="num">29F<span class="note">（密着でも当たるのは34Fから）</span></td><td>1〜18F</td><td class="j-gap">△ 発生の10F前に切れる</td></tr>
-<tr><td>MAX</td><td class="num">1F</td><td class="num">24F<span class="note">（密着でも当たるのは28Fから）</span></td><td>1〜16F</td><td class="j-gap">△ 発生の7F前に切れる</td></tr>
+<tr><th scope="row" rowspan="5">キング</th><td rowspan="3">イリュージョンダンス<br><span class="note">2363214＋K</span></td><td>通常弱</td><td class="num">1F</td><td class="num">24F<span class="note">（密着でも当たるのは27Fから）</span></td><td>1〜16F</td><td class="j-gap">△ 発生の7F前に切れる</td></tr>
+<tr><td>通常強</td><td class="num">1F</td><td class="num">29F<span class="note">（密着でも当たるのは32Fから）</span></td><td>1〜18F</td><td class="j-gap">△ 発生の10F前に切れる</td></tr>
+<tr><td>MAX</td><td class="num">1F</td><td class="num">24F</td><td>1〜16F</td><td class="j-gap">△ 発生の7F前に切れる</td></tr>
 <tr><td rowspan="2">サイレントフラッシュ<br><span class="note">214214＋K</span></td><td>通常弱強</td><td class="num">1F</td><td class="num">12F</td><td>1〜9F</td><td class="j-gap">△ 発生の2F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">1F</td><td class="num">12F</td><td>1〜9F</td><td class="j-gap">△ 発生の2F前に切れる</td></tr>
 </tbody></table></div>
