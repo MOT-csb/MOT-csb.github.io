@@ -18,7 +18,7 @@
 <li><strong>無敵</strong>：食らい判定がないフレームです（打撃・飛び道具が当たらない）。投げに対する無敵は別の仕組みなので、この表には入れていません。紅丸の幻影ハリケーンのように、本人とは別の場所（分身など）に食らい判定が出る技は、その判定も「無敵ではない」として数えています。</li>
 <li>暗転中にも本人が動く技があります（表の<sup>※</sup>）。その分は相手から見ると0Fなので、本人の動きより発生が早く見えます。</li>
 <li><sup>†</sup>は、攻撃判定が本人の体とは別に出る技（炎・竜巻・飛び道具など）です。発生はその判定が出たフレームです。</li>
-<li><strong>計測の条件</strong>：相手と密着した位置（体が触れ合うところ）で出した値です。発生は攻撃判定が出たフレームなので、ほとんどの技は相手との距離で変わりません。前に進んでから攻撃判定が出るアンディの斬影流星拳だけは、密着で出したときの発生を載せていて、離れるほど遅くなります。攻撃判定が相手から離れたところに出るなどして、密着でも当たるのが3F以上あとになる技は、表に「密着でも当たるのは○Fから」と付けています。</li>
+<li><strong>計測の条件</strong>：技が出る瞬間に相手と密着している位置（体が触れ合うところ）で出した値です。コマンドの途中で後ろに下がる分は、技が出る直前に詰め直しています。発生は攻撃判定が出たフレームなので、ほとんどの技は相手との距離で変わりません。前に進んでから攻撃判定が出るアンディの斬影流星拳だけは、密着で出したときの発生を載せていて、離れるほど遅くなります。攻撃判定が相手から離れたところに出るなどして、密着でも当たるのが3F以上あとになる技は、表に「密着でも当たるのは○Fから」と付けています。</li>
 <li><strong>版</strong>：通常はMAX発動していないとき、MAXはMAX発動中にAC・BD同時押しで出した値です。MAX超必殺技はMAX発動中にしか出せない超必殺技、MAX2はMAX発動中で体力が少ないときに出せる技です。弱と強で同じ値の技は1行にしています。</li>
 <li>コマンドは、その技が出た入力です。KOF2002はボタンを1F押すだけで技が出ます。</li>
 </ul>
@@ -154,9 +154,9 @@
 </tbody></table></div>
 <h3>サイコソルジャーチーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>版</th><th>暗転前</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
-<tr><th scope="row" rowspan="4"><a href="frame/athena.html">アテナ</a></th><td rowspan="3">シャイニングクリスタルビット<br><span class="note">63214×2＋P／63214×2＋AC同時押し</span></td><td>通常弱</td><td class="num">2F</td><td class="num">3F<sup>†</sup><span class="note">（密着でも当たるのは13Fから）</span></td><td>1〜11F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><td>通常強</td><td class="num">2F</td><td class="num">3F<sup>†</sup><span class="note">（密着でも当たるのは13Fから）</span></td><td>1〜14F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><td>MAX</td><td class="num">2F</td><td class="num">3F<sup>†</sup><span class="note">（密着でも当たるのは13Fから）</span></td><td>1〜11F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><th scope="row" rowspan="4"><a href="frame/athena.html">アテナ</a></th><td rowspan="3">シャイニングクリスタルビット<br><span class="note">63214×2＋P／63214×2＋AC同時押し</span></td><td>通常弱</td><td class="num">2F</td><td class="num">3F<sup>†</sup></td><td>1〜11F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><td>通常強</td><td class="num">2F</td><td class="num">3F<sup>†</sup></td><td>1〜14F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><td>MAX</td><td class="num">2F</td><td class="num">3F<sup>†</sup></td><td>1〜11F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><td rowspan="1">サイキック9<br><span class="note">632146＋AC同時押し</span></td><td>MAX超必殺技</td><td class="num">5F</td><td class="num">8F</td><td>1〜7F、21〜34F</td><td class="j-good">○ 発生直前まで</td></tr>
 <tr><th scope="row" rowspan="4"><a href="frame/kensou.html">ケンスウ</a></th><td rowspan="1">神龍凄煌裂脚<br><span class="note">2363214＋K</span></td><td>通常</td><td class="num">2F</td><td class="num">14F</td><td>1〜10F</td><td class="j-gap">△ 発生の3F前に切れる</td></tr>
 <tr><td rowspan="1">神龍天舞脚<br><span class="note">2363214＋K</span></td><td>通常</td><td class="num">2F</td><td class="num">14F</td><td>1〜10F</td><td class="j-gap">△ 発生の3F前に切れる</td></tr>
@@ -227,7 +227,7 @@
 <tr><td rowspan="3">ノクターナルライツ<br><span class="note">236236＋P／236236＋AC同時押し</span></td><td>通常弱</td><td class="num">2F</td><td class="num">6F</td><td>1〜4F</td><td class="j-gap">△ 発生の1F前に切れる</td></tr>
 <tr><td>通常強</td><td class="num">2F</td><td class="num">8F</td><td>1〜4F</td><td class="j-gap">△ 発生の3F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">2F</td><td class="num">6F</td><td>1〜4F</td><td class="j-gap">△ 発生の1F前に切れる</td></tr>
-<tr><th scope="row" rowspan="6"><a href="frame/vice.html">バイス</a></th><td rowspan="3">ウィザリングサーフェス<br><span class="note">236236＋P／236236＋AC同時押し</span></td><td>通常弱</td><td class="num">2F</td><td class="num">—<span class="note">（密着の相手につかみが決まるのは14F）</span></td><td>1〜19F</td><td>—（つかみ技）</td></tr>
+<tr><th scope="row" rowspan="6"><a href="frame/vice.html">バイス</a></th><td rowspan="3">ウィザリングサーフェス<br><span class="note">236236＋P／236236＋AC同時押し</span></td><td>通常弱</td><td class="num">2F</td><td class="num">—<span class="note">（密着の相手につかみが決まるのは13F）</span></td><td>1〜19F</td><td>—（つかみ技）</td></tr>
 <tr><td>通常強</td><td class="num">2F</td><td class="num">—<span class="note">（密着の相手につかみが決まるのは26F）</span></td><td>1〜13F、26〜151F</td><td>—（つかみ技）</td></tr>
 <tr><td>MAX</td><td class="num">2F</td><td class="num">—<span class="note">（密着の相手につかみが決まるのは26F）</span></td><td>1〜22F、26〜151F</td><td>—（つかみ技）</td></tr>
 <tr><td rowspan="2">ネガティブゲイン<br><span class="note">63214×2＋K／63214×2＋BD同時押し</span></td><td>通常</td><td class="num">2F</td><td class="num">つかめる間合いなら出した瞬間につかむ<span class="note">（つかんでから暗転）</span></td><td>1〜2F<sup>※</sup></td><td>—（つかみ技）</td></tr>
