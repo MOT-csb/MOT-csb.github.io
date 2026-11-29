@@ -19,7 +19,7 @@
 <li><strong>無敵</strong>：食らい判定がないフレームです（打撃・飛び道具が当たらない）。技によっては、本人とは別の部品が本人の位置に食らい判定を出すことがあり、そこに当たると本人がやられます。この部品の食らい判定も「食らい判定あり」として数えています。投げに対する無敵は別の仕組みなので、この表には入れていません。</li>
 <li>暗転中にも本人が動く技があります（表の<sup>※</sup>）。その分は相手から見ると0Fなので、本人の動きより発生が早く見えます。</li>
 <li>突進技・飛び道具・つかみ技は、相手との距離で当たるまでの時間が変わります。飛び道具や地面から出る攻撃も、その攻撃判定が出たフレームを発生にしています。攻撃判定の出方が特殊で発生を決められない技は発生の欄を—にし、密着の相手に当たったフレームを参考に載せています。</li>
-<li><strong>計測の条件</strong>：相手と密着した位置（体が触れ合うところ）で出した値です。攻撃判定が出るフレームは、ほとんどの技で相手との距離によって変わりません。攻撃判定は出ていても密着した相手にまだ届かない技には、当たる判定が出るフレームを「密着でも当たるのは○Fから」と添えています。</li>
+<li><strong>計測の条件</strong>：技が出る瞬間に相手と密着している位置（体が触れ合うところ）で出した値です。コマンドの途中で後ろに下がる分は、技が出る直前に詰め直しています。攻撃判定が出るフレームは、ほとんどの技で相手との距離によって変わりません。攻撃判定は出ていても密着した相手にまだ届かない技には、当たる判定が出るフレームを「密着でも当たるのは○Fから」と添えています。</li>
 <li>空中で出す超必殺技は、垂直ジャンプの上昇中に出した値です。</li>
 <li>技名とコマンドは<a href="https://yyuio89.secret.jp/kof/99command1.html">外部サイトのKOF'99コマンド表</a>によります。</li>
 </ul>
@@ -217,7 +217,7 @@
 <tr><td>MAX</td><td class="num">4F</td><td class="num">18F</td><td>1〜21F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><td rowspan="2">神龍天舞脚<br><span class="note">2363214＋D</span></td><td>通常強</td><td class="num">3F</td><td class="num">16F</td><td>1〜10F</td><td class="j-gap">△ 発生の5F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">4F</td><td class="num">18F</td><td>1〜21F</td><td class="j-best">◎ 発生後も無敵</td></tr>
-<tr><th scope="row" rowspan="6">包</th><td rowspan="2">サイコボールアタック DX<br><span class="note">641236＋BかD</span></td><td>通常弱強</td><td class="num">7F</td><td class="num">66F<span class="note">（密着でも当たるのは72Fから）</span></td><td>8F<sup>※</sup></td><td class="j-gap">△ 発生の57F前に切れる</td></tr>
+<tr><th scope="row" rowspan="6">包</th><td rowspan="2">サイコボールアタック DX<br><span class="note">641236＋BかD</span></td><td>通常弱強</td><td class="num">7F</td><td class="num">66F<span class="note">（密着でも当たるのは70Fから）</span></td><td>8F<sup>※</sup></td><td class="j-gap">△ 発生の57F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">7F</td><td class="num">—</td><td>8F<sup>※</sup></td><td></td></tr>
 <tr><td rowspan="2">サイコボールアタック MAX<br><span class="note">214214＋AかC</span></td><td>通常弱強</td><td class="num">19F</td><td class="num">21F</td><td>18〜21F</td><td class="j-best">◎ 発生時も無敵</td></tr>
 <tr><td>MAX</td><td class="num">21F</td><td class="num">23F</td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
@@ -232,9 +232,9 @@
 </tbody></table></div>
 <h3>女性格闘家チーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>版</th><th>暗転前</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
-<tr><th scope="row" rowspan="5">キング</th><td rowspan="3">イリュージョンダンス<br><span class="note">2363214＋BかD</span></td><td>通常弱</td><td class="num">2F</td><td class="num">29F<span class="note">（密着でも当たるのは32Fから）</span></td><td>1〜8F</td><td class="j-gap">△ 発生の20F前に切れる</td></tr>
-<tr><td>通常強</td><td class="num">2F</td><td class="num">34F<span class="note">（密着でも当たるのは37Fから）</span></td><td>1〜8F、60〜63F</td><td class="j-gap">△ 発生の25F前に切れる</td></tr>
-<tr><td>MAX</td><td class="num">2F</td><td class="num">27F<span class="note">（密着でも当たるのは30Fから）</span></td><td>1〜15F、27〜29F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><th scope="row" rowspan="5">キング</th><td rowspan="3">イリュージョンダンス<br><span class="note">2363214＋BかD</span></td><td>通常弱</td><td class="num">2F</td><td class="num">29F</td><td>1〜8F</td><td class="j-gap">△ 発生の20F前に切れる</td></tr>
+<tr><td>通常強</td><td class="num">2F</td><td class="num">34F</td><td>1〜8F、60〜63F</td><td class="j-gap">△ 発生の25F前に切れる</td></tr>
+<tr><td>MAX</td><td class="num">2F</td><td class="num">27F</td><td>1〜15F、27〜29F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><td rowspan="2">サイレントフラッシュ<br><span class="note">214214＋BかD</span></td><td>通常弱強</td><td class="num">2F</td><td class="num">17F</td><td>1〜14F</td><td class="j-gap">△ 発生の2F前に切れる</td></tr>
 <tr><td>MAX</td><td class="num">3F</td><td class="num">17F</td><td>1〜19F</td><td class="j-best">◎ 発生後も無敵</td></tr>
 <tr><th scope="row" rowspan="6">香澄</th><td rowspan="3">超重ね当て<br><span class="note">236236＋AかC</span></td><td>通常弱</td><td class="num">11F</td><td class="num">15F</td><td>7〜12F<sup>※</sup></td><td class="j-gap">△ 発生の2F前に切れる</td></tr>
