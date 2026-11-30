@@ -1,35 +1,102 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOF'97の高速移動：出せない超必殺技のコマンドで前進が速くなる｜Come sono bravo?</title><meta name="description" content="超必殺技を出せない状況でコマンド入力＋レバー6＋ボタン押しっぱなしにすると前進が異様に速くなる。KOF'98では不可。ジョーでの応用。"><link rel="stylesheet" href="/assets/research.css"><style>.article table{width:100%;border-collapse:collapse}.article th,.article td{border:1px solid var(--line,#bbc);padding:8px 9px;vertical-align:top;text-align:left}.article th{background:var(--soft,#f0f2ef)}.article .scroll{max-width:100%;overflow-x:auto}.article .scroll table{min-width:420px}</style></head><body><header class="header"><div class="wrap topline"><a href="/" class="brand">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header><div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof97-top.html">KOF'97</a> / <a href="./index.html">研究アーカイブ</a></div></div><main class="main"><div class="wrap article"><h1>KOF'97の高速移動：出せない超必殺技のコマンドを入れると前進が速くなる</h1>
-<p>KOF'97では、超必殺技を出せない状況で「超必殺技のコマンド入力＋レバー6入れっぱなし＋超必殺技のボタン押しっぱなし」にすると、超必殺技の受付時間中は前進が異様に速くなるようです。2009年12月2日に、対戦動画のジョーが時折妙に速く前進しているのを見て確かめた現象です。KOF'98ではできないようです。</p>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOF'97の高速移動：出せない超必殺技のコマンドで歩きが2倍速になる｜Come sono bravo?</title><meta name="description" content="KOF'97では、超必殺技を出せない状態で超必殺技のコマンドを入れ、ボタンを押したまま歩くと、歩きの速さがちょうど2倍になります。続く時間、出し方、起きる仕組み、KOF'98で1Fしか続かない理由をまとめました。"><link rel="stylesheet" href="/assets/research.css">
+<style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.6em;vertical-align:top;text-align:left}.article th{background:var(--soft,#eff3f0)}.scroll{overflow-x:auto}.src{font-size:.9em}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h3{font-size:1.05em}</style></head>
+<body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof97-top.html">KOF'97</a> / <a href="./index.html">研究アーカイブ</a> / <b>高速移動：出せない超必殺技のコマンドで歩きが2倍速になる</b></div></div>
+<main class="main"><div class="wrap article">
+<h1>KOF'97の高速移動：出せない超必殺技のコマンドで歩きが2倍速になる</h1>
+<p class="lead">KOF'97では、超必殺技を出せない状態で超必殺技のコマンドを入れ、<strong>ボタンを押したまま歩く</strong>と、歩きの速さがちょうど2倍になります。続くのはコマンドの最初の↓から約26Fまでで、ボタンを離せばすぐ普通の速さに戻ります。</p>
 
-<h2>手順</h2>
-<ol>
-<li>超必殺技が出せない状況にする（ゲージがないなど）</li>
-<li>超必殺技のコマンドを入力する</li>
-<li>レバーを6に入れっぱなしにする</li>
-<li>超必殺技のボタンを押しっぱなしにする</li>
-<li>超必殺技の受付時間中は、前進が異様に速くなる</li>
+<h2>原則：1Fに2歩ぶん進む</h2>
+<p>速くなっている間は、1Fの間に歩きの移動が2回行われます。速さは「約2倍」ではなく、各キャラの歩きの速さのちょうど2倍です。前歩きだけでなく後ろ歩きでも同じです（ドットは画面上の位置の単位）。</p>
+<div class="scroll"><table>
+<thead><tr><th>キャラ・歩き</th><th>普通の速さ（1Fあたり）</th><th>速くなっている間</th></tr></thead>
+<tbody>
+<tr><td>庵 前歩き</td><td>約2.6ドット</td><td>約5.2ドット</td></tr>
+<tr><td>庵 後ろ歩き</td><td>約2.6ドット</td><td>約5.2ドット</td></tr>
+<tr><td>ジョー 前歩き</td><td>約2.8ドット</td><td>約5.6ドット</td></tr>
+</tbody></table></div>
+
+<h2>出し方</h2>
+<ol class="flow">
+<li>超必殺技を出せない状態にします（ADVANCEDでストックが0など）。</li>
+<li>何かの技の硬直中に超必殺技のコマンドを入れ、最後にAかCを押します。押したボタンは離しません。</li>
+<li>硬直が解けたら、ボタンを押したままレバーを前（または後ろ）に入れて歩きます。</li>
 </ol>
-
-<h2>例外：地上で立ったまま入力すると通常技が暴発する</h2>
-<p>地上で立った状態で入力すると通常技が暴発してしまうため、次のように狙うのが現実的です。</p>
 <ul>
-<li>ジャンプ中に入力する</li>
-<li>地上で何かの技を空振りしたり、ヒットかガードさせたりしている間に入力する</li>
+<li>補足：ボタンは、硬直が解ける6F以上前に押します。解ける直前の5F以内に押すと、硬直が解けたところで通常技が出てしまいます。立った状態からいきなり入力した場合も、押したボタンで通常技が出ます（2009年の記事でいう「暴発」）。硬直中に入れるのはこれを避けるためです。</li>
+<li>補足：コマンドの最後の方向とボタンは同時でなくてかまいません。例えば2363214と入れ終わってから前＋Cを押しても成立します。</li>
+<li>補足：屑風のように相手と左右が入れ替わる技の後は、入れ替わった後の向き（相手のいる方が前）でコマンドを入れます。</li>
 </ul>
 
-<h2>応用：ジョーの屈Aから</h2>
-<p>ジョーで屈Aをガードさせつつ、ノーキャンセルでスクリューアッパー［弱］を入れ込んで前進し、屈B始動の連続技や膝地獄を狙うのが強そうです。</p>
+<h2>起きる仕組み</h2>
+<ol class="flow">
+<li>歩いている間は、毎F「位置を歩きの速さぶん動かす」→「必殺技・超必殺技のコマンドが成立しているか調べる」の順に処理が進みます。</li>
+<li>超必殺技のコマンドが成立していると、今の状態（歩き）を戻り先として記録し、超必殺技の処理に移ります。</li>
+<li>超必殺技の処理は、まず出せるかどうかを調べます（ADVANCEDならストックやMAX発動）。出せないときは、そのFに成立したコマンドの印を消し、記録しておいた戻り先に戻ります。</li>
+<li>このとき、次のFを待たずに<strong>同じFの中で歩きの処理を最初からやり直します</strong>。やり直した歩きの処理が位置をもう一度動かすので、そのFは2歩ぶん進みます。2回目はコマンドの印が消えているため、超必殺技はもう調べられず、普通に歩いてFが終わります。</li>
+<li>次のFでは、コマンドの判定が入力の記録をもう一度読み直します。ボタンを押したままで、コマンドの最初の↓がまだ判定の範囲に残っていれば、また成立して1〜4が繰り返されます。</li>
+</ol>
+<p>超必殺技が出せる状態なら、成立した最初のFに超必殺技が出るので、この繰り返しは起きません。</p>
+
+<h2>続く時間：ボタンを押したまま、最初の↓から約26Fまで</h2>
+<p>超必殺技のコマンドの判定は、今のFを含む直近26F分のレバーとボタンの記録を、新しい方からさかのぼって調べます。最後のボタンだけは「今のFで押されているか」で判定します。</p>
+<div class="scroll"><table>
+<thead><tr><th>調べる順</th><th>2363214＋P（八稚女・爆裂ハリケーンタイガーカカトなど）</th><th>2141236＋P（八酒杯など）</th></tr></thead>
+<tbody>
+<tr><td>1（今のF）</td><td>ボタンが押されている</td><td>ボタンが押されている</td></tr>
+<tr><td>2</td><td>←だけ</td><td>→だけ</td></tr>
+<tr><td>3</td><td>↓を含む方向（ボタンなし）</td><td>↓を含む方向（ボタンなし）</td></tr>
+<tr><td>4</td><td>→を含む方向（ボタンなし）</td><td>←を含む方向（ボタンなし）</td></tr>
+<tr><td>5</td><td>↓だけ</td><td>↓だけ</td></tr>
+</tbody></table></div>
+<p>そのため、ボタンを押し続けている限り、最初の↓が26Fの範囲から外れるまで毎Fコマンドが成立し直します。ボタンを離すとその次のFから成立しなくなります。速く歩ける長さは「最初の↓を入れてから硬直が解けるまでに使った時間」の残りで決まり、コマンドを素早く入れるほど長くなります。</p>
+<div class="scroll"><table>
+<thead><tr><th>状況</th><th>ボタンを押したタイミング</th><th>2倍速で歩けたF数</th></tr></thead>
+<tbody>
+<tr><td rowspan="5">庵 遠距離立ちD空振りの硬直中に2141236＋C（1方向2Fずつ）、前歩き</td><td>硬直が解ける12F前</td><td>4F</td></tr>
+<tr><td>8F前</td><td>8F</td></tr>
+<tr><td>7F前</td><td>9F</td></tr>
+<tr><td>6F前</td><td>10F</td></tr>
+<tr><td>5F前</td><td>なし（遠Cが出る）</td></tr>
+<tr><td>ジョー 遠距離立ちD空振りの硬直中に2363214＋C（1方向1Fずつ）、前歩き</td><td>6F前</td><td>14F（普通より約39ドット多く進む）</td></tr>
+</tbody></table></div>
+<p>補足：歩き出した最初の1Fは普通の速さで、2F目から2倍になります。</p>
+
+<h2>実戦での使い道</h2>
+<p>庵の屑風の後に使うと、相手に近づく時間を短くできます。づねさんは、この現象を次のように紹介しています（X、2017/11/4、引用）。</p>
+<blockquote>「超必を出せない状態で『硬直中に先行入力＋ボタン押しっぱで超必を出そうとする』と、歩きが速くなる」<br>「庵にとっては非常に有用！」</blockquote>
+<p>投稿の動画では、屑風の後に普通に歩く場合、この方法で歩く場合、この方法を使った連続技の順に見せています。</p>
+<p>2009年の記事では、ジョーでの応用を次のように書いています。</p>
+<blockquote>「ジョーで屈みＡをガードさせつつノーキャン弱スクリュー入れ込みで前進しつつ屈みＢ始動連続技を狙ったり、膝地獄を狙ったりするのが強そうですね。」</blockquote>
+<p>同じ記事のコメント欄では、yas.さんが「庵の屑風A級で有名なﾃｸ(ﾊﾞｸﾞ?w)ですよね」と指摘しています。</p>
+
+<h2>例外その1：ボタンを離すと元に戻る</h2>
+<p>途中でボタンを離すと、次のFから普通の速さに戻ります。もう一度ボタンを押しても速さは戻らず、そのボタンの通常技が出ます。もう一度速く歩くには、コマンドから入れ直す必要があります。</p>
+
+<h2>例外その2：KOF'98では1Fしか速くならない</h2>
+<p>KOF'98でも、出せない超必殺技のコマンドが成立すると、同じように同じFの中で歩きをやり直し、そのFだけは2歩ぶん進みます。ただしKOF'98は、超必殺技を出せなかったときにレバーとボタンの記録を消します。次のFにはコマンドが成立しないので、速く歩けるのは1Fだけです。2009年の記事の「98ではできないようです」はこのためです。</p>
 
 <h2>似ているが別の話</h2>
-<p>コメント欄で、庵の「屑風A級」で有名なテクニックではないか、と指摘されています。返信では、いわれてみればそんな連続技があった、対戦でも使えるのは面白い、と書かれています。KOF'97のコマンドの省略は<a href="./command-shortcuts-joe-2015.html">ジョーのコマンド短縮</a>にあります。</p>
+<ul>
+<li><strong>KOF'98 キムのスライド覇気脚：</strong>ストックがないときの覇気キャンは、覇気脚を出す前の状態（走り）に戻ります。「出せなかったら記録しておいた状態に戻る」という点は同じですが、滑る理由は走りの残り時間です（<a href="../kof98/kim-slide-hakikyaku.html">スライド覇気脚の出し方と滑る仕組み</a>）。</li>
+<li><strong>コマンドの省略：</strong>KOF'97でどこまでコマンドを省略できるかは<a href="./command-shortcuts-joe-2015.html">ジョーのコマンド短縮</a>にあります。</li>
+</ul>
 
 <h2>気になること</h2>
 <ul>
-<li>受付時間は何Fで、前進はどれくらい速くなるのか。</li>
-<li>ゲーメストかネオジオフリークで見たことがあったような、なかったような、と書かれています。</li>
+<li>2009年の記事では、この現象をゲーメストかネオジオフリークで見たことがあったような、なかったような、と書いています。</li>
+<li>EXTRAモードで超必殺技を出せないとき（ゲージが最大でなく、体力も多いとき）も、超必殺技の処理は同じように「出せないので戻る」に進みます。ただし、EXTRAでの歩きの速さはまだ測っていません。</li>
+<li>2020年の返信では「八稚女コマンド入れながら高速歩きとかもあった気がしますね」と書いています。どの作品の話かは書かれていません。</li>
 </ul>
 
-<h2>出典</h2><ul>
+<details class="more"><summary>出典・関連ページ</summary>
+<ul class="src">
 <li><a href="https://comesonobravo.hatenadiary.org/entry/2009/12/02/224154">2009/12/02：97：高速移動</a>（MOT旧ブログ。12/3・12/5のコメントを含む）</li>
+<li>づねさん（@Dune_KOF）のX投稿（2017/11/4、動画つき）</li>
+<li><a href="https://x.com/mot_csb/status/1311851672117768193">2020/10/02：MOTの返信</a>（X）</li>
+<li><a href="./move-list.html">KOF'97 技表</a>（超必殺技のコマンド）</li>
 </ul>
-<hr><p><a href="./index.html">KOF'97研究アーカイブ</a> ／ <a href="/kof97-top.html">KOF'97旧攻略トップ</a> ／ <a href="/kof-kininaru.html#kof97">気になること</a></p></div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
+</details>
+</div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
