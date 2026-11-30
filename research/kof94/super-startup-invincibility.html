@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>KOF&#x27;94 超必殺技の発生と無敵時間（全キャラ）｜Come sono bravo?</title>
+<meta name="description" content="KOF&#x27;94の全24キャラの超必殺技について、発生フレームと無敵時間を一覧にしました。発生のフレームでも無敵なのは拳崇の神龍天舞脚、アンディの超裂破弾、キングのイリュージョンダンスの3つです。">
+<link rel="stylesheet" href="/assets/research.css">
+<style>.article{max-width:960px}.article table{width:100%;border-collapse:collapse}.article th,.article td{border:1px solid var(--line,#ccd);padding:6px 8px;overflow-wrap:anywhere;vertical-align:top;text-align:left}.article thead th{background:var(--soft,#eaf0ed)}.article td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}.article h2{margin-top:2rem}.article h3{margin-top:1.4rem}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}.lead{font-size:1.05em}.vt{display:inline-block;font-size:.85em;line-height:1.45;padding:0 6px;margin-left:4px;border:1px solid var(--line,#ccd);border-radius:4px;font-weight:600;white-space:nowrap}.legend{font-size:.92em;color:var(--sub,#555)}.src li{font-size:.92em}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h2{font-size:1.15em;margin-top:1.2rem}details.more h3{font-size:1.05em}figure{margin:14px 0}figure img{max-width:100%;height:auto;border:1px solid var(--line,#ccd)}figcaption{font-size:.9em;color:var(--sub,#555)}@media(max-width:700px){.article table{display:block;overflow-x:auto;font-size:13px;min-width:0;max-width:100%}.article th,.article td{min-width:72px}}.note{font-weight:400;font-size:.88em;color:var(--sub,#555)}.j-best{font-weight:700;color:#0a6b3d}.j-good{color:#245e47}.j-gap{color:#8a5a00}.j-none{color:#a33}.tw{overflow-x:auto}</style>
+</head><body>
+<header class="header"><div class="wrap topline"><a href="/" class="brand">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof94-top.html">KOF'94</a> / <a href="/research/kof94/index.html">研究アーカイブ</a> / <b>超必殺技の発生と無敵時間</b></div></div>
+<main class="main"><div class="wrap article">
+<h1>KOF&#x27;94 超必殺技の発生と無敵時間（全キャラ）</h1>
+<p class="lead">KOF'94で、攻撃判定が出るフレームでもまだ無敵が続く超必殺技は、拳崇の神龍天舞脚・アンディの超裂破弾・キングのイリュージョンダンスの3つです。ラルフ・ヘビィ・D!・チャンの超必殺技は発生の直前まで無敵で、残りの半分以上は無敵がないか、発生より前に無敵が切れます。</p>
+
+<h2>数え方</h2>
+<ul>
+<li><b>発生</b>：攻撃判定が出たフレームです。技の1コマ目を1Fと数えます。</li>
+<li><b>無敵</b>：食らい判定がないフレームです（打撃・飛び道具が当たらない）。食らい判定は複数の部品に分かれているので、全部の部品がなくなっているフレームだけを無敵としています。投げに対する無敵は別の仕組みなので、この表には入れていません。無敵は、相手に当たらない状態で最後まで出しきったときの値です。</li>
+<li><sup>†</sup> は、攻撃判定がキャラの体とは別に出る技（炎・稲妻・竜巻・ビットなど）です。この種類の攻撃判定は、できたフレームにはまだ当たらず、次のフレームから当たるようになります。発生は当たるようになったフレームで書いています。</li>
+<li>突進技・飛び道具は、相手との距離で当たるまでの時間が変わります。発生と近くの相手に当たるフレームが3F以上違う技は、両方を載せています。「近くの相手」は、キャラの中心どうしが40ドット離れた位置です。技を出す直前に、この距離に置き直してから測っています。</li>
+<li>コマンドはサイトの<a href="move-list.html">技表</a>（外部のコマンド表からの引用）のものです。</li>
+</ul>
+<p class="legend">発生と無敵の関係：◎＝発生のフレームでも無敵、○＝発生の直前まで無敵、△＝発生より前に無敵が切れる、×＝無敵なし。</p>
+
+<h2>超必殺技が出る条件</h2>
+<p>KOF'94の超必殺技は、パワーゲージがMAXのときか、体力が少ないとき（最大の約3割以下）に出せます。弱・強の区別はなく、1つのキャラに1つずつです。パワーMAXで出したときと体力が少ないときに出したときを測り、発生と当たるフレームは全キャラで同じでした。</p>
+<p>レバーは1方向2Fずつの入力で、ほとんどの超必殺技が出ました。アンディの超裂破弾、ハイデルンのファイナルブリンガー、チョイの真！超絶竜巻真空斬は、2Fずつでは出ず、3Fずつで出ました。</p>
+
+<h2>発生まで無敵が続く超必殺技</h2>
+<div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生／無敵</th></tr></thead><tbody>
+<tr><th scope="row">キング</th><td>イリュージョンダンス</td><td class="j-best">29F／1〜35F（◎ 発生後も無敵）</td></tr>
+<tr><th scope="row">拳崇</th><td>神龍天舞脚</td><td class="j-best">14F／1〜18F（◎ 発生後も無敵）</td></tr>
+<tr><th scope="row">アンディ</th><td>超裂破弾</td><td class="j-best">19F／1〜21F（◎ 発生後も無敵）</td></tr>
+<tr><th scope="row">ラルフ</th><td>バリバリバルカンパンチ</td><td class="j-good">30F／1〜29F（○）</td></tr>
+<tr><th scope="row">ヘビィ・D!</th><td>D・クレイジー</td><td class="j-good">36F／1〜35F（○）</td></tr>
+<tr><th scope="row">チャン</th><td>鉄球大暴走</td><td class="j-good">41F／1〜40F（○）</td></tr>
+</tbody></table></div>
+<p>キングのイリュージョンダンスは29Fに攻撃判定が出て、35Fまで無敵が続きます。近くの相手に当たるのは31Fなので、当たる瞬間も無敵です。拳崇の神龍天舞脚は発生の4F後まで、アンディの超裂破弾は2F後まで無敵が残ります。</p>
+<p>○の3つは、攻撃判定が出る1F前まで無敵で、攻撃判定と同時に食らい判定が出ます。相手の攻撃と同時に出ると相打ちになる可能性があります。</p>
+
+<h2>無敵が発生より前に切れる超必殺技</h2>
+<div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生／無敵</th></tr></thead><tbody>
+<tr><th scope="row">チョイ</th><td>真！超絶竜巻真空斬</td><td class="j-gap">27F／1〜25F（26Fだけ当たる）</td></tr>
+<tr><th scope="row">ブライアン</th><td>ビッグバンタックル</td><td class="j-gap">15F／1〜13F（14Fだけ当たる）</td></tr>
+<tr><th scope="row">ハイデルン</th><td>ファイナルブリンガー</td><td class="j-gap">近くの相手に24F／1〜19F</td></tr>
+<tr><th scope="row">舞</th><td>超必殺忍蜂</td><td class="j-gap">11F／1〜5F</td></tr>
+<tr><th scope="row">ラッキー</th><td>ヘルバウンド</td><td class="j-gap">26F／1〜18F</td></tr>
+</tbody></table></div>
+<p>チョイとブライアンは、無敵が切れてから攻撃判定が出るまでの1Fだけ、食らい判定が出ています。ほぼ発生直前まで無敵ですが、相手の攻撃がちょうどその1Fに重なると負けます。</p>
+
+<h2>例外その1：近づくと出した瞬間につかむ技</h2>
+<p>クラークのウルトラアルゼンチンバックブリーカーと大門の地獄極楽落としは、つかめる間合いで出すと、出したフレームで相手をつかみます。キャラの中心どうしの距離で、クラークは50ドットまで、大門は70ドットまでつかみ、それより離れると超必殺技にならず、別の技が出ました。</p>
+
+<h2>例外その2：上半身が無敵の技</h2>
+<p>京の裏百八式・大蛇薙は、全身の無敵はありませんが、溜めの間（1〜30F）は食らい判定が足元（高さ40ドットまで）にしか残りません。足元まで届く攻撃でないと当たりません。表では「無敵なし」に分けています。</p>
+<p>2011年の<a href="frame-data-japan-team-2010-2011.html">日本チームのフレームデータ</a>には「全身無敵は30F目まで」とあり、終わりのフレームが一致します。</p>
+
+<h2>例外その3：距離で発生が変わる技・当たるまでが長い技</h2>
+<ul>
+<li><b>ハイデルンのファイナルブリンガー</b>は、19Fの構えのあと相手に向かって飛び上がり、相手のそばで攻撃判定が出ます。攻撃判定が出るのは近くの相手（40ドット）で24F、100ドットで41F、220ドットで50Fでした。無敵は構えの間（1〜19F）だけです。</li>
+<li><b>アテナのシャイニングクリスタルビット</b>は、2Fからビットの攻撃判定がありますが、ビットがアテナの周りを回るので、近くの相手に当たるのは10Fでした。</li>
+</ul>
+
+<h2>似ているが別の話</h2>
+<ul>
+<li><a href="airborne-specials-old-research-2001-2005.html">空中で出す必殺技・超必殺技</a>：地上用の超必殺技を空中で出す話です。このページは地上で出した値です。</li>
+<li><a href="gc-throw-invulnerability-2025.html">ガードキャンセルと投げ無敵</a>：投げに対する無敵の話です。このページの無敵は、打撃・飛び道具に対するものです。</li>
+<li><a href="/research/kof95/super-startup-invincibility.html">KOF'95 超必殺技の発生と無敵時間</a>：同じ数え方で作ったKOF'95の版です。'95ではアンディの超裂破弾が11F、拳崇の神龍天舞脚は発生直前まで、キングのイリュージョンダンスは26Fで、'94とは値が違います。</li>
+</ul>
+
+<h2>全キャラの表</h2>
+<p>表に入れていない技：京の大蛇薙はボタンを押し続けると溜められますが、表は溜めずに出した値です。</p>
+<h3>日本チーム</h3>
+<div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
+<tr><th scope="row">京</th><td>裏百八式・大蛇薙<br><span class="note">2141236＋C</span></td><td class="num">34F<sup>†</sup></td><td>なし<br><span class="note">1〜30Fは足元だけに食らい判定</span></td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">紅丸</th><td>雷光拳<br><span class="note">23623＋C</span></td><td class="num">18F<sup>†</sup></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">大門</th><td>地獄極楽落とし<br><span class="note">近距離で(63214)×2＋C</span></td><td>つかめる間合いなら出した瞬間につかむ</td><td>—</td><td>—（つかみ技）</td></tr>
+</tbody></table></div>
+<h3>餓狼伝説チーム</h3>
+<div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
+<tr><th scope="row">テリー</th><td>パワーゲイザー<br><span class="note">21416＋BC</span></td><td class="num">19F<sup>†</sup></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">アンディ</th><td>超裂破弾<br><span class="note">2タメ36＋BD</span></td><td class="num">19F</td><td>1〜21F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><th scope="row">ジョー</th><td>スクリューアッパー<br><span class="note">64123＋BC</span></td><td class="num">21F<sup>†</sup></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+</tbody></table></div>
+<h3>龍虎の拳チーム</h3>
+<div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
+<tr><th scope="row">リョウ</th><td>龍虎乱舞<br><span class="note">2363214＋C</span></td><td class="num">31F</td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">ロバート</th><td>龍虎乱舞<br><span class="note">2363214＋C</span></td><td class="num">34F</td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">タクマ</th><td>龍虎乱舞<br><span class="note">23646＋AC</span></td><td class="num">26F</td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+</tbody></table></div>
+<h3>サイコソルジャーチーム</h3>
+<div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
+<tr><th scope="row">アテナ</th><td>シャイニングクリスタルビット<br><span class="note">4632147＋BC</span></td><td class="num">2F<sup>†</sup><span class="note">（近くの相手に当たるのは10F）</span></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">拳崇</th><td>神龍天舞脚<br><span class="note">23646＋D</span></td><td class="num">14F</td><td>1〜18F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+<tr><th scope="row">チン</th><td>轟欄炎炮<br><span class="note">23623＋C</span></td><td class="num">32F<sup>†</sup></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+</tbody></table></div>
+<h3>怒チーム</h3>
+<div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
+<tr><th scope="row">ハイデルン</th><td>ファイナルブリンガー<br><span class="note">4タメ128＋BC</span></td><td>距離で変わる<span class="note">（近くの相手に当たるのは24F）</span></td><td>1〜19F</td><td class="j-gap">△ 近くの相手なら発生の4F前に切れる</td></tr>
+<tr><th scope="row">ラルフ</th><td>バリバリバルカンパンチ<br><span class="note">1タメ46＋C</span></td><td class="num">30F</td><td>1〜29F</td><td class="j-good">○ 発生直前まで</td></tr>
+<tr><th scope="row">クラーク</th><td>ウルトラアルゼンチンバックブリーカー<br><span class="note">近距離で(63214)×2＋C</span></td><td>つかめる間合いなら出した瞬間につかむ</td><td>—</td><td>—（つかみ技）</td></tr>
+</tbody></table></div>
+<h3>女性格闘家チーム</h3>
+<div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
+<tr><th scope="row">ユリ</th><td>飛燕鳳凰脚<br><span class="note">6463214＋BC</span></td><td class="num">31F</td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">舞</th><td>超必殺忍蜂<br><span class="note">616＋BC</span></td><td class="num">11F</td><td>1〜5F</td><td class="j-gap">△ 発生の5F前に切れる</td></tr>
+<tr><th scope="row">キング</th><td>イリュージョンダンス<br><span class="note">46321＋BD</span></td><td class="num">29F</td><td>1〜35F</td><td class="j-best">◎ 発生後も無敵</td></tr>
+</tbody></table></div>
+<h3>キムチーム</h3>
+<div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
+<tr><th scope="row">キム</th><td>鳳凰脚<br><span class="note">21416＋BD</span></td><td class="num">7F</td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">チャン</th><td>鉄球大暴走<br><span class="note">2363214＋C</span></td><td class="num">41F</td><td>1〜40F</td><td class="j-good">○ 発生直前まで</td></tr>
+<tr><th scope="row">チョイ</th><td>真！超絶竜巻真空斬<br><span class="note">4タメ128＋BC</span></td><td class="num">27F<sup>†</sup></td><td>1〜25F</td><td class="j-gap">△ 発生の1F前に切れる</td></tr>
+</tbody></table></div>
+<h3>アメリカンスポーツチーム</h3>
+<div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
+<tr><th scope="row">ヘビィ・D!</th><td>D・クレイジー<br><span class="note">2363214＋C</span></td><td class="num">36F</td><td>1〜35F</td><td class="j-good">○ 発生直前まで</td></tr>
+<tr><th scope="row">ラッキー</th><td>ヘルバウンド<br><span class="note">21416＋BC</span></td><td class="num">26F<sup>†</sup></td><td>1〜18F</td><td class="j-gap">△ 発生の7F前に切れる</td></tr>
+<tr><th scope="row">ブライアン</th><td>ビッグバンタックル<br><span class="note">21463214＋C</span></td><td class="num">15F<sup>†</sup></td><td>1〜13F</td><td class="j-gap">△ 発生の1F前に切れる</td></tr>
+</tbody></table></div>
+
+<h2>気になること</h2>
+<ul>
+<li>2011年の<a href="frame-data-sources-2010-2011.html">キャラ別フレームデータ</a>にある超必殺技の発生（京・紅丸・大門・テリー・アンディ・ジョー・リョウ・ロバート・タクマ・アテナ・拳崇・チン・ラルフ・クラーク・ユリ・舞・キング・キム・チャン・チョイ・ヘビィ・D!・ラッキー・ブライアン）は、このページとすべて一致しました。無敵の終わりも、ラルフ（29F）・チャン（発生直前まで）・チョイ（25F）・ヘビィ・D!（発生直前まで）・キング（35F）・京（30F）で一致しています。</li>
+<li>2011年の<a href="frame-data-ikari-team-2010-2011.html">怒チームのフレームデータ</a>では、ファイナルブリンガーの無敵は「出始めの全身無敵18F（構えている間）」です。今回は構えの間の19Fが無敵でした。1Fの違いの理由はまだ分かりません。</li>
+<li>2011年の<a href="frame-data-sports-team-2011.html">アメリカンスポーツチームのフレームデータ</a>では、ビッグバンタックルは「発生まで全身無敵,発生後も腰上無敵」です。今回は13Fまでが無敵で、14Fからは高さ88ドットまでの食らい判定が出ていました（立ち状態は高さ116ドットほど）。腰より上が無敵という見え方と、高さの数値の関係はまだ確かめていません。</li>
+<li>アンディの超裂破弾について、2011年の表には「2タメのあと、3と6にそれぞれ最低3F入れる必要あり」とあり、今回も1方向2Fずつでは出ませんでした。</li>
+</ul>
+
+<details class="more"><summary>関連ページ・出典</summary>
+<ul>
+<li>技名と正式コマンドは、サイトの<a href="move-list.html">KOF'94 技表</a>（外部サイトのコマンド表からの引用）と照合しました。</li>
+<li><a href="/research/kof95/super-startup-invincibility.html">KOF'95</a>・<a href="/research/kof96/super-startup-invincibility.html">KOF'96</a>・<a href="/research/kof97/super-startup-invincibility.html">KOF'97</a>・<a href="/research/kof98/super-startup-invincibility.html">KOF'98</a>・<a href="/research/kof99/super-startup-invincibility.html">KOF'99</a>・<a href="/research/kof2000/super-startup-invincibility.html">KOF2000</a>・<a href="/research/kof2002/super-startup-invincibility.html">KOF2002</a>：同じ数え方で作った他の作品の版です。</li>
+<li><a href="frame-data-sources-2010-2011.html">KOF'94 キャラ別フレームデータ（2010〜2011年）</a></li>
+<li><a href="kensou-max-shinryutenbu-2023-2026.html">拳崇の神龍天舞脚</a>・<a href="brian-big-bang-tackle-2023.html">ブライアンのビッグバンタックル</a>・<a href="heidern-strategy-2023-2024.html">ハイデルン対策</a></li>
+<li><a href="index.html">KOF'94 研究アーカイブ</a></li>
+</ul>
+</details>
+</div></main>
+<footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer>
+</body></html>
