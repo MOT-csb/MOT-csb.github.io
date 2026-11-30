@@ -32,8 +32,10 @@ GLOBAL_NAV = (
 
 # アクセス解析（全ページの </head> の直前に入れる）。空なら何も入れない（入っていれば外す）
 # GoatCounter はサイトコード（https://○○.goatcounter.com の○○）、Cloudflare はトークンを書く
+# google_site_verification は Search Console の「HTMLタグ」の content="…" の値（トップページだけに入れる）
 ANALYTICS = {
     "goatcounter": "",
+    "google_site_verification": "",
     "cloudflare": "",
 }
 ANALYTICS_BEGIN = "<!-- analytics -->"
@@ -105,8 +107,10 @@ def is_redirect(t):
 
 
 # ---------- 0. アクセス解析 ----------
-def analytics_tag():
+def analytics_tag(path=""):
     parts = []
+    if path == "index.html" and ANALYTICS.get("google_site_verification"):
+        parts.append('<meta name="google-site-verification" content="%s">' % html.escape(ANALYTICS["google_site_verification"], quote=True))
     if ANALYTICS.get("goatcounter"):
         parts.append(
             '<script data-goatcounter="https://%s.goatcounter.com/count" async '
@@ -122,7 +126,7 @@ def analytics_tag():
 
 def fix_analytics(path, t):
     t = re.sub(re.escape(ANALYTICS_BEGIN) + r".*?" + re.escape(ANALYTICS_END), "", t, flags=re.S)
-    tag = analytics_tag()
+    tag = analytics_tag(path)
     if not tag or is_redirect(t):
         return t
     return re.sub(r"</head>", lambda m: tag + m.group(0), t, count=1, flags=re.I)
@@ -296,6 +300,25 @@ def build_sitemap(pages):
     )
 
 
+# ---------- 4b. 検索エンジン用のページ一覧（sitemap.xml・robots.txt） ----------
+SITE_URL = "https://mot-csb.github.io"
+
+
+def build_sitemap_xml(pages):
+    from urllib.parse import quote
+    urls = []
+    for p, t in sorted(pages.items()):
+        if p in HIDDEN or is_redirect(t) or re.search(r'name=["\']robots["\'][^>]*noindex', t, re.I):
+            continue
+        u = "/" if p == "index.html" else "/" + quote(p.replace("/index.html", "/") if p.endswith("/index.html") else p)
+        urls.append(f"<url><loc>{html.escape(SITE_URL + u)}</loc></url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "\n".join(urls) + "\n</urlset>\n")
+
+
+ROBOTS = "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE_URL
+
+
 # ---------- 5. 検索用データ ----------
 def build_search_index(pages):
     import json
@@ -330,6 +353,11 @@ def main():
     if read(full) != sm:
         write(full, sm)
         changed += 1
+    for name, body in (("sitemap.xml", build_sitemap_xml(pages)), ("robots.txt", ROBOTS)):
+        full = os.path.join(ROOT, name)
+        if not os.path.exists(full) or read(full) != body:
+            write(full, body)
+            changed += 1
     idx = build_search_index(pages)
     full = os.path.join(ROOT, "search-index.json")
     if not os.path.exists(full) or read(full) != idx:
