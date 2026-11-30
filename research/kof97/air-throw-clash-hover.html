@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOF'97 空中投げの相殺で空中に止まる：連打で滞空時間が伸びる仕組み｜Come sono bravo?</title><meta name="description" content="KOF'97で空中投げ同士が同じフレームに成立すると、両方とも取り消され、そのフレームは2人とも何もしないまま空中で止まります。1Fおきに連打すると滞空時間が伸びる理由をまとめました。"><link rel="stylesheet" href="/assets/research.css">
+<style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.6em;vertical-align:top;text-align:left}.article th{background:var(--soft,#eff3f0)}.scroll{overflow-x:auto}.src{font-size:.9em}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}</style></head>
+<body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof97-top.html">KOF'97</a> / <a href="./index.html">研究アーカイブ</a> / <b>空中投げの相殺で空中に止まる</b></div></div>
+<main class="main"><div class="wrap article">
+<h1>KOF'97 空中投げの相殺で空中に止まる：連打で滞空時間が伸びる仕組み</h1>
+<p class="lead">空中投げ同士が同じフレームに成立すると、両方とも取り消され、<strong>そのフレームは2人とも何もしないまま空中で止まります</strong>。アテナ同士で垂直小ジャンプから空中投げのボタンを1Fおきに連打すると、止まるフレームが続き、滞空時間が32Fから52Fに伸びました。</p>
+
+<h2>原則：相殺したフレームは「動かなかった」ことになる</h2>
+<div class="scroll"><table>
+<thead><tr><th>ジャンプ中の操作（アテナ同士・垂直小ジャンプ・密着）</th><th>結果</th><th>滞空時間</th></tr></thead>
+<tbody>
+<tr><td>何もしない</td><td>普通に着地</td><td>32F</td></tr>
+<tr><td>2人ともCを1Fおきに連打（押す・離すを交互）</td><td>押すたびに相殺。2Fに1回止まり、ジャンプ攻撃も出ない</td><td>52F</td></tr>
+<tr><td>2人ともCを2F押し・2F離しで連打</td><td>4Fに1回止まる。ジャンプ攻撃は出ない</td><td>—</td></tr>
+<tr><td>片方だけCを連打</td><td>連打した側の空中投げ（サイキックシュート）が決まる</td><td>—</td></tr>
+<tr><td>2人ともBを1Fおきに連打</td><td>ジャンプBが出る（空中投げがないので相殺も起きない）</td><td>—</td></tr>
+</tbody></table></div>
+<p>止まっているフレームは、高さも横位置も変わらず、重力もかかりません。連打を続ける限り「動く・止まる」が交互になるので、落ちる速さがおよそ半分になります。1Fごとにボタンを押し直すことはできない（押したら一度離す必要がある）ので、1Fおきの連打が一番長く止まれる押し方です。</p>
+
+<h2>起きる仕組み</h2>
+<ol class="flow">
+<li>ジャンプ中の処理は、毎フレームまず空中投げのコマンド（レバー8以外＋CかD）を調べ、そのあとで移動・重力やジャンプ攻撃の処理に進みます。</li>
+<li>空中投げの入力があり、相手が空中にいて投げの間合いに入っていると、その場では投げずに「このフレームに投げを狙った」という印と投げの種類を記録します。<strong>この時点でそのキャラのそのフレームの処理は終わり</strong>、移動・重力・ジャンプ攻撃の処理には進みません。</li>
+<li>相手側も同じフレームに同じように空中投げを記録します。</li>
+<li>2人の処理が終わったあとに、投げの印をまとめて判定する処理があります。片方だけが投げを狙っていればその投げが成立します。2人とも同じ種類の投げを狙っていると、2人の印をどちらも取り消し、どちらの投げも成立させません。</li>
+<li>結果として、そのフレームは2人とも「投げようとして何もしなかった」ことになり、空中で1F止まります。次のフレームは何事もなかったようにジャンプの続きに戻ります。</li>
+</ol>
+<p>連打している間はずっと「投げを狙う→相殺」をくり返すことになり、ジャンプ攻撃は出ずに滞空だけが伸びます。</p>
+<p>補足：本人は2024年に、投げ相殺で通常技すら出ない理由について「そのフレームの処理を終了させているんだと思います」と推測していました。KOF'97ではこの推測どおりの順番で処理されています。</p>
+
+<h2>投げの種類と相殺</h2>
+<p>投げの印には種類があり、2人の投げの種類の組み合わせで結果が決まります。同じ種類同士なら相殺、違う種類同士ならどちらか一方が優先されます（空中投げ同士は同じ種類なので相殺）。違う種類のどれが通常投げ・コマンド投げ・超必殺技の投げに当たるかは、まだ照合していません。</p>
+
+<h2>例外その1：1回だけ押した場合</h2>
+<p>同じ位置関係で、2人ともCを1回だけ押して離した場合は、相殺で止まらず、2人のジャンプCが出て相打ちになりました。連打したときだけ相殺が続く理由は、まだ確かめていません（気になることを参照）。</p>
+
+<h2>例外その2：片方だけが投げを狙う</h2>
+<p>同じフレームに投げを狙ったのが片方だけなら相殺は起きず、その投げが成立します。止まるのは、2人がちょうど同じフレームに投げを狙ったときだけです。</p>
+
+<h2>似ているが別の話</h2>
+<ul>
+<li><strong>出せない超必殺技のコマンドで歩きが2倍速：</strong>こちらは逆に、1フレームの中で歩きの処理が2回行われて速くなります（<a href="./command-input-rapid-movement-2009.html">高速移動</a>）。</li>
+<li><strong>KOF'98・2002のコマンド投げ同士の相殺と位置交換：</strong>密着で632146系のコマンド投げ同士が相殺し、2人とも6＋ボタンを押し続けると位置が入れ替わる現象です（<a href="../kof98/throw-clash-pushbox-swap-2023.html">コマンド投げ同士の相殺と位置交換</a>）。</li>
+</ul>
+
+<h2>気になること</h2>
+<ul>
+<li>1回だけ押した場合は、相殺にならずジャンプCの相打ちになりました。連打した場合との違いがどこで生まれるのかは、まだ分かっていません。</li>
+<li>2016年の投稿では、KOF2002UMのミラーでも同じことが起きるはずと書いています。KOF2002UMやほかの作品で処理が同じかは、まだ確かめていません。</li>
+<li>違う種類の投げ同士でどちらが優先されるかの組み合わせ（通常投げとコマンド投げなど）。</li>
+</ul>
+
+<details class="more"><summary>出典・関連ページ</summary>
+<ul class="src">
+<li>本人の依頼（2026/12/01）：「例えばアテナ同士で垂直小ジャンプから同時に空中投げをすると空中で停止する感じがします。1フレームおきにCを押せばかなり滞空時間が伸びます。」</li>
+<li><a href="https://x.com/mot_csb/status/736347143376535553">2016/05/28：MOTの投稿</a>（X）「02UMでミラーにして同キャラで空中投げ入力を連打するとわかりやすい。J攻撃も出ずに滞空時間が伸びるはず」</li>
+<li><a href="https://x.com/mot_csb/status/1640932765746212864">2023/03/29：MOTの返信</a>（X）「空中投げ同士で高速連打すれば滞空時間が伸びたりします。」</li>
+<li><a href="https://x.com/mot_csb/status/1815006464483963317">2024/07/21：MOTの投稿</a>（X）投げ相殺で通常技すら出ない理由の推測</li>
+<li><a href="./move-list.html">KOF'97 技表</a>（アテナのサイキックシュート：空中で8以外＋CかD）</li>
+</ul>
+</details>
+</div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
