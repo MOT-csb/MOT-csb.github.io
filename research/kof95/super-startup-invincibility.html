@@ -17,12 +17,12 @@
 <li><b>相手は止まりません。</b>KOF'95の超必殺技は、出したときに相手の動きが止まらないので、出してからのフレームをそのまま数えています。</li>
 <li><b>無敵</b>：食らい判定がないフレームです（打撃・飛び道具が当たらない）。KOF'95の食らい判定は複数の部品に分かれているので、全部の部品がなくなっているフレームだけを無敵としています。投げに対する無敵は別の仕組みなので、この表には入れていません。</li>
 <li><strong>（上）（下）</strong>：食らい判定は残っているものの、体の上側か足元にないフレームです。<strong>（上）＝上半身無敵</strong>は、食らい判定のいちばん上が、そのキャラがしゃがんだときより低いフレームです。しゃがんだ相手に届かない高さの攻撃は当たりません。<strong>（下）＝下半身無敵</strong>は、食らい判定のいちばん下が地面から24ドット以上離れているフレームです（KOF'98と同じ基準）。飛び上がる技では、体が浮いている間がこれに当たります。発生のフレームまでに始まるものだけを載せ、空振りしたときの値です（当たったあとは技によって動きが変わるため）。</li>
-<li><sup>†</sup> は、攻撃判定が本人の体とは別に出る技（炎・稲妻・竜巻・ビットなど）です。この種類の攻撃判定は、できたフレームにはまだ当たらず、次のフレームから当たるようになります（チョイの竜巻だけは、15Fにできて30Fから当たるようになります）。発生は当たるようになったフレームで書いています。</li>
+<li><sup>†</sup> は、攻撃判定が本人の体とは別に出る技（炎・稲妻・竜巻・ビットなど）です。発生はその判定が出たフレームです。KOF'95では、この種類の攻撃判定はどれも、できたフレームにはまだ当たらず、次のフレームから当たります（チョイの竜巻だけは、15Fにできて30Fから当たるようになります）。そのため密着で出しても当たるのは発生の1F後で、表に「密着でも当たるのは○Fから」と添えています。</li>
 <li><strong>飛び道具が遅れるのは出た瞬間だけ</strong>：ふつうの飛び道具も同じで、弾が出たフレームには当たらず、次のフレームから当たります（リョウの虎煌拳で確かめました。相手の近くで撃つと、弾が出たフレームですでに相手と重なっていても、当たるのは次のフレームです）。一方、飛んでいる弾は、相手の食らい判定と重なったそのフレームに当たります。打撃と同じく、そのフレームに相手の食らい判定があるかどうかで当たるかが決まるので、飛んでくる弾を無敵で抜けるために、無敵が1F余分に要るわけではありません。KOF'98では本人の体の近くに出る炎などは出たフレームに当たりますが、KOF'95では本体と別の攻撃判定はどれも1F遅れます。</li>
-<li><strong>計測の条件</strong>：相手と密着した位置（体が触れ合うところ）で出した値です。発生は攻撃判定が出たフレームなので、ほとんどの技は相手との距離で変わりません。相手に向かって飛ぶハイデルンのファイナルブリンガーだけは、密着で出したときの発生を載せていて、離れるほど遅くなります。密着で出すと、つかみ技以外はどの技も攻撃判定が出たフレームで相手に当たりました。</li>
+<li><strong>計測の条件</strong>：相手と密着した位置（体が触れ合うところ）で出した値です。発生は攻撃判定が出たフレームなので、ほとんどの技は相手との距離で変わりません。相手に向かって飛ぶハイデルンのファイナルブリンガーだけは、密着で出したときの発生を載せていて、離れるほど遅くなります。密着で出すと、つかみ技と†の技以外はどの技も攻撃判定が出たフレームで相手に当たりました。</li>
 <li>コマンドは、計測でその技が出た入力です。技名とコマンドはサイトの<a href="move-list.html">技表</a>（外部のコマンド表からの引用）と照合しました。</li>
 </ul>
-<p class="legend">発生と無敵の関係：◎＝発生のフレームでも無敵、○＝発生の直前まで無敵、△＝発生より前に無敵が切れる、×＝無敵なし。この記号は完全な無敵（食らい判定がまったくない）だけで決めています。（上）（下）が発生のフレームに重なる技には「発生時は上半身無敵」などと添えています。</p>
+<p class="legend">発生と無敵の関係：◎＝発生のフレームでも無敵、○＝発生の直前まで無敵、△＝発生より前に無敵が切れる、×＝無敵なし。この記号は完全な無敵（食らい判定がまったくない）だけで決めています。†の技は、判定が当たるようになるフレームを基準にしています（判定が出ても当たらない1Fに無敵が切れていると、相手の攻撃だけが当たるため）。（上）（下）が発生のフレームに重なる技には「発生時は上半身無敵」などと添えています。</p>
 
 <h2>超必殺技が出る条件と版</h2>
 <p>KOF'95の超必殺技は、パワーゲージがMAXのときか、体力が少ないとき（最大の約3割以下）に出せます。弱・強の区別はなく、1つのキャラに1つずつです。</p>
@@ -53,14 +53,14 @@
 <p>クラークのウルトラアルゼンチンバックブリーカーと大門の地獄極楽落としは、つかめる間合いで出すと、出したフレームで相手をつかみます。キャラの中心どうしが70ドット離れた位置まではつかみ、80ドット離れると超必殺技にならず、別の技が出ました。</p>
 
 <h2>例外その2：溜めの間は足元だけに食らい判定がある大蛇薙</h2>
-<p>京と柴舟の裏百八式・大蛇薙は、全身の無敵はありませんが、溜めの間（京は1〜27F、柴舟は1〜30F）は食らい判定が足元（高さ32ドットまで）にしか残りません。足元まで届く攻撃でないと当たりません。表では（上）として載せ、記号は「無敵なし」に分けています。発生（京32F・柴舟36F）より前に元に戻るので、上の一覧には入れていません。</p>
+<p>京と柴舟の裏百八式・大蛇薙は、全身の無敵はありませんが、溜めの間（京は1〜27F、柴舟は1〜30F）は食らい判定が足元（高さ32ドットまで）にしか残りません。足元まで届く攻撃でないと当たりません。表では（上）として載せ、記号は「無敵なし」に分けています。発生（京31F・柴舟35F）より前に元に戻るので、上の一覧には入れていません。</p>
 <p>2011年の<a href="kyo-frame-data-2011.html">京のフレームデータ</a>にも、大蛇薙について「膝上無敵は0F-27F目」とあり、終わりのフレームが一致します。</p>
 
 <h2>例外その3：距離で発生が変わる技・当たるまでが長い技</h2>
 <ul>
 <li><b>ハイデルンのファイナルブリンガー</b>は、相手に向かって飛び上がり、落ちてくるところで攻撃判定が出ます。飛ぶ時間が距離で変わり、攻撃判定が出るのは密着で15F、キャラの中心どうし40ドットで17F、100ドットで34F、220ドットで41Fでした。無敵は1〜10Fなので、密着でも攻撃判定が出る4F前に切れます。</li>
-<li><b>アテナのシャイニングクリスタルビット</b>は、2Fからビットの攻撃判定があり、密着の相手には2Fで当たります。ビットはアテナの周りを回るので、少し離れた相手（キャラの中心どうし40ドット）に当たるのは10Fでした。</li>
-<li><b>チョイの真！超絶竜巻真空斬</b>の竜巻は、チョイのいる位置に30Fで出ます。レバーで左右に動かせる技ですが、この表はレバーを入れずに出した値で、離れた相手には当たりませんでした。</li>
+<li><b>アテナのシャイニングクリスタルビット</b>は、1Fにビットの攻撃判定が出て、密着の相手には2Fで当たります。ビットはアテナの周りを回るので、少し離れた相手（キャラの中心どうし40ドット）に当たるのは10Fでした。</li>
+<li><b>チョイの真！超絶竜巻真空斬</b>の竜巻は、チョイのいる位置に15Fで出ますが、相手に当たるようになるのは30Fからです。レバーで左右に動かせる技ですが、この表はレバーを入れずに出した値で、離れた相手には当たりませんでした。</li>
 </ul>
 
 <h2>似ているが別の話</h2>
@@ -74,8 +74,8 @@
 <p>表に入れていない技：アテナのクリスタルシュートのように、超必殺技の途中で出す技は測っていません。京・柴舟の大蛇薙はボタンを押し続けると溜められますが、表は溜めずに出した値です。</p>
 <h3>主人公チーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
-<tr><th scope="row">京</th><td>裏百八式・大蛇薙<br><span class="note">2141236＋C</span></td><td class="num">32F<sup>†</sup></td><td><span class="part">1〜27F（上）</span><br><span class="note">足元だけに食らい判定</span></td><td class="j-none">× 無敵なし</td></tr>
-<tr><th scope="row">紅丸</th><td>雷光拳<br><span class="note">23623＋C</span></td><td class="num">18F<sup>†</sup></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">京</th><td>裏百八式・大蛇薙<br><span class="note">2141236＋C</span></td><td class="num">31F<sup>†</sup><span class="note">（密着でも当たるのは32Fから）</span></td><td><span class="part">1〜27F（上）</span><br><span class="note">足元だけに食らい判定</span></td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">紅丸</th><td>雷光拳<br><span class="note">23623＋C</span></td><td class="num">17F<sup>†</sup><span class="note">（密着でも当たるのは18Fから）</span></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
 <tr><th scope="row">大門</th><td>地獄極楽落とし<br><span class="note">近距離で(63214)×2＋C</span></td><td>つかめる間合いなら出した瞬間につかむ</td><td>—</td><td>—（つかみ技）</td></tr>
 </tbody></table></div>
 <h3>龍虎の拳チーム</h3>
@@ -86,9 +86,9 @@
 </tbody></table></div>
 <h3>餓狼伝説チーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
-<tr><th scope="row">テリー</th><td>パワーゲイザー<br><span class="note">21416＋BC</span></td><td class="num">19F<sup>†</sup></td><td><span class="part">17〜70F（上）</span></td><td class="j-none">× 無敵なし<br><span class="note">発生時は上半身無敵</span></td></tr>
+<tr><th scope="row">テリー</th><td>パワーゲイザー<br><span class="note">21416＋BC</span></td><td class="num">18F<sup>†</sup><span class="note">（密着でも当たるのは19Fから）</span></td><td><span class="part">17〜70F（上）</span></td><td class="j-none">× 無敵なし<br><span class="note">発生時は上半身無敵</span></td></tr>
 <tr><th scope="row">アンディ</th><td>超裂破弾<br><span class="note">2タメ36＋BD</span></td><td class="num">11F</td><td>1〜11F</td><td class="j-best">◎ 発生のフレームまで無敵</td></tr>
-<tr><th scope="row">ジョー</th><td>スクリューアッパー<br><span class="note">64123＋BC</span></td><td class="num">21F<sup>†</sup></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">ジョー</th><td>スクリューアッパー<br><span class="note">64123＋BC</span></td><td class="num">20F<sup>†</sup><span class="note">（密着でも当たるのは21Fから）</span></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
 </tbody></table></div>
 <h3>怒チーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
@@ -98,15 +98,15 @@
 </tbody></table></div>
 <h3>サイコソルジャーチーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
-<tr><th scope="row">アテナ</th><td>シャイニングクリスタルビット<br><span class="note">4632147＋BC</span></td><td class="num">2F<sup>†</sup></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">アテナ</th><td>シャイニングクリスタルビット<br><span class="note">4632147＋BC</span></td><td class="num">1F<sup>†</sup><span class="note">（密着でも当たるのは2Fから）</span></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
 <tr><th scope="row">拳崇</th><td>神龍天舞脚<br><span class="note">23646＋D</span></td><td class="num">14F</td><td>1〜13F、<span class="part">14〜49F（下）</span>、57〜61F</td><td class="j-good">○ 発生直前まで<br><span class="note">発生時は下半身無敵</span></td></tr>
-<tr><th scope="row">チン</th><td>轟欄炎炮<br><span class="note">23623＋C</span></td><td class="num">16F<sup>†</sup></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">チン</th><td>轟欄炎炮<br><span class="note">23623＋C</span></td><td class="num">15F<sup>†</sup><span class="note">（密着でも当たるのは16Fから）</span></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
 </tbody></table></div>
 <h3>キムチーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
 <tr><th scope="row">キム</th><td>鳳凰脚<br><span class="note">21416＋BD</span></td><td class="num">7F</td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
 <tr><th scope="row">チャン</th><td>鉄球大暴走<br><span class="note">2363214＋C</span></td><td class="num">30F</td><td>1〜29F</td><td class="j-good">○ 発生直前まで</td></tr>
-<tr><th scope="row">チョイ</th><td>真！超絶竜巻真空斬<br><span class="note">4タメ28＋BC</span></td><td class="num">30F<sup>†</sup></td><td>1〜15F</td><td class="j-gap">△ 発生の14F前に切れる</td></tr>
+<tr><th scope="row">チョイ</th><td>真！超絶竜巻真空斬<br><span class="note">4タメ28＋BC</span></td><td class="num">15F<sup>†</sup><span class="note">（竜巻が当たるのは30Fから）</span></td><td>1〜15F</td><td class="j-gap">△ 当たるようになる14F前に切れる</td></tr>
 </tbody></table></div>
 <h3>女性格闘家チーム</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
@@ -118,18 +118,18 @@
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
 <tr><th scope="row">庵</th><td>禁千弐百拾壱式・八稚女<br><span class="note">2141236＋C</span></td><td class="num">19F</td><td><span class="part">16〜26F（上）</span></td><td class="j-none">× 無敵なし<br><span class="note">発生時は上半身無敵</span></td></tr>
 <tr><th scope="row">影二</th><td>斬鉄蟷螂拳<br><span class="note">4123632＋B</span></td><td class="num">19F</td><td><span class="part">19〜30F（下）</span></td><td class="j-none">× 無敵なし<br><span class="note">発生時は下半身無敵</span></td></tr>
-<tr><th scope="row">ビリー</th><td>超火炎旋風棍<br><span class="note">2363214＋AC</span></td><td class="num">14F<sup>†</sup></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">ビリー</th><td>超火炎旋風棍<br><span class="note">2363214＋AC</span></td><td class="num">13F<sup>†</sup><span class="note">（密着でも当たるのは14Fから）</span></td><td>なし</td><td class="j-none">× 無敵なし</td></tr>
 </tbody></table></div>
 <h3>隠しキャラ</h3>
 <div class="tw"><table><thead><tr><th>キャラ</th><th>技</th><th>発生</th><th>無敵</th><th>発生と無敵</th></tr></thead><tbody>
-<tr><th scope="row">柴舟</th><td>裏百八式・大蛇薙<br><span class="note">2141236＋C</span></td><td class="num">36F<sup>†</sup></td><td><span class="part">1〜30F（上）</span><br><span class="note">足元だけに食らい判定</span></td><td class="j-none">× 無敵なし</td></tr>
+<tr><th scope="row">柴舟</th><td>裏百八式・大蛇薙<br><span class="note">2141236＋C</span></td><td class="num">35F<sup>†</sup><span class="note">（密着でも当たるのは36Fから）</span></td><td><span class="part">1〜30F（上）</span><br><span class="note">足元だけに食らい判定</span></td><td class="j-none">× 無敵なし</td></tr>
 <tr><th scope="row">オメガ・ルガール</th><td>ギガンテックプレッシャー<br><span class="note">(63214)×2＋BC</span></td><td class="num">22F</td><td><span class="part">22〜63F（下）</span></td><td class="j-none">× 無敵なし<br><span class="note">発生時は下半身無敵</span></td></tr>
 </tbody></table></div>
 
 <h2>気になること</h2>
 <ul>
-<li>2023年10月のX投稿に「超火炎旋風棍の発生は13Fくらいっぽいです。」とあります（<a href="billy-super-flame-counter-gc-input-2023-2024.html">ビリーの超火炎旋風棍の使いどころ</a>）。炎の攻撃判定は13Fにできますが、当たるようになるのは14Fからでした。</li>
-<li>2011年の<a href="frame-data-sources-2011.html">キャラ別フレームデータ</a>にある超必殺技12件（京・アンディ・チャン・チン・影二・庵・ジョー・舞・ロバート・ルガール・タクマ・ユリ）は、発生がこのページとすべて一致しました。無敵は2011年の表が0Fから数えていますが、終わりのフレームは一致しています（アンディ0-11F、チャン0F-29F、舞0F-10F）。</li>
+<li>2023年10月のX投稿に「超火炎旋風棍の発生は13Fくらいっぽいです。」とあります（<a href="billy-super-flame-counter-gc-input-2023-2024.html">ビリーの超火炎旋風棍の使いどころ</a>）。炎の攻撃判定が出るのは13Fで、投稿と一致します。密着の相手に当たるのは14Fからです。</li>
+<li>2011年の<a href="frame-data-sources-2011.html">キャラ別フレームデータ</a>にある超必殺技12件（京・アンディ・チャン・チン・影二・庵・ジョー・舞・ロバート・ルガール・タクマ・ユリ）は、発生がこのページとすべて一致しました（†の京・チン・ジョーは、当たるようになるフレーム＝このページの発生の1F後と一致）。無敵は2011年の表が0Fから数えていますが、終わりのフレームは一致しています（アンディ0-11F、チャン0F-29F、舞0F-10F）。</li>
 <li>アンディの2011年の表には「超裂破弾の3は最低3F入力する必要がある」とあり、今回も1方向2Fずつでは出ませんでした。</li>
 <li>チョイの竜巻をレバーで動かしたときの当たり方は測っていません。</li>
 </ul>
