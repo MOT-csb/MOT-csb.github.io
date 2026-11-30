@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOF'98 キム：スライド覇気脚の出し方と滑る仕組み｜Come sono bravo?</title><meta name="description" content="KOF'98キムのスライド覇気脚は、ADVの走りから直接出した覇気脚を覇気キャンすると起きます。覇気脚の姿のまま走りの速さで約4秒前進する理由と、滑っている間の性質をまとめました。"><link rel="stylesheet" href="/assets/research.css">
+<style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.6em;vertical-align:top}.article th{background:var(--soft,#eff3f0)}.note{background:var(--soft,#eff3f0);padding:12px 16px;border-left:4px solid var(--accent,#416958)}.scroll{overflow-x:auto}.src{font-size:.9em}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h3{font-size:1.05em}</style></head>
+<body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof98-top.html">KOF'98</a> / <a href="/research/kof98/index.html">研究アーカイブ</a> / <b>キム：スライド覇気脚の出し方と滑る仕組み</b></div></div>
+<main class="main"><div class="wrap article">
+<h1>KOF'98 キム：スライド覇気脚の出し方と滑る仕組み</h1>
+<p class="lead">ADVモードの走りから<strong>ブレーキをはさまずに覇気脚を出し</strong>、当ててから覇気キャンすると、キムは覇気脚の姿のまま走りの速さで前に滑ります。何もしなければ約4秒（247F）滑り続けます。</p>
+
+<h2>原則：覇気キャンは「覇気脚を出す前の状態」に戻る</h2>
+<p>覇気キャンは、覇気脚（22＋BかD）が当たるかガードされた後に、パワーゲージのストックがない状態で鳳凰脚のコマンドを入れ、覇気脚の残りの動作を打ち切る技術です。打ち切った後、キムは覇気脚を出す直前の状態に戻ります。</p>
+<div class="scroll"><table>
+<thead><tr><th>覇気脚を出す前</th><th>覇気キャン後</th></tr></thead>
+<tbody>
+<tr><td>立ち・しゃがみ</td><td>立ちに戻ってすぐ動ける（ふつうの覇気キャン）</td></tr>
+<tr><td>走り（ADV）</td><td>走りに戻る。見た目は覇気脚のまま前に滑る（スライド覇気脚）</td></tr>
+</tbody></table></div>
+
+<h2>出し方</h2>
+<ol class="flow">
+<li>先に2を入れてから、66で走ります。</li>
+<li>走っている最中に2＋B（またはD）を入れ、走りから直接覇気脚を出します。最初の2から2＋Bまでは約17F以内です。</li>
+<li>覇気脚が当たるかガードされたら、ストックがない状態で鳳凰脚のコマンド（21416＋BかD）を入れます。</li>
+</ol>
+<p>走っている最中に2を入れると、その時点で走りのブレーキがかかります。ブレーキの後に出た覇気脚は「立ちから出した覇気脚」と同じ扱いになり、覇気キャンしても滑りません。最初の2を走る前に入れておくのはそのためです。</p>
+
+<h2>滑る仕組み</h2>
+<ol class="flow">
+<li>覇気脚を出すと、その直前の状態（立ち・しゃがみ・走りなど）が記録されます。</li>
+<li>覇気キャンが成立すると、キムは記録された状態に戻ります。走りから出していれば戻り先は走りです。このとき動作の絵は切り替わらず、覇気脚の姿のままになります。</li>
+<li>走りには「走り始めてしばらくは前を離しても止まらない」ための残り時間があり、ふつうは走り始めに数F分だけ入ります。覇気脚はこの残り時間と同じ場所に自分の値を書き込むため、覇気キャンで走りに戻ったときの残り時間が247Fになります。</li>
+<li>残り時間がある間は、レバーを離しても走りが続きます。そのため覇気脚の姿のまま、走りと同じ速さ（1Fに約6ドット）で約4秒前に進み、最後にふつうの走りの停止動作をして止まります。</li>
+</ol>
+
+<h2>滑っている間の性質</h2>
+<div class="scroll"><table>
+<thead><tr><th>項目</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>続く時間</td><td>覇気キャンから247F。その後、走りの停止動作（2F）</td></tr>
+<tr><td>移動</td><td>走りと同じ速さで前進。相手を押し続け、画面端では動かずに同じ状態が続く</td></tr>
+<tr><td>レバー入力</td><td>受け付けない。ジャンプもできない</td></tr>
+<tr><td>ガード</td><td>できない。レバーを後ろに入れていても攻撃を食らう</td></tr>
+<tr><td>ボタン</td><td>通常技が出て、スライドが終わる</td></tr>
+<tr><td>攻撃判定</td><td>なし（覇気脚の姿だが当たらない）</td></tr>
+<tr><td>覇気脚の版</td><td>B版・D版とも同じ</td></tr>
+</tbody></table></div>
+
+<h2>例外その1：空振りでは起きない</h2>
+<p>覇気キャンは覇気脚が相手に当たるかガードされたときだけ成立するので、空振りした覇気脚からはスライドしません。</p>
+
+<h2>例外その2：画面端では滑らない「スライド覇気脚」になる</h2>
+<p>相手を画面端まで押し込むと、キムはそれ以上前に進めませんが、走りの状態と覇気脚の姿は残り時間が尽きるまで続きます。キム使いの777さんは、この「動かないスライド覇気脚」について次のように投稿しています（2014/01/18、引用）。</p>
+<blockquote>「スライドしないスライド覇気脚は内部的にはスライドしているが、距離を移動していないためプレイヤーが動かさない限りずっとこのまま」</blockquote>
+<p>補足：ボタンを押して通常技を出せば、この状態はすぐ終わります。押さない場合も、247Fたてば走りの停止動作に移ります。</p>
+
+<h2>似ているが別の話</h2>
+<ul>
+<li><strong>ふつうの覇気キャン：</strong>立ちやしゃがみから出した覇気脚を覇気キャンすると、立ちに戻ってすぐ動けます。固めや連続技に使われるのはこちらです。キムと戦う側の割り込みの考え方は<a href="./kim-mai-athena-notes-2014-2019.html">キム・舞・アテナの攻略メモ</a>にあります。</li>
+<li><strong>ストックがある場合：</strong>同じコマンドで鳳凰脚が出ます（覇気脚から鳳凰脚へのキャンセル）。</li>
+</ul>
+
+<h2>気になること</h2>
+<ul>
+<li>KOF'98UMや、EXTRAモード（ゲージ点滅中など超必殺技が出せる条件の違い）で同じように滑るかは、まだ確かめていません。</li>
+<li>対戦動画でスライド覇気脚を見たときの感想は「スライド覇気脚のインパクトやばい」でした（2022/09/22の投稿）。実戦でどこまで使えるかは、ガードできない時間が長い点も含めて、これからの課題です。</li>
+</ul>
+
+<details class="more"><summary>出典・関連ページ</summary>
+<ul class="src">
+<li>777さんの投稿（2014/01/18、<a href="https://twitter.com/mot_csb/status/424423685974261760">MOTのリツイート</a>）</li>
+<li>MOTの投稿（<a href="https://twitter.com/mot_csb/status/1572916145002549248">2022/09/22</a>）：対戦動画「KOF 98 It`s VS Cheng Long」の19:25の場面について</li>
+<li><a href="./kim-mai-athena-notes-2014-2019.html">KOF'98 キム・舞・アテナの攻略メモ（2014〜2019年）</a></li>
+<li><a href="./move-list.html">KOF'98 技表</a>（覇気脚・鳳凰脚のコマンド）</li>
+</ul>
+</details>
+</div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
