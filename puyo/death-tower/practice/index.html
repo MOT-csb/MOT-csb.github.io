@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>デスタワーの覚え方と練習方法｜Come sono bravo?</title>
+<meta name="description" content="初代ぷよぷよのデスタワーを覚える順番、シミュレータ・とこぷよ・テストAIなどの練習方法、練習で意識すること、教えるときの順番をまとめたページ。">
+<link rel="stylesheet" href="/assets/research.css">
+<style>
+.article{max-width:900px}.article h2{margin-top:2rem}.article h3{margin-top:1.3rem}.lead{font-size:1.05em}
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:12px 0 18px}.boards figure{margin:0}.boards figcaption{font-size:13px;line-height:1.5;margin-top:6px}
+.boards img{max-width:150px;width:100%;height:auto;display:block}
+.pb{display:grid;grid-template-columns:repeat(6,14px);grid-auto-rows:14px;gap:1px;padding:3px;width:max-content;background:#1d2433;border-radius:4px;text-decoration:none}.pb span{display:block;border-radius:50%}
+.p.red{background:#e5484d}.p.blue{background:#3e7bfa}.p.yellow{background:#f5c400}.p.green{background:#30a46c}.p.purple{background:#8e4ec6}.p.garbage{background:#bbb}.p.block{background:#8a8f98;border-radius:2px}
+.quote{border-left:4px solid var(--accent,#245e47);padding:6px 14px;margin:10px 0;background:var(--paper)}.src{font-size:12px;color:var(--muted)}
+details.more{margin:12px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:2px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}
+.article table{width:100%;min-width:0}.article th,.article td{vertical-align:top}
+.steps{padding-left:1.4em}.steps li{margin:6px 0}
+@media(max-width:700px){.article table{display:block;overflow-x:auto;font-size:13px}}.tsumo{line-height:1}.tz{display:inline-flex;flex-direction:column;align-items:center;margin:0 2px 8px;vertical-align:top}.tz small{font-size:10px;color:var(--muted,#667);margin-bottom:2px}.pz{width:12px;height:12px;border-radius:50%;display:block;margin:1px 0}
+.orig{margin:4px 0}.flow{border-left:3px solid var(--line);padding-left:14px}.boards.linear{margin:8px 0 12px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.note{font-size:14px}
+.txtboard{font-family:monospace;line-height:1.15;font-size:14px;background:var(--paper);display:inline-block;padding:6px 10px;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap topline"><a href="/" class="brand">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="hero"><div class="wrap"><div class="breadcrumbs"><a href="/">トップ</a><span aria-hidden="true"> / </span><a href="/puyo/death-tower/">デスタワー</a><span aria-hidden="true"> / </span><b>覚え方と練習方法</b></div><p class="kicker">DEATH TOWER / PRACTICE</p><h1>デスタワーの覚え方と練習方法</h1><p>ゴミが多くても致死にできるところから始めて、組めないパターンを一つずつ直す。練習の方法と教え方をまとめました。</p></div></div>
+<main class="main"><div class="wrap article">
+<style>
+.tw{border-bottom:1px solid var(--line,#ddd);padding:10px 0}.tw p{margin:4px 0;overflow-wrap:anywhere}.twd{font-size:13px;color:var(--muted,#667)}.twi{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.twi img{max-width:min(100%,260px);height:auto;border-radius:6px;border:1px solid var(--line,#ddd)}
+.tblw{overflow-x:auto}
+</style><section class="section">
+<p class="lead">デスタワーは、最初はゴミぷよが多くてもいいので致死にできるようにし、置き方のセオリーを覚えながらゴミを減らしていくのが覚える順番です（<a href="https://x.com/mot_csb/status/698793026710188032">2016/2/14</a>）。練習の中心は、ひとりでのシミュレータととこぷよで、うまく組めないパターンを一つずつ直していくことです（<a href="https://x.com/mot_csb/status/541205281502277632">2014/12/6</a>、<a href="https://x.com/mot_csb/status/463702850908860417">2014/5/7</a>）。</p>
+</section>
+<section class="section" id="order"><h2>覚える順番</h2>
+<ol>
+<li>ゴミぷよが多くてもいいので、致死にできるようにします。教えるときも、ゴミを作りまくってもいいので1式で致死を作れるようにする、という勧め方です（<a href="https://x.com/mot_csb/status/698793026710188032">2016/2/14</a>、<a href="https://x.com/mot_csb/status/429171613435576320">2014/1/31</a>）。</li>
+<li>置き方のセオリーを覚えていくと、ゴミが減ってきます（<a href="https://x.com/mot_csb/status/698793026710188032">2016/2/14</a>）。</li>
+<li>効率よく組めるようになってから、<a href="/puyo/death-tower/speed-vs-efficiency/">速度重視にするか効率重視にするか</a>を選びます（<a href="https://x.com/mot_csb/status/788727788094103552">2016/10/19</a>）。</li>
+</ol>
+<p>最初からゴミを少なく効率よく組もうとしてもうまくいきません。何より、この順番を踏まないと、妥協した置き方ができなくなる、という理由です（<a href="https://x.com/mot_csb/status/698793026710188032">2016/2/14</a>）。</p>
+</section>
+<section class="section" id="methods"><h2>練習の方法</h2>
+<div class="tblw"><table><thead><tr><th>方法</th><th>やり方・目安</th><th>出典</th></tr></thead><tbody>
+<tr><td>シミュレータ</td><td>ひたすらやると、驚くほどうまくなります。対戦するより、シミュレータをやっていた方がうまくなるはず、としています。</td><td><a href="https://x.com/mot_csb/status/541204265788653569">2014/12/6</a>、<a href="https://x.com/mot_csb/status/541205281502277632">2014/12/6</a></td></tr>
+<tr><td>CPU相手のとこぷよ</td><td>スケT相手なら、スケTがぷよを何個落とすまでに連鎖を完成させたかを見ます。2組落とすまでに連鎖が終われば、かなり速く組めています。2010年3月の自分の目標は、最低でも3個落とすまでに致死を安定して組み、2個落とすまでに完成させて起爆すること。2P側でも練習します。</td><td><a href="https://x.com/mot_csb/status/11121313990">2010/3/27</a>、<a href="https://x.com/mot_csb/status/10652721481">2010/3/18</a></td></tr>
+<tr><td>テストAI（Bぷよ）</td><td>最高速と10先を10回やって全部勝てるのを当面の目標にします。相手のネクストを自分のネクストと見間違えてしまうときは、テストAI速度9と対戦してみると分かるかもしれない、とも書いています。</td><td><a href="https://x.com/mot_csb/status/463688248150069249">2014/5/6</a>、<a href="https://x.com/mot_csb/status/542298918017458176">2014/12/9</a></td></tr>
+<tr><td>序盤だけの練習</td><td>致死まで組まずに、最初の5手くらいまでを組む練習。序盤を集中的に鍛えられます。</td><td><a href="https://x.com/mot_csb/status/71061658553954304">2011/5/19</a></td></tr>
+<tr><td>操作の反復</td><td>「5列目に半回転して置く」のような操作だけをひたすら繰り返すと、今までの自分の操作を超えていけます。速いのを当たり前にする練習です。</td><td><a href="https://x.com/mot_csb/status/541220214264709120">2014/12/6</a>、<a href="https://x.com/mot_csb/status/541215188142157825">2014/12/6</a></td></tr>
+<tr><td>目標の人との対戦を見返す</td><td>目標にしている人にBぷよで対戦をお願いし、その対戦をひたすら見返します。同じ配ぷよの捌き方を比べられ、同じ置き方でも操作のコツが分かります。これより効率のいい練習法はないと断言しています。</td><td><a href="https://x.com/mot_csb/status/392954092940558336">2013/10/23</a></td></tr>
+</tbody></table></div>
+<p>補足：ネクスト欄を見る習慣も大事で、意識しないとなかなか身につきません。始まる前に同じ色が2つネクスト欄に表示されていれば、1手目は最速で置けます。そうやってネクスト欄を見る習慣をつけます（<a href="https://x.com/mot_csb/status/541220214264709120">2014/12/6</a>、<a href="https://x.com/mot_csb/status/541224650533908481">2014/12/6</a>）。</p>
+<p>2010年10月には、しばらく離れていたあとに、速度を上げずにネクストを意識していい置き方を探して組むと、新しい発想や忘れていたポイントを思い出した、という投稿もあります（<a href="https://x.com/mot_csb/status/26451246632">2010/10/5</a>）。</p>
+</section>
+<section class="section" id="mindset"><h2>練習で意識すること</h2>
+<ol>
+<li><b>うまく組めないパターンを潰す</b>：これがうまくなる近道です。平均18手かかる人への答えも、うまく組めないパターンを具体的に改善する作業を繰り返すことでした（<a href="https://x.com/mot_csb/status/463702850908860417">2014/5/7</a>、<a href="https://x.com/mot_csb/status/457514714063323137">2014/4/19</a>）。</li>
+<li><b>安易に連鎖移行しない</b>：デスタワーが組めないからと連鎖に移っていると、デスタワーはうまくなりません。何が何でも完成させる覚悟があった方がうまくなる、としています（<a href="https://x.com/mot_csb/status/489533244061138945">2014/7/17</a>）。</li>
+<li><b>1手ごとに振り返る</b>：意識すれば、1手1手置いている最中に考察・反省・改善ができ、これを徹底できれば練習効率が相当上がりそうだ、と書いています（<a href="https://x.com/mot_csb/status/589793301730988036">2015/4/19</a>）。</li>
+<li><b>結果の手数だけで置き方を選ばない</b>：致死までの手数は配ぷよの運に左右されるので、その配ぷよで手数が少なかったという理由だけで置き方を採用すると、結果だけを見ていることになります（<a href="https://x.com/mot_csb/status/549118916593590273">2014/12/28</a>）。</li>
+<li><b>安定するまでは対戦しすぎない</b>：対戦でデスタワーが安定しないのにこだわると勝率が落ちるので、ひとりで練習するときに意識し、ある程度安定するまでは対戦しない方がいい、という考えです（<a href="https://x.com/mot_csb/status/702655687646523392">2016/2/25</a>）。</li>
+</ol>
+<p>目先の勝ち負けを優先して、組みきれないから連鎖移行する、致死が組めないから潰しにいく、という流れになりがちです。それよりも、組みきれるように考察して練習し、自分が正しいと思う戦い方をする方を勧めています。当然、すぐには成果は出ない、とも書いています（<a href="https://x.com/mot_csb/status/788719269706031105">2016/10/19</a>、<a href="https://x.com/mot_csb/status/788719881688535040">2016/10/19</a>）。</p>
+<p>初代ルールはひとりでも考察や練習がしやすいので、対戦相手が現れない細切れの時間でも練習すると、かなり違ってくるはずだ、としています（<a href="https://x.com/mot_csb/status/765779958547542017">2016/8/17</a>）。</p>
+</section>
+<section class="section" id="teach"><h2>教えるとき</h2>
+<p>2016年3月に、デスタワー講座を作るならこの順番、という案を書いています（<a href="https://x.com/mot_csb/status/708274975510102016">2016/3/11</a>）。</p>
+<ol>
+<li>一定の点数を超えると致死になることを教えます。</li>
+<li>点数の増やし方を教えます。</li>
+<li>基本的な組み方を教えます。</li>
+<li>やってはいけないこと（<a href="/puyo/death-tower/amateur-avoidance/">アマチュア</a>）を教えます。</li>
+</ol>
+<ul>
+<li>まったく組めない人、少しは組める人、ある程度組める人で教え方を変えます（<a href="https://x.com/mot_csb/status/708275681608663041">2016/3/11</a>）。</li>
+<li>教えるのは1式と3式だけにした方がよさそうで、色々教えてもマスターできないだろう、としています（<a href="https://x.com/mot_csb/status/708275880204771329">2016/3/11</a>）。</li>
+<li>きれいに組もうとしすぎて、ぷよを無駄にしないようにしすぎた結果、かえって大量に無駄にしてしまう例をよく見るので、ゴミを噛ませて形を整えることを教えます（<a href="https://x.com/mot_csb/status/708283972078338048">2016/3/11</a>）。</li>
+<li>致死量の判断は、机上とシミュレータで検討したうえで数をこなして慣れていくものだと伝えます（<a href="https://x.com/mot_csb/status/708284181009203200">2016/3/11</a>）。詳しくは<a href="/puyo/death-tower/lethal-amount/">致死量と起爆判断</a>。</li>
+<li>デスタワーは考え方によって組み方が変わるので、考え方の違う人たちがそれぞれのいい置き方を示すと、初級者はパンクしてしまいます。その人が何をしたいか、何を気にしているかを聞いて、それに合うアドバイスをします（<a href="https://x.com/mot_csb/status/540463921727934464">2014/12/4</a>、<a href="https://x.com/mot_csb/status/693221963867631616">2016/1/30</a>）。</li>
+<li>重要度が高く難易度が低いことから教えたいが、初心者は重要度が低く難易度が高いことを好む傾向がある、という話を格闘ゲームの例で書いています。効率的な上達法ではあっても、楽しい方法ではないのかもしれない、とも書いています（<a href="https://x.com/mot_csb/status/567269832358256641">2015/2/16</a>、<a href="https://x.com/mot_csb/status/567270628948840448">2015/2/16</a>）。</li>
+</ul>
+</section>
+<section class="section" id="betsu"><h2>似ているが別の話</h2>
+<ul>
+<li><a href="/puyo/death-tower/speed-vs-efficiency/">速度重視型と効率重視型</a>：練習の方向そのものを、速度と効率のどちらに寄せるかの話です。</li>
+<li><a href="/puyo/death-tower/amateur-avoidance/">5式でのアマチュア防止</a>：やってはいけない置き方の具体例です。</li>
+<li><a href="/puyo/death-tower/opening-chart/">序盤早見表</a>：序盤だけの練習をするときの、手ごとの置き方の一覧です。</li>
+</ul>
+</section>
+<section class="section" id="kininaru"><h2>気になること</h2>
+<ul>
+<li>「デスタワー有利の配ぷよ」という判断も、練習や考察で変わるかもしれない、と書いています（<a href="https://x.com/mot_csb/status/765780822951600129">2016/8/17</a>）。どの配ぷよの判断が変わったかを示した記録は見つかっていません。</li>
+<li>2016年7月には、「5式まで覚えないといけないのか……」という投稿を見かけたことについて、開発するのは楽しいけど大変、真似するのは楽だけど苦痛、と書いています（<a href="https://x.com/mot_csb/status/749908871880159232">2016/7/4</a>）。講座案の1式と3式だけにする話（<a href="https://x.com/mot_csb/status/708275880204771329">2016/3/11</a>）と、どこまで覚えるべきかの線引きは、まとまった資料がありません。</li>
+</ul>
+</section>
+<section class="section"><details class="more"><summary>元の投稿（全文）</summary><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/10652721481">2010年3月18日</a></p><p>デスタワー練習メモ：2P側でもとこぷよで練習するようにしよう。1P2P共通の目標で、スケT相手で、最低でもスケTがぷよを３個落とすまでには致死を安定して組みたい。で、目標はスケTがぷよを２個落とすまでに致死を完成させて起爆すること。</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/11121313990">2010年3月27日</a></p><p>@Mr_shootingstar はじめまして、横レス失礼します。スケT相手なら、スケTがぷよ何個落とすまでに連鎖を完成させたかを見るといいかもしれません。スケTが２組落とすまでに連鎖が終われば、結構早く組めてると思います。</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/71061658553954304">2011年5月19日</a></p><p>デスタワー練習メモ。致死まで組まずに最初の５手くらいまでを組む練習も有効みたい。序盤を集中的に鍛えられる。</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/26451246632">2010年10月5日</a></p><p>久しぶりに携帯アプリでデスタワーの練習してみました。速度を上げず、ネクストぷよを意識しつついい置き方を模索して組むと、新しい発想や忘れていたポイントを思い出しました。しばらく離れていたおかげかも？</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/392954092940558336">2013年10月23日</a></p><p>デスタワーに関して<br>自分が目標にしてる人にＢぷよで対戦をお願いするのが超有効です。<br>対戦してもらえたら、その対戦をひたすら見返すのです。<br>同じ配ぷよの捌き方を比較できますし、同じぷよの置き方でも操作のコツが勉強できます。<br>これより効率がいい練習法は他にないと断言できます。</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/429171613435576320">2014年1月31日</a></p><p>@Halu_nie ゴミを作りまくってもいいので、１式で致死を作れるようになるように教えるといいんじゃないかな、と思います。ノウハウがわかってくるとゴミも減るでしょうし。</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/463688248150069249">2014年5月6日</a></p><p>@tarboh_1985 もしもう達成されていたら申し訳ないですが……テストAIの最高速と10先を10回やって全部勝てるのを当面の目標にするといいと思います。そこまでいけるとかなり違ってくるはず</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/463702850908860417">2014年5月7日</a></p><p>@tarboh_1985 とてもいいと思います！うまく組めないパターンを潰していくのがうまくなる近道だと思います。</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/489533244061138945">2014年7月17日</a></p><p>「タワー 連鎖」で呟き検索すると、デスタワーから連鎖移行する呟きがかなりヒットする<br>デスタワーが組めないから安易に連鎖に移行しているとデスタワーはうまくならない<br>「何がなんでもデスタワーを完成させてやる」という覚悟があった方がうまくなる</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/541204265788653569">2014年12月6日</a></p><p>@ushimula ひたすらシミュレータやるとびっくりするくらいうまくなります！</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/541205281502277632">2014年12月6日</a></p><p>@ushimula 対戦するよりはシミュレータやってた方がうまくなるはずです！</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/541215188142157825">2014年12月6日</a></p><p>@ushimula @kicker_01 速度を上げる練習もするといいです。速いのを当たり前にする練習</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/541220214264709120">2014年12月6日</a></p><p>@ushimula @kicker_01 <br>例えば、「5列目に半回転して置く」という操作だけをひたすら繰り返していくと、今までの自分の操作を超えていけるはずです<br>ネクスト欄を見るのはかなり大事で、意識してやらないとなかなか身に付かないと思います</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/541224650533908481">2014年12月6日</a></p><p>@ushimula @kicker_01 1手目を考えるとわかりやすいです。<br>始まる前に同じ色が2つネクスト欄に表示されてたら、1手目は最速で置けますよね？<br>そんな感じで、ネクスト欄を見る習慣を付けるといいんです</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/542298918017458176">2014年12月9日</a></p><p>@ushimula 自分も時々なります。試しに、テストAI速度9と対戦してみるとわかるかも</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/549118916593590273">2014年12月28日</a></p><p>@ushimula なるほどです<br>致死までの手数は配ぷよという運要素に左右されがちなので、手数が少なくてもそれはたまたまかもしれません<br>その配ぷよで手数が少ないからという理由だけでその置き方を採用するのは、結果だけを見ていいと考えてるだけなので、本当はいい置き方ではないかも</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/539802128286355456">2014年12月3日</a></p><p>デスタワーに関してはやよいと学ぶぷよ講座６のコメントがいいこと言ってる<br>http://www.nicovideo.jp/watch/sm10212241<br>「ただ組む」のと「実戦で使いこなす」の間に果てしない溝がある連鎖。だから「こんなもん実戦じゃ使えねえよ」と言ってる奴が多い。</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/540463921727934464">2014年12月4日</a></p><p>デスタワーは考え方によって組み方が変わる<br>なので考え方が違う人達が初級者さんに自分がいいと思う置き方を提示するとパンクしてしまうと思う<br>個人的には、その初級者さんが何を望んでるかを聞いて、それに適したアドバイスをするといいと思う</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/567269832358256641">2015年2月16日</a></p><p>重要度と難易度がある<br>自分は重要度が高くて難易度が低いこと（ダウン回避や基本連続技）から教えようとする<br>初心者さんや初級者さんは重要度が低くて難易度が高いこと（端限定即死連続技など）をするのが好きな傾向がある</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/567270628948840448">2015年2月16日</a></p><p>@mot_csb <br>自分が提唱する上達法自体には自信がある<br>でも初心者さんや初級者さんがそのルートを選ぶとは限らない<br>効率的な上達方法ではあるけど楽しい方法ではないのかもしれない</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/589793301730988036">2015年4月19日</a></p><p>デスタワー<br>意識すれば１手１手置いてる最中に考察と反省と改善ができるな<br>これを徹底できれば練習効率が相当上がりそう</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/693221963867631616">2016年1月30日</a></p><p>デスタワー初心者が何をしたいか<br>デスタワー初心者が何を気にしてるか<br><br>を確認するのが大事<br><br>知ってることを押し付けるのは混乱させる可能性が高い(初心者本人は混乱してることに気付かないかもしれないけど)</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/698793026710188032">2016年2月14日</a></p><p>デスタワーを覚える手順<br>最初のうちはゴミが多くてもいいので致死にできればいいと思う<br>置き方のセオリーを覚えていくとゴミが減ってくる<br>最初からゴミ少なく効率よく組もうとしてもうまくいかない<br><br>何より、その手順を踏まないと「妥協した置き方」ができなくなる</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/702655687646523392">2016年2月25日</a></p><p>対戦だとデスタワーが安定しないのに拘ってたら勝率が落ちるので、一人で練習する時に意識するとよさそう<br><br>さらに言えば、ある程度デスタワーが安定するまでは対戦しない方がいいと思う</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/708274975510102016">2016年3月11日</a></p><p>デスタワー講座を考えてみる<br><br>一定の点数を超えると致死になると教える<br>↓<br>点数の増やし方を教える<br>↓<br>基本的な組み方を教える<br>↓<br>やってはいけないこと(アマチュア)を教える<br><br>多分これでいけそう</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/708275681608663041">2016年3月11日</a></p><p>まったく組めない人<br><br>少しは組める人<br><br>ある程度組める人<br><br>で教え方を変えた方がよさそう</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/708275880204771329">2016年3月11日</a></p><p>教える場合は1式と3式だけにした方がよさそう<br><br>色々と教えてもマスターできないだろうし</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/708283972078338048">2016年3月11日</a></p><p>キレイに組もうとしすぎて、ぷよをムダにしないようにしようとしすぎて、結局ぷよを大量にムダにしてしまうのもよくみる<br><br>ゴミを噛ませて形を整えることを教える</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/708284181009203200">2016年3月11日</a></p><p>致死量の判断は机上とシミュレータで検討した上で数をこなすことで慣れていくことを伝える</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/749908871880159232">2016年7月4日</a></p><p>デスタワーで呟き検索をすると、「5式まで覚えないといけないのか……」という呟きがヒットするけど、これも(その人にとって)最初から提示されたものだから面倒に感じるのかも<br><br>開発するのは楽しいけど大変<br>真似するのは楽だけど苦痛</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/765779958547542017">2016年8月17日</a></p><p>対戦しようとしても対戦相手が現れない時とかがありますよね<br><br>初代ぷよルールは一人でも考察や練習がしやすいので、その細切れの時間でも考察や練習することでかなり違ってくるはず</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/765780822951600129">2016年8月17日</a></p><p>「デスタワー有利の配ぷよ」という判断も練習や考察することで変わるかもしれない</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/788719269706031105">2016年10月19日</a></p><p>うまくなること<br>今勝てるように工夫すること<br><br>後者の方が優先されがちな風潮があると思う<br><br>デスタワーを組みきれないから連鎖移行したり<br>致死が組みきれないから潰しにいったり<br>潰しの方が勝てるから潰しメインにしたり<br><br>※推敲してないので誤解を招く表現になってたらごめんなさい</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/788719881688535040">2016年10月19日</a></p><p>デスタワーを組みきれるようになるように考察して練習する<br>致死が組みきれるように考察して練習する<br>目先の勝ち負けよりも自分が正しいと思う闘い方をする<br><br>というのが前者のイメージですね<br><br>当然、すぐには成果はでない</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/461847245340409856">2014年5月1日</a></p><p>デスタワーの練習をしてる時、起爆する前から致死完成してるのがわかるから起爆したらギブして次にいったりしてる。もはやデスタワーが完成することに感動がなくなってる。</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/4566336710">2009年10月3日</a></p><p>デスタワーメモ：これからは、練習してて「これはいい置き方だ！」と思ったものをそのまま記事にしよう。</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/788727788094103552">2016年10月19日</a></p><p>効率よく組めるようになってから<br><br>速度重視にするか<br>効率重視にするか<br>を選ぶ感じ<br><br>これなら、速度を出しつつもピンポイントで速度を落として効率を重視したりもできるはず</p></div><div class="tw"><p class="twd"><a href="https://x.com/mot_csb/status/457514714063323137">2014年4月19日</a></p><p>うまく組めないパターンを具体的に改善する作業を繰り返すのが一番です RT @ptpt_syokiaba デスタワー勢の人に質問です<br>完成まで平均18手かかります<br>どうしたらスムーズにいけますか？</p></div></details></section>
+<p><a href="/puyo/death-tower/">デスタワー攻略へ戻る</a></p>
+</div></main>
+<footer class="footer"><div class="wrap">Come sono bravo?　｜　作成：MOT<br>ゲームの権利は各権利者に帰属します。</div></footer>
+</body>
+</html>
