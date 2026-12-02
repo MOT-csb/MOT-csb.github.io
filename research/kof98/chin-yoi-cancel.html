@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOF'98 チン：酔いキャンの仕組みとずらし押し｜Come sono bravo?</title><meta name="description" content="KOF'98チンの酔いキャンは、酔管巻翁の最中にABCDを押してその場で立ちに戻る技術です。ABCDがそろう条件、Cを先に押すと立ちCが出る理由、酔管巻翁が出直してしまう条件をまとめました。"><link rel="stylesheet" href="/assets/research.css">
+<style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.6em;vertical-align:top}.article th{background:var(--soft,#eff3f0)}.note{background:var(--soft,#eff3f0);padding:12px 16px;border-left:4px solid var(--accent,#416958)}.scroll{overflow-x:auto}.src{font-size:.9em}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h3{font-size:1.05em}</style></head>
+<body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof98-top.html">KOF'98</a> / <a href="/research/kof98/index.html">研究アーカイブ</a> / <b>チン：酔いキャンの仕組みとずらし押し</b></div></div>
+<main class="main"><div class="wrap article">
+<h1>KOF'98 チン：酔いキャンの仕組みとずらし押し</h1>
+<p class="lead">酔管巻翁（22＋AかC）の最中にA・B・C・Dの4つを押すと、残りの動作を待たずに<strong>そのフレームで立ちに戻ります</strong>（酔いキャン）。戻った後に出る通常技は押す順番で決まり、<strong>Cを先に押して残りのABDを1〜3F遅らせると、立ちCが出ます</strong>。</p>
+
+<h2>原則：4F以内にABCDがそろったフレームで立ちに戻る</h2>
+<p>酔管巻翁は、2F目から毎フレーム「直近4F（そのフレームを含む）に新しく押されたボタン」を調べます。A・B・C・Dの4つがそろっていれば、その場で立ちに戻ります。戻るための動作はありません。</p>
+<div class="scroll"><table>
+<thead><tr><th>押し方（酔管巻翁の最中）</th><th>結果</th><th>立ちに戻ってから通常技が出るまで</th></tr></thead>
+<tbody>
+<tr><td>ABCDを同時に押す</td><td>酔いキャン成立 → 立ちA（距離で近・遠）</td><td>4F</td></tr>
+<tr><td>Cを押し、1F後にABD</td><td>酔いキャン成立 → 立ちC</td><td>3F</td></tr>
+<tr><td>Cを押し、2F後にABD</td><td>酔いキャン成立 → 立ちC</td><td>2F</td></tr>
+<tr><td>Cを押し、3F後にABD</td><td>酔いキャン成立 → 立ちC</td><td>1F</td></tr>
+<tr><td>Cを押し、4F以上たってからABD</td><td>成立しない（酔管巻翁が続く）</td><td>－</td></tr>
+<tr><td>ABDを押し、1F後にC</td><td>酔いキャン成立 → 立ちA</td><td>3F</td></tr>
+<tr><td>Dを押し、2F後にABCD</td><td>酔いキャン成立 → 立ちD</td><td>2F</td></tr>
+</tbody></table></div>
+<p>どの押し方でも、通常技が動き始めるのは「最初に押したボタンから4F後」で変わりません。ずらすほど立ちに戻るのが遅くなり、その分だけ立っている時間が短くなります。</p>
+
+<h2>Cを先に押すと立ちCが出る仕組み</h2>
+<ol class="flow">
+<li>'98の通常技は、ボタンを押したそのフレームではなく、<strong>4F前に押されたボタンを見て</strong>選ばれます。同じフレームにAとCDを押すと、CD（ふっとばし攻撃）は4F待たずに出ますが、立ちAは4F遅れて動き始めます。</li>
+<li>酔管巻翁の最中は通常技を選びませんが、押したボタンの記録は毎フレーム進んでいます。</li>
+<li>ABCDが4F以内にそろったフレームで立ちに戻り、そこから通常技の選択が働くようになります。</li>
+<li>「4F前に押されたボタン」がCだけなら立ちCが出ます。4つを同時に押した場合はA・B・C・Dの順に調べるので、Aが優先されて立ちAになります。</li>
+</ol>
+<p>つまり、先に押したボタンは酔管巻翁の間に「4F後に出す通常技」として予約され、残りのボタンで酔いがほどけた直後にそれが出ます。予約できるのは4Fの窓に入っている間だけなので、ずらしは3Fまでです。</p>
+
+<h2>例外その1：22の入力が残っていると酔管巻翁が出直す</h2>
+<p>酔管巻翁のコマンドは、2回目の↓を離してから13F後にAを押しても成立します。この間にABCDを押すと、中のAやCで酔管巻翁がもう一度出ることがあります。</p>
+<ul>
+<li>近C → キャンセル22＋A → Cを先に押してABD、という流れでは、22＋Aの↓を離してから10F以内にCを押すと、Cで<strong>強の酔管巻翁が出直して</strong>そのまま止まりました。12F以上あけると、出直しても次のフレームにまた酔いがほどけて立ちCが出ました。</li>
+<li>強の酔管巻翁は何もしないと121F続く（弱は61F）ので、出直すと大きな隙になります。</li>
+</ul>
+
+<h2>例外その2：レバーを新しく入れると成立しない</h2>
+<p>ABCDと同じ4Fの窓の中でレバーを新しく入れると、酔いキャンは成立しません（例：↓に入れ直しながらABCD）。前からレバーを入れっぱなしにしているだけなら成立し、後ろに入れっぱなしにしていても、立ちに戻った後に通常技が出ました。</p>
+<p>補足：前（相手側）にレバーを入れた状態でAかCが出る時機になると、ABCDより先に派生技の蝶襲鯥魚（6＋AかC）が出ることがあります。</p>
+
+<h2>似ているが別の話</h2>
+<ul>
+<li><strong>望月酔（22＋BかD）のABCD：</strong>望月酔もABCDで止められますが、こちらは起き上がりの動作（28F）を経てから立ちに戻ります。酔管巻翁のように、その場で立ちに戻るわけではありません。'96の望月酔は<a href="/research/kof96/chin-counter.html">KOF'96のチン対策</a>にまとめています。</li>
+<li><strong>キムの覇気キャン：</strong>必殺技の残りを打ち切って元の状態に戻る点は似ていますが、条件も仕組みも別です。<a href="./kim-slide-hakikyaku.html">スライド覇気脚のページ</a>を参照してください。</li>
+</ul>
+
+<h2>気になること</h2>
+<ul>
+<li>酔い状態を「打撃無敵」と説明する攻略情報がありますが、'98で弱の酔管巻翁の12F目にユリの近Cを重ねたところ、ふつうに当たりました。無敵がある時間や、'98UMとの違いはまだ調べていません。</li>
+<li>近C → 酔いキャン → 立ちC のような連続技が、どの距離・どのキャラにつながるかは未整理です。中央で近Cを当てた例では、出直しを避けて最速で酔いキャンしても、相手ののけぞりが切れる前に立ちCが届くかどうかが距離しだいでした。</li>
+</ul>
+
+<details class="more"><summary>詳しい条件と出典</summary>
+<h3>4Fの窓の数え方</h3>
+<p>ボタンとレバーの「新しく押した」記録は、そのフレームを含む直近4Fぶんがまとめて調べられます。酔いキャンが成立するのは、この窓の中身がちょうどA・B・C・Dの4つだけのときです。押しっぱなしのボタンは「新しく押した」に入らないので、22＋AのAを押したまま残りのBCDを押しても、Aの押した瞬間が窓から外れていれば成立しません。</p>
+<h3>酔管巻翁の長さ</h3>
+<div class="scroll"><table>
+<thead><tr><th>版</th><th>何もしない場合の長さ</th><th>酔いキャンの受付</th></tr></thead>
+<tbody>
+<tr><td>酔管巻翁 [弱]（22＋A）</td><td>61F</td><td>2F目から最後まで</td></tr>
+<tr><td>酔管巻翁 [強]（22＋C）</td><td>121F</td><td>2F目から最後まで</td></tr>
+</tbody></table></div>
+<p>補足：近Cからキャンセルした場合、酔管巻翁が始まるのは近Cのヒットストップが終わってからです。</p>
+<h3>出典・関連ページ</h3>
+<ul class="src">
+<li>酔いキャンの定義：<a href="https://w.atwiki.jp/kof98/pages/98.html">鎮 元斎 - The King Of Fighters '98 DREAM MATCH NEVER ENDS @ wiki</a>「チンの酔いキャンは例えば、立C→キャンセル酔う→Cを先に押してずらして残りのABDを押す（これで酔いをキャンセルしつつ再び立Cが自動で出る）ってカンジ。」</li>
+<li><a href="./move-list.html">KOF'98 技表</a>（酔管巻翁・望月酔・派生技のコマンド）</li>
+<li><a href="/research/kof96/chin-counter.html">KOF'96 チン対策：望月酔とジャンプCDの研究整理</a></li>
+</ul>
+</details>
+</div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
