@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<title>月初の来訪イベント・茶器分布・一向一揆・天災（台風・大雪・疫病・地震）｜信長の野望・武将風雲録（MSX2版）｜Come sono bravo?</title><meta name="description" content="MSX2版『武将風雲録』の月初に訪れる14人の来訪者と、隠しメニュー「茶器分布」を開放する条件、本願寺の一向一揆が起きる条件、台風の被害。">
+<title>月初の来訪イベント・茶器分布・一向一揆・天災（台風・大雪・疫病・地震）｜信長の野望・武将風雲録（MSX2版）｜Come sono bravo?</title><meta name="description" content="MSX2版『武将風雲録』の月初に訪れる14人の来訪者と、隠しメニュー「茶器分布」を開放する条件、本願寺の一向一揆が起きる条件、民の不満への対処、台風の被害。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="/assets/research.css"></head><body><header class="header"><div class="wrap topline"><a href="/" class="brand">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
 <div class="hero"><div class="wrap"><div class="breadcrumbs"><a href="/">トップ</a><span aria-hidden="true"> / </span><a href="/msx/">MSX</a><span aria-hidden="true"> / </span><a href="/msx/nobunaga-fuunroku/">信長の野望・武将風雲録（MSX2版）</a><span aria-hidden="true"> / </span><b>月初の来訪イベント・茶器分布・一向一揆・台風</b></div><p class="kicker">GAMEPLAY / MONTHLY EVENTS</p><h1>月初の来訪イベント・茶器分布・一向一揆・台風</h1><p>月初に訪れる14人の来訪者と、情報メニューに隠れている「茶器分布」を開放する条件、本願寺による一向一揆が起きる条件をまとめました。</p></div></div><main class="main"><div class="wrap">
@@ -186,6 +186,41 @@
 <p class="small">本願寺家が滅びると一向一揆は起きなくなります。友好度については<a href="diplomacy.html">外交の成功条件</a>の対応表を参照してください。</p>
 </section>
 
+<section class="section" id="fuman"><h2>民の不満（各地で一揆衆が蜂起）</h2>
+<div class="statement"><p><b>ポイント：</b>民の不満は1か国だけでは起きません。不満を持つ国が全国で<b>3〜7か国以上</b>そろった月に、それらの国でまとめて起きます。プレイヤーの国では「金を与える」が一番確実ですが、<b>金が足りないと有り金を全部取られたうえに一揆</b>になります。</p></div>
+<p>「各地で一揆衆が蜂起しております」と出たあと、対象の国ごとに「〇〇で民が不満を申し立てております」と出て、民忠・金・米・兵を見ながら「1金を与える　2米を与える　3鎮圧する　4説得しない」から選びます。取り消しはできません。最後に「内政を怠った報いです」と出ます。</p>
+<h3>起きる時期</h3>
+<p>判定があるのは、西暦を4で割った余りと、月を4で割った余りが同じ月だけです（1560年なら4・8・12月、1561年なら1・5・9月）。7月の豊作・凶作が起きた月は判定しません。ここで民の不満が起きると、その月の台風・大雪・疫病・地震の判定はありません。</p>
+<p>シナリオ1では1558年、シナリオ2では1574年になるまで起きません。</p>
+<h3>不満を持つ国の選ばれ方</h3>
+<p>判定の月に、持ち主のいる国を1つずつ見ていきます。</p>
+<ol class="contents">
+<li>前回の民の不満を<b>鎮圧で収めた国</b>は、民忠に関係なく必ず選ばれます。</li>
+<li>民忠が<b>90以上</b>の国は選ばれません。</li>
+<li>民忠が<b>40以下で、金が500未満</b>の国も選ばれません。</li>
+<li>それ以外の国は、（兵の平方根 ＋ 100 − 民忠）÷ 4 ％で選ばれます。プレイヤーの家の国はさらに＋難易度％です。たとえば民忠50・兵100なら15%、民忠20・兵400なら25%です。</li>
+</ol>
+<p>選ばれた国が全国で3〜7か国（毎回のくじ）に届かなければ、その月は何も起きません。兵が多いほど選ばれやすく、民忠が高いほど選ばれにくくなります。</p>
+<h3>選択肢ごとの結果</h3>
+<div class="table-scroll"><table><thead><tr><th>選択</th><th>払うもの</th><th>成功の条件</th><th>成功したとき</th></tr></thead><tbody>
+<tr><td>1 金を与える</td><td>商業価値 ×（160 − 民忠）÷ 2 ÷ 100</td><td>金がその額以上ある</td><td>「誠意が民の心を動かしました」。民忠＋2以上（払った額が多いほど上がりやすい）</td></tr>
+<tr><td>2 米を与える</td><td>石高 ×（130 − 民忠）÷ 2 ÷ 100</td><td>兵糧がその額以上ある</td><td>同上</td></tr>
+<tr><td>3 鎮圧する</td><td>兵の1〜5%</td><td>減ったあとの兵で、5 × 兵の平方根 ＞（120 − 民忠）÷ 2</td><td>「この場は治まりましたが、油断はできません」。民忠−1〜3。次の判定の月には必ず選ばれる</td></tr>
+<tr><td>4 説得しない</td><td>なし</td><td>必ず失敗</td><td>―</td></tr>
+</tbody></table></div>
+<p>払う額は画面に出ません。金や兵糧が足りないときは、あるだけ全部を取られて失敗になります。たとえば商業価値200・民忠40の国では金120が要り、金100しかなければ金が0になって一揆が起きます。</p>
+<p>鎮圧に必要な兵（兵が減ったあとの数）の目安は、民忠0で169、民忠20で121、民忠40で81、民忠60で49、民忠80で25です。</p>
+<h3>失敗したとき（一揆）</h3>
+<p>金・米で失敗すると「説得のかいなく、一揆が起こりました」、鎮圧の失敗と説得しないときは「一揆衆は実力行使に及びました」と出ます。</p>
+<ul class="contents">
+<li>石高と商業価値が、（100 −（120 − 民忠）÷ 4）％になります。民忠40なら80%、民忠0なら70%です。</li>
+<li>プレイヤーが直接治める国では、この割合がさらに（2 × 難易度）だけ下がります。実力モード（難易度5）なら10%多く減り、民忠40で70%になります。</li>
+<li>プレイヤーが直接治める国では、先に文化度が0〜2下がり、商業価値が文化度×10を超えていればそこまで下がります。</li>
+</ul>
+<h3>コンピュータの国と委任した国</h3>
+<p>コンピュータの国と委任した国は、自動で「金が足りれば金、だめなら米、それもだめなら鎮圧」を選びます。払えない金や米を選ぶことはありません。さらに<b>コンピュータの家は、金は半額、米は3分の1</b>で済みます（委任した国はプレイヤーの家なので割引はありません）。</p>
+</section>
+
 <section class="section" id="frois"><h2>ルイス＝フロイスの布教</h2>
 <p>ルイス＝フロイスが来ると「布教を許しますか」と聞かれます。</p>
 <div class="table-scroll"><table><thead><tr><th>国</th><th>布教が広まる確率</th></tr></thead><tbody>
@@ -207,6 +242,7 @@
 <div class="table-scroll"><table><thead><tr><th>時期</th><th>できごと</th><th>確率</th></tr></thead><tbody>
 <tr><td>7月</td><td>豊作</td><td>75% ×（45 − 5×難易度）%。難易度3なら約23%</td></tr>
 <tr><td>7月</td><td>凶作</td><td>25% ×（30 ＋ 5×難易度）%。難易度3なら約11%</td></tr>
+<tr><td>西暦を4で割った余りと、月を4で割った余りが同じ月</td><td><a href="#fuman">民の不満（各地で一揆衆が蜂起）</a></td><td>不満を持つ国が全国で3〜7か国以上そろったとき</td></tr>
 <tr><td>4〜6月</td><td><a href="#typhoon">台風</a></td><td>15%</td></tr>
 <tr><td>10〜12月</td><td>大雪</td><td>10%（どこにも雪が残っていないとき）</td></tr>
 <tr><td>上で何も起きなかった月</td><td>疫病</td><td>約6%（8%のうち4分の3）</td></tr>
