@@ -1,6 +1,282 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="description" content="ジャンプの予備動作中に必殺技を入れる離陸入力。空中食らいになるかどうかは技によって違います。"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOF'94：離陸入力と空中食らいの例外｜Come sono bravo?</title><link rel="stylesheet" href="/assets/research.css"><style>.article{max-width:1000px}.article p,.article li{line-height:1.85}.article h2{margin-top:1.9em}.src{background:#eef4ef;border-left:4px solid #58755e;padding:10px 14px}.scroll{overflow-x:auto;max-width:100%}.article table{border-collapse:collapse;width:100%;min-width:610px}.article th,.article td{border:1px solid #b4c2b7;padding:9px;text-align:left;vertical-align:top}.article th{background:#edf3ef}</style></head><body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header><div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof94-top.html">KOF'94</a> / <a href="./index.html">研究アーカイブ</a></div></div><main class="main"><div class="wrap article"><!-- chara-nav:start --><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof94-top.html#c-heidern">KOF&#x27;94 キャラ選択</a><span>›</span><b>ハイデルン</b></p><p class="cn-links"><a href="/research/kof94/frame-data-ikari-team-2010-2011.html#177731985">ブログの表（チーム別ページ内）</a></p><details open><summary>攻略・研究ページ 6件</summary><ul><li><a href="/research/kof94/heidern-strategy-2023-2024.html">ハイデルンの戦い方と対策</a></li><li><a href="/research/kof94/heidern-storm-damage-2024.html">ストームブリンガーのダメージ置き換え</a></li><li><a href="/research/kof94/character-notes-2010-2012.html">キャラ別の使い方と対策メモ（2010～2012年）</a></li><li><a href="/research/kof94/down-throw-timing-2001-2003.html">ダウン投げ</a></li><li><a href="/research/kof94/hyperjump-2024.html">大ジャンプの入力と使いどころ</a></li><li><b>離陸入力と空中食らいの例外</b></li></ul></details></nav><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof94-top.html#c-ralf">KOF&#x27;94 キャラ選択</a><span>›</span><b>ラルフ</b></p><p class="cn-links"><a href="/research/kof94/frame-data-ikari-team-2010-2011.html#180979768">ブログの表（チーム別ページ内）</a> ／ <a href="/94ralf.htm">旧サイトの攻略</a> ／ <a href="/94racl-hikaku.html">ラルフとクラークの比較（旧サイト）</a></p><details open><summary>攻略・研究ページ 5件</summary><ul><li><a href="/research/kof94/ralf-clark-strategy-2023-2024.html">ラルフとクラークの戦い方と対策</a></li><li><a href="/research/kof94/ralf-clark-2003-comparison.html">ラルフとクラークの違い</a></li><li><a href="/research/kof94/down-throw-timing-2001-2003.html">ダウン投げ</a></li><li><b>離陸入力と空中食らいの例外</b></li><li><a href="/research/kof94/player-side-frame-differences-2011-2023.html">1Pと2Pで変わること</a></li></ul></details></nav><!-- chara-nav:end --><h1>KOF'94：離陸入力と空中食らいの例外</h1>
-<p class="lead">離陸入力は、ジャンプの予備動作中に必殺技のコマンドを入れて、地上の技を空中判定（離陸属性）で出す方法です。離陸属性が付いた技は、動作中に攻撃を受けても空中食らいになるので、反撃されたときの被害が減ります。ただし、離陸入力をしても空中食らいになるとは限らず、技によって違います。</p>
-<p>技によって違う、という点は<a href="https://x.com/mot_csb/status/1719300597508382917">2023年10月31日のX投稿</a>にあります。</p>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="description" content="KOF'94で離陸入力した必殺技が空中判定になる仕組みと、上を入れても空中判定にならない技（ムーンスラッシャー・タイガーキックなど）の一覧。"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOF'94：離陸入力と空中食らいの例外｜Come sono bravo?</title><link rel="stylesheet" href="/assets/research.css"><style>.article{max-width:1000px}.article p,.article li{line-height:1.85}.article h2{margin-top:1.9em}.src{background:#eef4ef;border-left:4px solid #58755e;padding:10px 14px}.scroll{overflow-x:auto;max-width:100%}.article table{border-collapse:collapse;width:100%;min-width:610px}.article th,.article td{border:1px solid #b4c2b7;padding:9px;text-align:left;vertical-align:top}.article th{background:#edf3ef}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid #c9d5cc;border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:#416958;color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid #c9d5cc;border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid #c9d5cc;margin-bottom:8px}.air{color:#1d5f8a;font-weight:700}.gnd{color:#8a3b1d;font-weight:700}.small{font-size:.9em}</style></head><body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header><div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof94-top.html">KOF'94</a> / <a href="./index.html">研究アーカイブ</a></div></div><main class="main"><div class="wrap article"><!-- chara-nav:start --><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof94-top.html#c-heidern">KOF&#x27;94 キャラ選択</a><span>›</span><b>ハイデルン</b></p><p class="cn-links"><a href="/research/kof94/frame-data-ikari-team-2010-2011.html#177731985">ブログの表（チーム別ページ内）</a></p><details open><summary>攻略・研究ページ 6件</summary><ul><li><a href="/research/kof94/heidern-strategy-2023-2024.html">ハイデルンの戦い方と対策</a></li><li><a href="/research/kof94/heidern-storm-damage-2024.html">ストームブリンガーのダメージ置き換え</a></li><li><a href="/research/kof94/character-notes-2010-2012.html">キャラ別の使い方と対策メモ（2010～2012年）</a></li><li><a href="/research/kof94/down-throw-timing-2001-2003.html">ダウン投げ</a></li><li><a href="/research/kof94/hyperjump-2024.html">大ジャンプの入力と使いどころ</a></li><li><b>離陸入力と空中食らいの例外</b></li></ul></details></nav><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof94-top.html#c-ralf">KOF&#x27;94 キャラ選択</a><span>›</span><b>ラルフ</b></p><p class="cn-links"><a href="/research/kof94/frame-data-ikari-team-2010-2011.html#180979768">ブログの表（チーム別ページ内）</a> ／ <a href="/94ralf.htm">旧サイトの攻略</a> ／ <a href="/94racl-hikaku.html">ラルフとクラークの比較（旧サイト）</a></p><details open><summary>攻略・研究ページ 5件</summary><ul><li><a href="/research/kof94/ralf-clark-strategy-2023-2024.html">ラルフとクラークの戦い方と対策</a></li><li><a href="/research/kof94/ralf-clark-2003-comparison.html">ラルフとクラークの違い</a></li><li><a href="/research/kof94/down-throw-timing-2001-2003.html">ダウン投げ</a></li><li><b>離陸入力と空中食らいの例外</b></li><li><a href="/research/kof94/player-side-frame-differences-2011-2023.html">1Pと2Pで変わること</a></li></ul></details></nav><!-- chara-nav:end --><h1>KOF'94：離陸入力と空中食らいの例外</h1>
+<p class="lead">KOF'94では、上を入れてジャンプの踏み切りが始まったフレーム（またはその次のフレーム）にボタンを押して地上の必殺技を出すと、<strong>技は「空中」扱いのまま始まり、最後までそのまま</strong>です。動作中に攻撃を受けると空中食らいになります。ただし<strong>ムーンスラッシャー・ブラストアッパー・シャイニングクリスタルビット</strong>などは、技の始めに自分で地上扱いに戻すので、上を入れても空中判定になりません。</p>
+
+<h2>原則：踏み切りから出した技は空中扱いのまま</h2>
+<div class="scroll"><table><thead><tr><th>出し方</th><th>技の動作中に攻撃を受けると</th></tr></thead><tbody>
+<tr><td>普通に出す（地上から）</td><td>地上食らい（浮く技は浮いている間だけ空中食らい）</td></tr>
+<tr><td>離陸入力で出す（踏み切りと同時か直後にボタン）</td><td>空中食らい（浮く技は着地した後は地上食らい）</td></tr>
+<tr><td>離陸入力で出しても、技の始めに地上に戻す技</td><td>地上食らい（例外その1）</td></tr>
+<tr><td>ジャンプの踏み切り（予備動作）そのもの</td><td>1F目から空中食らい</td></tr>
+</tbody></table></div>
+<p><b>空中判定とは：</b>キャラごとに「いま空中にいるか」の印があり、攻撃を受けたときの食らい方（地上食らいか空中食らいか）はこの印で決まります。見た目の高さとは別なので、地面に立ったまま空中判定、ということが起きます。</p>
+
+<h2>なぜ空中扱いのまま残るのか</h2>
+<ol class="flow">
+<li>上を入れると、ジャンプの踏み切りが始まります。踏み切り中は「空中」の印と「踏み切り中」の印の両方が付きます。</li>
+<li>踏み切り中はまだ高さも上下の速度も0なので、地上の必殺技のコマンドが受け付けられます。</li>
+<li>必殺技が始まるとき、「踏み切り中」の印は消えますが、<b>「空中」の印は消えません</b>。</li>
+<li>そのため技は空中扱いのまま進みます。技の処理が地上に戻さない限り、飛び道具でも突進技でも最後まで空中扱いです。宙に浮く技は着地した時点で地上に戻ります。</li>
+<li>攻撃を受けたときは、この「空中」の印を見て空中食らいにします。</li>
+</ol>
+<p>KOF'95では3の段階に処理が足されていて、「踏み切り中で、高さが0」なら「空中」の印も消してから技を始めます。そのため'95では離陸入力しても空中判定になりません（<a href="#kof95">KOF'95との違い</a>）。</p>
+
+<h2>入力</h2>
+<ul>
+<li>技のコマンドのレバー部分を入れたあと、<b>上要素（7・8・9）と同時にボタン</b>を押します。例：地雷震なら623と入れて9＋AかC。</li>
+<li>上を1F先に入れてからボタンでも出ます。2F先だとキャラやジャンプの方向によって、ジャンプ（ジャンプ攻撃）になることがあります。</li>
+<li><b>4タメ6の技</b>（クロスカッター・ガトリングアタック・鉄球粉砕撃・回転飛猿斬・斬影拳）は、タメから直接9＋ボタンでは出ません。<b>6を経由して9＋ボタン</b>で出ます。2020年の「4要素ため⇒69AorCと入力する必要があるかもしれません」のとおりでした。</li>
+<li>連打技（ラルフのバルカンパンチなど）は、8＋ボタンを押した時点で立ち通常技が出て、そこから連打技に変わるので、踏み切りを経由しません（例外その3）。</li>
+</ul>
+
+<h2>例外その1：技の始めに地上に戻す技</h2>
+<p>次の技は、技が始まるときに自分で地上扱いに戻します。上を入れても、離陸入力しても同じです。</p>
+<div class="scroll"><table><thead><tr><th>技</th><th>地上扱いの範囲</th></tr></thead><tbody>
+<tr><td>ハイデルン：ムーンスラッシャー <span class="ver">弱</span> <span class="ver">強</span></td><td>技の全体（踏み切りの1Fだけは技が始まる前なので空中）</td></tr>
+<tr><td>ヘビィ・D!：ブラストアッパー <span class="ver">弱</span> <span class="ver">強</span></td><td>技の全体</td></tr>
+<tr><td>アテナ：シャイニングクリスタルビット</td><td>技の全体</td></tr>
+<tr><td>ジョー：タイガーキック <span class="ver">弱</span> <span class="ver">強</span></td><td>浮くまで（弱1〜7F、強1〜15F）</td></tr>
+<tr><td>ジョー：スラッシュキック <span class="ver">弱</span> <span class="ver">強</span></td><td>浮くまで（1〜17F）</td></tr>
+<tr><td>アンディ：空破弾 <span class="ver">弱</span> <span class="ver">強</span></td><td>浮くまで（弱1〜14F、強1〜16F）</td></tr>
+<tr><td>アンディ：超裂破弾</td><td>浮くまで（1〜21F）</td></tr>
+<tr><td>リョウ・ロバート・タクマ：飛燕疾風脚 <span class="ver">弱</span> <span class="ver">強</span></td><td>浮くまで（1〜17F、タクマは1〜15F）</td></tr>
+</tbody></table></div>
+<p>ムーンスラッシャーは、コマンドの8で踏み切りが始まった1Fだけ空中で、技が始まると地上に戻ります。「判定は空中判定になっているように見えても攻撃を食らうと地上食らいになる」（2023年）という観察は、この1Fを見ていたものと考えられます。</p>
+
+<h2>例外その2：途中で地上に戻る技</h2>
+<ul>
+<li><b>宙に浮く技は、着地すると地上扱い</b>に戻ります。着地後の硬直は地上食らいです。拳崇の龍連牙 <span class="ver">強</span>は、出始めから浮いている間は空中ですが、着地後の67Fは地上です。2020年の調査で「×？」だったのは、この着地後の部分だと考えられます。</li>
+<li>キムの半月斬は、跳ねている間（弱1〜18F、強1〜20F）は空中、その後の硬直（弱33F、強39F）は地上です。普通に出しても、跳ねている12Fは空中判定になります。</li>
+<li>ラッキーのラッキービジョンは、最後の16Fが地上に戻ります（弱1〜26F、強1〜44Fが空中）。</li>
+<li>チャンの鉄球大暴走は、鉄球が相手に当たった後の演出に入ると地上に戻ります。</li>
+</ul>
+
+<h2>例外その3：離陸入力できない技</h2>
+<ul>
+<li>連打技：ラルフのバルカンパンチは、8＋Aで立ちAが出て、そこから連打技に変わるため、踏み切りを経由しません。チャンの鉄球大回転も地上扱いのままでした（クラークのバルカンパンチ、ジョーの爆裂拳はまだ調べていません）。</li>
+<li>舞の超必殺忍蜂：最後の6を9に変えると技が出ません。</li>
+</ul>
+
+<h2>実戦での使い道</h2>
+<ul>
+<li>飛び道具：「飛び道具に離陸属性を付与して出せば、ジャンプ攻撃を空中食らい」にできる、「これ対戦に直接影響が出てくるレベルじゃないでしょうか」（2020年）。</li>
+<li>ガードされると反撃を受ける技：ラルフ・ブライアンの超必殺技に付ければ、ガードされても空中ヒット1回で済みます（2024年）。ラッキーのヘルバウンドも離陸入力で出せて、硬直に技を食らっても空中ヒットにできます（2024年）。</li>
+<li>ジョーのハリケーンアッパー：「離陸入力が発見されたので、ハリケーンアッパーがかなり使いやすくなりました」「弱で出して意識させたり、近めで強で出して牽制技を潰したり」（2024年）。</li>
+<li>注意点：浮く技は着地後の硬直が地上扱いに戻ります。半月斬やラッキービジョンのように、硬直の途中で地上に戻る技もあります。</li>
+</ul>
+
+<h2 id="kof95">KOF'95との違い</h2>
+<p>'95は、離陸入力した技を始めるときに地上扱いに戻します。そのため離陸入力しても空中判定にはならず、「KOF95は離陸属性付きの技に攻撃を当てても地上食らいになりました」（2020年）のとおりです。クラックシュートやタイガーキックのように上を含むコマンドの技も、'95では浮くまで地上扱いです。詳しくは<a href="/research/kof95/takeoff-cancel-grapples-2011-2024.html">KOF'95：離陸入力と空キャンセルの細かい仕様</a>へ。</p>
+
+<h2>似ているが別の話</h2>
+<ul>
+<li><b>空中で地上用の（超）必殺技を出す</b>：空中の必殺技と地上の必殺技を同時に成立させて、地上の技を空中で出す方法です。離陸入力とは別の仕組みです。→ <a href="./airborne-specials-old-research-2001-2005.html">空中で地上用の（超）必殺技を出す</a></li>
+<li><b>GC後の投げ無敵</b>：→ <a href="./gc-throw-invulnerability-2025.html">GC後の投げ無敵</a></li>
+</ul>
+
+<h2>気になること</h2>
+<ul>
+<li><b>クラックシュート</b>：2023年10月30日のメモでは、'94で離陸入力しても空中判定にならない技としてクラックシュートが挙がっています。今回の結果では、'94のクラックシュートは1F目から空中扱いで、出始め（浮く前）に当てても空中食らいになりました。'95では浮くまで地上扱いなので、前日の'95の観察（「コマンド完成した直後は空中」「動作開始と同時に地上」）と同じ並びで書かれたものかもしれません。'94での実際の見え方を確かめたいところです。</li>
+<li><b>チャンの鉄球大暴走</b>：2020年の調査では「最後に転倒しているときに技を食らっても空中食らい」とあります。鉄球が当たらずに終わる場合は最後まで空中扱い、当たった後の演出は地上扱いでした。転倒する場面がどちらに当たるかは、まだ照らし合わせていません。</li>
+<li>リバーサルで離陸入力した必殺技の受付時間（'95と同じ4F間か）は、まだ測っていません（2023年の推測）。</li>
+<li>「ジャンプ予備動作は空中判定のはずなのに、ジャンプ攻撃は地上食らいになる」（2023年）件は、まだ調べていません。なお、ジャンプの踏み切りそのものは1F目から空中食らいでした（2020年8月・2023年8月の記述どおり）。</li>
+<li>離陸入力で出した技の投げ無敵がどこまで続くか（浮く技の着地後や、途中で地上に戻る技の硬直）は、まだ確かめていません。</li>
+<li>「離陸必殺技の硬直にサイクロンブレイクから永久にいける可能性がある……？」（2024年）</li>
+</ul>
+
+<details class="more"><summary>全キャラの技別一覧（離陸入力で出したときの空中・地上の範囲）</summary>
+<p class="small">1F目は技が始まったフレームです。「空中」は空中判定（攻撃を受けると空中食らい）、「地上」は地上判定です。浮く技の最後の「地上」は着地後の硬直です。普通に出したときは、浮いている間と、補足に書いた技を除いて地上判定です。コマンド投げは近距離でつかんだときの値です。</p>
+<div class="scroll"><table><thead><tr><th>キャラ</th><th>技</th><th>離陸入力したとき（1F目＝技が始まったフレーム）</th><th>補足</th></tr></thead><tbody>
+<tr><td>ハイデルン</td><td>ムーンスラッシャー <span class="ver">弱</span></td><td><span class="gnd">1〜38F 地上</span></td><td class="small">技の始めに地上に戻す。踏み切りの1F（技が始まる前）だけ空中</td></tr>
+<tr><td></td><td>ムーンスラッシャー <span class="ver">強</span></td><td><span class="gnd">1〜48F 地上</span></td><td class="small">技の始めに地上に戻す。踏み切りの1F（技が始まる前）だけ空中</td></tr>
+<tr><td></td><td>クロスカッター <span class="ver">弱</span></td><td><span class="air">1〜46F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>クロスカッター <span class="ver">強</span></td><td><span class="air">1〜53F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ネックローリング <span class="ver">弱</span></td><td><span class="air">1〜110F 空中</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>ネックローリング <span class="ver">強</span></td><td><span class="air">1〜110F 空中</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>ストームブリンガー</td><td><span class="air">1〜126F 空中</span></td><td class="small">近距離でつかんだとき</td></tr>
+<tr><td></td><td>ファイナルブリンガー</td><td><span class="air">1〜64F 空中</span>／<span class="gnd">65〜134F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td>ラルフ</td><td>バルカンパンチ <span class="ver">弱</span></td><td><span class="gnd">離陸入力できない</span></td><td class="small">連打で出る技は、ボタンを押した時点で立ち通常技になり、踏み切りを経由しない</td></tr>
+<tr><td></td><td>バルカンパンチ <span class="ver">強</span></td><td><span class="gnd">離陸入力できない</span></td><td class="small">連打で出る技は、ボタンを押した時点で立ち通常技になり、踏み切りを経由しない</td></tr>
+<tr><td></td><td>ガトリングアタック <span class="ver">弱</span></td><td><span class="air">1〜57F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ガトリングアタック <span class="ver">強</span></td><td><span class="air">1〜72F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>スーパーアルゼンチンバックブリーカー</td><td><span class="air">1〜152F 空中</span></td><td class="small">近距離でつかんだとき</td></tr>
+<tr><td></td><td>バリバリバルカンパンチ</td><td><span class="air">1〜108F 空中</span></td><td class="small"></td></tr>
+<tr><td>クラーク</td><td>バルカンパンチ <span class="ver">弱</span></td><td>未計測</td><td class="small">未計測（ラルフと同じ連打技）</td></tr>
+<tr><td></td><td>バルカンパンチ <span class="ver">強</span></td><td>未計測</td><td class="small">未計測（ラルフと同じ連打技）</td></tr>
+<tr><td></td><td>ガトリングアタック <span class="ver">弱</span></td><td><span class="air">1〜60F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ガトリングアタック <span class="ver">強</span></td><td><span class="air">1〜92F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>スーパーアルゼンチンバックブリーカー</td><td><span class="air">1〜152F 空中</span></td><td class="small">近距離でつかんだとき</td></tr>
+<tr><td></td><td>ウルトラアルゼンチンバックブリーカー</td><td><span class="air">1〜142F 空中</span></td><td class="small">近距離でつかんだとき</td></tr>
+<tr><td>アテナ</td><td>サイコボールアタック <span class="ver">弱</span></td><td><span class="air">1〜49F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>サイコボールアタック <span class="ver">強</span></td><td><span class="air">1〜49F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>サイコリフレクター <span class="ver">弱</span></td><td><span class="air">1〜60F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>サイコリフレクター <span class="ver">強</span></td><td><span class="air">1〜76F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>シャイニングクリスタルビット</td><td><span class="gnd">1〜149F 地上</span></td><td class="small">技の始めに地上に戻す</td></tr>
+<tr><td>拳崇</td><td>超球弾 <span class="ver">弱</span></td><td><span class="air">1〜50F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>超球弾 <span class="ver">強</span></td><td><span class="air">1〜54F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>龍顎砕 <span class="ver">弱</span></td><td><span class="air">1〜41F 空中</span>／<span class="gnd">42〜50F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>龍顎砕 <span class="ver">強</span></td><td><span class="air">1〜53F 空中</span>／<span class="gnd">54〜64F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>龍連牙 <span class="ver">弱</span></td><td><span class="air">1〜22F 空中</span>／<span class="gnd">23〜33F 地上</span></td><td class="small">強は着地後の67Fが地上</td></tr>
+<tr><td></td><td>龍連牙 <span class="ver">強</span></td><td><span class="air">1〜35F 空中</span>／<span class="gnd">36〜102F 地上</span></td><td class="small">強は着地後の67Fが地上</td></tr>
+<tr><td></td><td>神龍天舞脚</td><td><span class="air">1〜49F 空中</span>／<span class="gnd">50〜81F 地上</span>／<span class="air">82〜137F 空中</span>／<span class="gnd">138〜152F 地上</span></td><td class="small">1回目の着地後は地上、2回目に浮くとまた空中</td></tr>
+<tr><td>チン</td><td>瓢箪撃 <span class="ver">弱</span></td><td><span class="air">1〜58F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>瓢箪撃 <span class="ver">強</span></td><td><span class="air">1〜67F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>鬼酔酒 <span class="ver">弱</span></td><td><span class="air">1〜43F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>鬼酔酒 <span class="ver">強</span></td><td><span class="air">1〜65F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>回転的空突拳 <span class="ver">弱</span></td><td><span class="air">1〜43F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>回転的空突拳 <span class="ver">強</span></td><td><span class="air">1〜75F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>轟欄炎炮</td><td><span class="air">1〜126F 空中</span></td><td class="small"></td></tr>
+<tr><td>京</td><td>百八式・闇払い <span class="ver">弱</span></td><td><span class="air">1〜54F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>百八式・闇払い <span class="ver">強</span></td><td><span class="air">1〜65F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>百式・鬼焼き <span class="ver">弱</span></td><td><span class="air">1〜36F 空中</span>／<span class="gnd">37〜45F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>百式・鬼焼き <span class="ver">強</span></td><td><span class="air">1〜46F 空中</span>／<span class="gnd">47〜55F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>百壱式・朧車 <span class="ver">弱</span></td><td><span class="air">1〜38F 空中</span>／<span class="gnd">39〜47F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>百壱式・朧車 <span class="ver">強</span></td><td><span class="air">1〜62F 空中</span>／<span class="gnd">63〜71F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>裏百八式・大蛇薙</td><td><span class="air">1〜72F 空中</span></td><td class="small"></td></tr>
+<tr><td>紅丸</td><td>雷靭拳 <span class="ver">弱</span></td><td><span class="air">1〜47F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>雷靭拳 <span class="ver">強</span></td><td><span class="air">1〜49F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>真空片手駒 <span class="ver">弱</span></td><td><span class="air">1〜74F 空中</span>／<span class="gnd">75〜83F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>真空片手駒 <span class="ver">強</span></td><td><span class="air">1〜96F 空中</span>／<span class="gnd">97〜109F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>居合い蹴り <span class="ver">弱</span></td><td><span class="air">1〜24F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>居合い蹴り <span class="ver">強</span></td><td><span class="air">1〜24F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>雷光拳</td><td><span class="air">1〜78F 空中</span></td><td class="small"></td></tr>
+<tr><td>大門</td><td>地雷震 <span class="ver">弱</span></td><td><span class="air">1〜60F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>地雷震 <span class="ver">強</span></td><td><span class="air">1〜66F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>超受け身 <span class="ver">弱</span></td><td><span class="air">1〜27F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>超受け身 <span class="ver">強</span></td><td><span class="air">1〜42F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>超大外刈り</td><td><span class="air">1〜115F 空中</span></td><td class="small">近距離でつかんだとき</td></tr>
+<tr><td></td><td>天地返し</td><td><span class="air">1〜66F 空中</span></td><td class="small">近距離でつかんだとき</td></tr>
+<tr><td></td><td>地獄極楽落とし</td><td><span class="air">1〜142F 空中</span></td><td class="small">近距離でつかんだとき</td></tr>
+<tr><td>ヘビィ・D!</td><td>R・S・D <span class="ver">弱</span></td><td><span class="air">1〜44F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>R・S・D <span class="ver">強</span></td><td><span class="air">1〜79F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ブラストアッパー <span class="ver">弱</span></td><td><span class="gnd">1〜54F 地上</span></td><td class="small">技の始めに地上に戻す</td></tr>
+<tr><td></td><td>ブラストアッパー <span class="ver">強</span></td><td><span class="gnd">1〜56F 地上</span></td><td class="small">技の始めに地上に戻す</td></tr>
+<tr><td></td><td>ソウルフラワー <span class="ver">弱</span></td><td><span class="air">1〜43F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ソウルフラワー <span class="ver">強</span></td><td><span class="air">1〜43F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>D・クレイジー</td><td><span class="air">1〜152F 空中</span></td><td class="small"></td></tr>
+<tr><td>ラッキー</td><td>デスバウンド <span class="ver">弱</span></td><td><span class="air">1〜37F 空中</span>／<span class="gnd">38F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>デスバウンド <span class="ver">強</span></td><td><span class="air">1〜79F 空中</span>／<span class="gnd">80F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>ラッキービジョン <span class="ver">弱</span></td><td><span class="air">1〜26F 空中</span>／<span class="gnd">27〜42F 地上</span></td><td class="small">最後の16Fは地上に戻す</td></tr>
+<tr><td></td><td>ラッキービジョン <span class="ver">強</span></td><td><span class="air">1〜44F 空中</span>／<span class="gnd">45〜60F 地上</span></td><td class="small">最後の16Fは地上に戻す</td></tr>
+<tr><td></td><td>サイクロンブレイク <span class="ver">弱</span></td><td><span class="air">1〜24F 空中</span>／<span class="gnd">25〜40F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>サイクロンブレイク <span class="ver">強</span></td><td><span class="air">1〜30F 空中</span>／<span class="gnd">31〜46F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>ヘルバウンド</td><td><span class="air">1〜78F 空中</span>／<span class="gnd">79F 地上</span></td><td class="small"></td></tr>
+<tr><td>ブライアン</td><td>ブライアントルネード <span class="ver">弱</span></td><td><span class="air">1〜48F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ブライアントルネード <span class="ver">強</span></td><td><span class="air">1〜83F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ハイパータックル <span class="ver">弱</span></td><td><span class="air">1〜53F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ハイパータックル <span class="ver">強</span></td><td><span class="air">1〜84F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ビックバンタックル</td><td><span class="air">1〜146F 空中</span></td><td class="small"></td></tr>
+<tr><td>キム</td><td>半月斬 <span class="ver">弱</span></td><td><span class="air">1〜18F 空中</span>／<span class="gnd">19〜51F 地上</span></td><td class="small">跳ねた後で地上に戻す</td></tr>
+<tr><td></td><td>半月斬 <span class="ver">強</span></td><td><span class="air">1〜20F 空中</span>／<span class="gnd">21〜59F 地上</span></td><td class="small">跳ねた後で地上に戻す</td></tr>
+<tr><td></td><td>飛燕斬 <span class="ver">弱</span></td><td><span class="air">1〜36F 空中</span>／<span class="gnd">37〜47F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>飛燕斬 <span class="ver">強</span></td><td><span class="air">1〜42F 空中</span>／<span class="gnd">43〜55F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>鳳凰脚</td><td><span class="air">1〜152F 空中</span></td><td class="small"></td></tr>
+<tr><td>チャン</td><td>鉄球大回転 <span class="ver">弱</span></td><td><span class="gnd">離陸入力できない</span></td><td class="small">連打技。踏み切りを経由しない</td></tr>
+<tr><td></td><td>鉄球大回転 <span class="ver">強</span></td><td><span class="gnd">離陸入力できない</span></td><td class="small">連打技。踏み切りを経由しない</td></tr>
+<tr><td></td><td>鉄球粉砕撃 <span class="ver">弱</span></td><td><span class="air">1〜61F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>鉄球粉砕撃 <span class="ver">強</span></td><td><span class="air">1〜72F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>鉄球大暴走</td><td><span class="air">1〜69F 空中</span>／<span class="gnd">70〜152F 地上</span></td><td class="small">鉄球が当たった後の演出は地上（当たらなければ最後まで空中）</td></tr>
+<tr><td>チョイ</td><td>飛翔空裂斬 <span class="ver">弱</span></td><td><span class="air">1〜111F 空中</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>飛翔空裂斬 <span class="ver">強</span></td><td><span class="air">1〜111F 空中</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>竜巻疾風斬 <span class="ver">弱</span></td><td><span class="air">1〜58F 空中</span>／<span class="gnd">59〜61F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>竜巻疾風斬 <span class="ver">強</span></td><td><span class="air">1〜72F 空中</span>／<span class="gnd">73〜75F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>回転飛猿斬 <span class="ver">弱</span></td><td><span class="air">1〜95F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>回転飛猿斬 <span class="ver">強</span></td><td><span class="air">1〜110F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>超絶竜巻真空斬</td><td><span class="air">1〜132F 空中</span>／<span class="gnd">133〜134F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td>テリー</td><td>バーンナックル <span class="ver">弱</span></td><td><span class="air">1〜23F 空中</span>／<span class="gnd">24〜36F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>バーンナックル <span class="ver">強</span></td><td><span class="air">1〜53F 空中</span>／<span class="gnd">54〜66F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>パワーウェイブ <span class="ver">弱</span></td><td><span class="air">1〜61F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>パワーウェイブ <span class="ver">強</span></td><td><span class="air">1〜68F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ライジングタックル <span class="ver">弱</span></td><td><span class="air">1〜41F 空中</span>／<span class="gnd">42〜50F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>ライジングタックル <span class="ver">強</span></td><td><span class="air">1〜52F 空中</span>／<span class="gnd">53〜61F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>クラックシュート <span class="ver">弱</span></td><td><span class="air">1〜22F 空中</span>／<span class="gnd">23〜39F 地上</span></td><td class="small">コマンドに上が含まれる。普通に出しても同じ</td></tr>
+<tr><td></td><td>クラックシュート <span class="ver">強</span></td><td><span class="air">1〜39F 空中</span>／<span class="gnd">40〜56F 地上</span></td><td class="small">コマンドに上が含まれる。普通に出しても同じ</td></tr>
+<tr><td></td><td>パワーゲイザー</td><td><span class="air">1〜76F 空中</span></td><td class="small"></td></tr>
+<tr><td>アンディ</td><td>昇龍弾 <span class="ver">弱</span></td><td><span class="air">1〜32F 空中</span>／<span class="gnd">33〜43F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>昇龍弾 <span class="ver">強</span></td><td><span class="air">1〜45F 空中</span>／<span class="gnd">46〜56F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>斬影拳 <span class="ver">弱</span></td><td><span class="air">1〜19F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>斬影拳 <span class="ver">強</span></td><td><span class="air">1〜61F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>飛翔拳 <span class="ver">弱</span></td><td><span class="air">1〜61F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>飛翔拳 <span class="ver">強</span></td><td><span class="air">1〜65F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>空破弾 <span class="ver">弱</span></td><td><span class="gnd">1〜14F 地上</span>／<span class="air">15〜59F 空中</span>／<span class="gnd">60〜74F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>空破弾 <span class="ver">強</span></td><td><span class="gnd">1〜16F 地上</span>／<span class="air">17〜80F 空中</span>／<span class="gnd">81〜95F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>超裂破弾</td><td><span class="gnd">1〜21F 地上</span>／<span class="air">22〜88F 空中</span>／<span class="gnd">89〜106F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td>ジョー</td><td>ハリケーンアッパー <span class="ver">弱</span></td><td><span class="air">1〜62F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ハリケーンアッパー <span class="ver">強</span></td><td><span class="air">1〜67F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>スラッシュキック <span class="ver">弱</span></td><td><span class="gnd">1〜17F 地上</span>／<span class="air">18〜43F 空中</span>／<span class="gnd">44〜54F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>スラッシュキック <span class="ver">強</span></td><td><span class="gnd">1〜17F 地上</span>／<span class="air">18〜56F 空中</span>／<span class="gnd">57〜69F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>タイガーキック <span class="ver">弱</span></td><td><span class="gnd">1〜7F 地上</span>／<span class="air">8〜41F 空中</span>／<span class="gnd">42〜54F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>タイガーキック <span class="ver">強</span></td><td><span class="gnd">1〜15F 地上</span>／<span class="air">16〜59F 空中</span>／<span class="gnd">60〜74F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>爆裂拳 <span class="ver">弱</span></td><td>未計測</td><td class="small">未計測（連打技）</td></tr>
+<tr><td></td><td>爆裂拳 <span class="ver">強</span></td><td>未計測</td><td class="small">未計測（連打技）</td></tr>
+<tr><td></td><td>スクリューアッパー</td><td><span class="air">1〜82F 空中</span></td><td class="small"></td></tr>
+<tr><td>リョウ</td><td>虎煌拳 <span class="ver">弱</span></td><td><span class="air">1〜50F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>虎煌拳 <span class="ver">強</span></td><td><span class="air">1〜63F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>飛燕疾風脚 <span class="ver">弱</span></td><td><span class="gnd">1〜17F 地上</span>／<span class="air">18〜48F 空中</span>／<span class="gnd">49〜56F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>飛燕疾風脚 <span class="ver">強</span></td><td><span class="gnd">1〜17F 地上</span>／<span class="air">18〜42F 空中</span>／<span class="gnd">43〜83F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>虎咆 <span class="ver">弱</span></td><td><span class="air">1〜32F 空中</span>／<span class="gnd">33〜41F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>虎咆 <span class="ver">強</span></td><td><span class="air">1〜50F 空中</span>／<span class="gnd">51〜59F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>覇王翔吼拳 <span class="ver">弱</span></td><td><span class="air">1〜102F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>覇王翔吼拳 <span class="ver">強</span></td><td><span class="air">1〜102F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>暫烈拳 <span class="ver">弱</span></td><td><span class="air">1〜54F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>暫烈拳 <span class="ver">強</span></td><td><span class="air">1〜93F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>龍虎乱舞</td><td><span class="air">1〜45F 空中</span>／<span class="gnd">46〜152F 地上</span></td><td class="small"></td></tr>
+<tr><td>ロバート</td><td>龍撃拳 <span class="ver">弱</span></td><td><span class="air">1〜53F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>龍撃拳 <span class="ver">強</span></td><td><span class="air">1〜64F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>飛燕疾風脚 <span class="ver">弱</span></td><td><span class="gnd">1〜17F 地上</span>／<span class="air">18〜47F 空中</span>／<span class="gnd">48〜55F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>飛燕疾風脚 <span class="ver">強</span></td><td><span class="gnd">1〜17F 地上</span>／<span class="air">18〜41F 空中</span>／<span class="gnd">42〜82F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>龍牙 <span class="ver">弱</span></td><td><span class="air">1〜33F 空中</span>／<span class="gnd">34〜42F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>龍牙 <span class="ver">強</span></td><td><span class="air">1〜51F 空中</span>／<span class="gnd">52〜60F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>覇王翔吼拳 <span class="ver">弱</span></td><td><span class="air">1〜99F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>覇王翔吼拳 <span class="ver">強</span></td><td><span class="air">1〜102F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>幻影脚 <span class="ver">弱</span></td><td><span class="air">1〜54F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>幻影脚 <span class="ver">強</span></td><td><span class="air">1〜93F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>龍虎乱舞</td><td>未確認</td><td class="small">離陸入力の入力を作れず、未確認</td></tr>
+<tr><td>タクマ</td><td>虎煌拳 <span class="ver">弱</span></td><td><span class="air">1〜61F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>虎煌拳 <span class="ver">強</span></td><td><span class="air">1〜65F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>飛燕疾風脚 <span class="ver">弱</span></td><td><span class="gnd">1〜15F 地上</span>／<span class="air">16〜45F 空中</span>／<span class="gnd">46〜53F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>飛燕疾風脚 <span class="ver">強</span></td><td><span class="gnd">1〜15F 地上</span>／<span class="air">16〜39F 空中</span>／<span class="gnd">40〜80F 地上</span></td><td class="small">技の始めに地上に戻し、浮いてから空中</td></tr>
+<tr><td></td><td>翔乱脚 <span class="ver">弱</span></td><td><span class="air">1〜130F 空中</span>／<span class="gnd">131〜132F 地上</span></td><td class="small">近距離でつかんだとき</td></tr>
+<tr><td></td><td>翔乱脚 <span class="ver">強</span></td><td><span class="air">1〜152F 空中</span></td><td class="small">近距離でつかんだとき</td></tr>
+<tr><td></td><td>暫烈拳 <span class="ver">弱</span></td><td><span class="air">1〜53F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>暫烈拳 <span class="ver">強</span></td><td><span class="air">1〜89F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>覇王至高拳 <span class="ver">弱</span></td><td><span class="air">1〜93F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>覇王至高拳 <span class="ver">強</span></td><td><span class="air">1〜93F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>龍虎乱舞</td><td><span class="air">1〜39F 空中</span>／<span class="gnd">40〜152F 地上</span></td><td class="small"></td></tr>
+<tr><td>ユリ</td><td>虎煌拳 <span class="ver">弱</span></td><td><span class="air">1〜59F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>虎煌拳 <span class="ver">強</span></td><td><span class="air">1〜69F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>砕破 <span class="ver">弱</span></td><td><span class="air">1〜56F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>砕破 <span class="ver">強</span></td><td><span class="air">1〜64F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>雷煌拳 <span class="ver">弱</span></td><td><span class="air">1〜57F 空中</span>／<span class="gnd">58〜68F 地上</span></td><td class="small">普通に出しても1F目から浮いていて空中</td></tr>
+<tr><td></td><td>雷煌拳 <span class="ver">強</span></td><td><span class="air">1〜71F 空中</span>／<span class="gnd">72〜82F 地上</span></td><td class="small">普通に出しても1F目から浮いていて空中</td></tr>
+<tr><td></td><td>百烈びんた <span class="ver">弱</span></td><td><span class="air">1〜58F 空中</span></td><td class="small">近距離でつかんだとき</td></tr>
+<tr><td></td><td>百烈びんた <span class="ver">強</span></td><td><span class="air">1〜69F 空中</span></td><td class="small">近距離でつかんだとき</td></tr>
+<tr><td></td><td>覇王翔吼拳 <span class="ver">弱</span></td><td><span class="air">1〜114F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>覇王翔吼拳 <span class="ver">強</span></td><td><span class="air">1〜114F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>飛燕鳳凰脚</td><td><span class="air">1〜45F 空中</span>／<span class="gnd">46〜148F 地上</span></td><td class="small">46〜148Fは浮いているが地上扱い</td></tr>
+<tr><td>舞</td><td>花蝶扇 <span class="ver">弱</span></td><td><span class="air">1〜65F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>花蝶扇 <span class="ver">強</span></td><td><span class="air">1〜74F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>龍炎舞 <span class="ver">弱</span></td><td><span class="air">1〜47F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>龍炎舞 <span class="ver">強</span></td><td><span class="air">1〜53F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>必殺忍蜂 <span class="ver">弱</span></td><td><span class="air">1〜57F 空中</span>／<span class="gnd">58〜68F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>必殺忍蜂 <span class="ver">強</span></td><td><span class="air">1〜57F 空中</span>／<span class="gnd">58〜68F 地上</span></td><td class="small"></td></tr>
+<tr><td></td><td>ムササビの舞 <span class="ver">弱</span></td><td><span class="air">1〜54F 空中</span>／<span class="gnd">55〜61F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>ムササビの舞 <span class="ver">強</span></td><td><span class="air">1〜76F 空中</span>／<span class="gnd">77〜83F 地上</span></td><td class="small">コマンドに上が含まれる</td></tr>
+<tr><td></td><td>超必殺忍蜂</td><td><span class="gnd">離陸入力できない</span></td><td class="small">最後の6を9にすると出ない</td></tr>
+<tr><td>キング</td><td>ベノムストライク <span class="ver">弱</span></td><td><span class="air">1〜36F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ベノムストライク <span class="ver">強</span></td><td><span class="air">1〜47F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>トルネードキック <span class="ver">弱</span></td><td><span class="air">1〜30F 空中</span>／<span class="gnd">31〜43F 地上</span></td><td class="small">普通に出しても1F目から空中</td></tr>
+<tr><td></td><td>トルネードキック <span class="ver">強</span></td><td><span class="air">1〜42F 空中</span>／<span class="gnd">43〜57F 地上</span></td><td class="small">普通に出しても1F目から空中</td></tr>
+<tr><td></td><td>猛襲脚 <span class="ver">弱</span></td><td><span class="air">1〜53F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>猛襲脚 <span class="ver">強</span></td><td><span class="air">1〜50F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>トラップショット <span class="ver">弱</span></td><td><span class="air">1〜40F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>トラップショット <span class="ver">強</span></td><td><span class="air">1〜40F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ダブルベノムストライク <span class="ver">弱</span></td><td><span class="air">1〜94F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>ダブルベノムストライク <span class="ver">強</span></td><td><span class="air">1〜106F 空中</span></td><td class="small"></td></tr>
+<tr><td></td><td>イリュージョンダンス</td><td><span class="air">1〜48F 空中</span>／<span class="gnd">49〜152F 地上</span></td><td class="small"></td></tr>
+</tbody></table></div>
+</details>
+
+<details class="more"><summary>2020〜2025年の記録（技別のメモ・対戦への影響）</summary>
 <h2>技別の記録</h2><div class="scroll"><table><thead><tr><th>技・条件</th><th>起きること</th><th>出典</th></tr></thead><tbody>
 <tr><td>大門：弱地雷震</td><td>離陸属性付きの状態で技を食らうと空中食らいになる。</td><td><a href="https://x.com/mot_csb/status/1342127134660206593">2020年</a></td></tr>
 <tr><td>ブライアン：ビッグバンタックル</td><td>214632147C入力で空中判定になり、動作中に被弾しても空中食らいになる。</td><td><a href="https://x.com/mot_csb/status/1708089228083802311">2023年</a></td></tr>
@@ -55,5 +331,20 @@
 <li>KOF'94・'95で、必殺技を出すときに攻撃避けの属性を付けると押し合い判定が地下に潜るので、めくり判定がほとんどない技でもめくりのようにヒットし、連続技のレパートリーが増えるのではないか、という案（2023年10月29日）。</li>
 </ul>
 <p>出典：<a href="https://x.com/mot_csb/status/1718453664447332572">攻撃避け属性を付けた特殊めくり</a>（2023/10/29） ／ <a href="https://x.com/mot_csb/status/1718788681279090728">確認したいこと</a>（10/30） ／ <a href="https://x.com/mot_csb/status/1719846899812086271">リバサ離陸入力とジャンプ攻撃</a>（11/1） ／ <a href="https://x.com/mot_csb/status/1774244034430767487">位置の判定のずれ</a>（2024/3/31）</p>
-<h2>利用上の注意</h2><p>離陸入力後の視覚的な位置判定と、被弾時の地上・空中食らいが違うことがあります。ラルフのバルカンパンチなどは分かっていません。全24キャラの技別一覧を埋めるには、技ごとの追加確認が必要です。</p>
-<p>関連：<a href="./gc-throw-invulnerability-2025.html">GC後の投げ無敵（別条件）</a> ／ <a href="./tier-list-2026.html">離陸を考慮した2026年のランク案</a>。</p><p><a href="./index.html">研究アーカイブへ戻る</a> ／ <a href="/kof-kininaru.html#kof94">気になること</a></p></div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
+
+</details>
+
+<details class="more"><summary>出典</summary>
+<ul class="src">
+<li>技によって違う：<a href="https://x.com/mot_csb/status/1719300597508382917">2023/10/31</a></li>
+<li>確認したいこと（クラックシュート・ムーンスラッシャー、ジャンプ予備動作）：<a href="https://x.com/mot_csb/status/1718788681279090728">2023/10/30</a>／'95のクラックシュート：<a href="https://x.com/mot_csb/status/1718753193755377979">2023/10/29</a></li>
+<li>ムーンスラッシャー：<a href="https://x.com/mot_csb/status/1710652552612897085">2023/10/7</a>／位置の判定のずれ：<a href="https://x.com/mot_csb/status/1774244034430767487">2024/3/31</a></li>
+<li>ジャンプの動作開始と同時に空中判定：<a href="https://x.com/mot_csb/status/1300032809680027648">2020/8/30</a>／ジャンプ予備動作に攻撃を食らっても空中食らい：<a href="https://x.com/mot_csb/status/1695803268461695294">2023/8/27</a>／ジャンプ攻撃は地上食らい：<a href="https://x.com/mot_csb/status/1719846899812086271">2023/11/1</a></li>
+<li>ラルフの技別：<a href="https://x.com/mot_csb/status/1719306423769997777">2023/10/31</a>／ヘルバウンド：<a href="https://x.com/mot_csb/status/1759542811408666884">2024/2/19</a>／ハリケーンアッパー：<a href="https://x.com/mot_csb/status/1842813625825939530">2024/10/6</a>／ガードされても空中ヒット1：<a href="https://x.com/mot_csb/status/1842822989940957218">2024/10/6</a>／サイクロンブレイクから永久：<a href="https://x.com/mot_csb/status/1767779733532807578">2024/3/13</a></li>
+<li>2020年12月の調査：<a href="https://x.com/mot_csb/status/1342478017470160896">調査結果</a>／<a href="https://x.com/mot_csb/status/1342133964253798400">クロスカッターの入力</a>／<a href="https://x.com/mot_csb/status/1342132766863847429">KOF'95との違い</a>／<a href="https://x.com/mot_csb/status/1342129146445500417">飛び道具に付ける</a></li>
+<li>リバーサル離陸入力の受付：<a href="https://x.com/mot_csb/status/1719301599829622901">2023/10/31</a></li>
+</ul>
+</details>
+
+<p>関連：<a href="./tier-list-2026.html">離陸を考慮した2026年のランク案</a> ／ <a href="./airborne-specials-old-research-2001-2005.html">空中で地上用の（超）必殺技を出す</a></p>
+<p><a href="./index.html">研究アーカイブへ戻る</a> ／ <a href="/kof-kininaru.html#kof94">気になること</a></p></div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
