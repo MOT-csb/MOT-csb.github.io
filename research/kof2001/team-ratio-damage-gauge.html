@@ -1,0 +1,95 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>KOF2001 人数編成による被ダメージ補正とゲージ｜Come sono bravo?</title><meta name="description" content="KOF2001でストライカーが相手より多いチームは受けるダメージが減る。差1人につき防御値−42、1:3同士は両方−32。ゲージ1本の長さと最大ストックも編成で変わる。"><link rel="stylesheet" href="/assets/research.css"><style>.article{max-width:960px}.article table{min-width:0;width:100%}.article th,.article td{overflow-wrap:anywhere;vertical-align:top}.article h2{margin-top:2rem}.article h3{margin-top:1.4rem}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}.lead{font-size:1.05em}.vt{display:inline-block;font-size:.85em;line-height:1.45;padding:0 6px;margin-left:4px;border:1px solid var(--line,#ccd);border-radius:4px;font-weight:600;white-space:nowrap}.legend{font-size:.92em;color:var(--sub,#555)}.src li{font-size:.92em}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h2{font-size:1.15em;margin-top:1.2rem}details.more h3{font-size:1.05em}@media(max-width:700px){.article table{display:block;overflow-x:auto;font-size:13px}.article th,.article td{min-width:96px}}.note{border-left:4px solid var(--accent,#245e47);padding:10px 14px;background:rgba(36,94,71,.07);border-radius:6px}.hyp{border:2px dashed #b07a1c;padding:10px 14px;border-radius:10px;background:rgba(176,122,28,.07)}</style></head><body><header class="header"><div class="wrap topline"><a href="/" class="brand">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header><div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a><span aria-hidden="true"> / </span><a href="/kof-top.html">KOF</a><span aria-hidden="true"> / </span><a href="/kof01-top.html">KOF2001</a><span aria-hidden="true"> / </span><a href="/research/kof2001/">研究アーカイブ</a></div></div><main class="main"><div class="wrap article"><h1>KOF2001 人数編成（戦闘員とストライカー）による被ダメージ補正とゲージ</h1>
+
+<p class="lead">ストライカーが相手より多いチームは、受けるダメージが減ります。ストライカーの差1人につき防御値が42下がり（256分の42）、両チームとも戦闘員1人・ストライカー3人のときだけは両方が32下がります。自分のストライカーが多くても、与えるダメージは減りません。</p>
+
+<p>体力は編成に関係なく全員102で同じです。編成で変わるのは、受けるダメージのほかに、パワーゲージ1本の長さと最大ストック数です。</p>
+
+<p class="legend">用語：「防御値」は受けるダメージの倍率で、ダメージは「基本ダメージ×防御値÷256」で決まります。小さいほど受けるダメージが少なくなります。編成は「戦闘員:ストライカー」（例：4:0、1:3）と書きます。</p>
+
+<h2>原則：ストライカーが多い側の防御値が下がる</h2>
+<table>
+<thead><tr><th>相手と比べた自分のストライカー人数</th><th>防御値の補正</th><th>京（防御値239）の場合</th><th>補正なしとの比</th><th>基本ダメージ40の技を受けたとき</th></tr></thead>
+<tbody>
+<tr><td>同じ（1:3同士を除く）</td><td>0</td><td>239</td><td>100%</td><td>37</td></tr>
+<tr><td>1人多い（例：3:1対4:0、1:3対2:2）</td><td>−42</td><td>197</td><td>約82%</td><td>30</td></tr>
+<tr><td>2人多い（例：2:2対4:0、1:3対3:1）</td><td>−84</td><td>155</td><td>約65%</td><td>24</td></tr>
+<tr><td>3人多い（1:3対4:0）</td><td>−126</td><td>113</td><td>約47%</td><td>17</td></tr>
+<tr><td>少ない</td><td>0（増えない）</td><td>239</td><td>100%</td><td>37</td></tr>
+<tr><td>1:3同士</td><td>両方−32</td><td>207</td><td>約87%</td><td>32</td></tr>
+</tbody>
+</table>
+<p class="legend">ダメージ欄は乱数を除いた値です。実際には毎回の乱数で1前後ぶれます。</p>
+
+<p>補正は「引き算」なので、割合はキャラの防御値によって少し変わります。たとえば防御値255のキャラが3人多い場合は255−126＝129で、補正なしの約51%です。</p>
+
+<p>つまり、ストライカーを増やすほど自分が受けるダメージは減りますが、それは相手よりストライカーが多いときだけです。2:2同士や3:1同士では何も変わらず、1:3同士だけは両方とも硬くなります。</p>
+
+<h2>ゲージ：ストライカーが多いほど1本が短く、たくさん溜まる</h2>
+<table>
+<thead><tr><th>編成</th><th>最大ストック</th><th>ゲージ1本に必要な量（4:0を100として）</th><th>4:0と比べた溜まる速さ</th></tr></thead>
+<tbody>
+<tr><td>4:0</td><td>1本</td><td>100</td><td>1倍</td></tr>
+<tr><td>3:1</td><td>2本</td><td>約74</td><td>約1.34倍</td></tr>
+<tr><td>2:2</td><td>3本</td><td>約62</td><td>約1.62倍</td></tr>
+<tr><td>1:3</td><td>4本</td><td>約49</td><td>約2.05倍</td></tr>
+</tbody>
+</table>
+<p>攻撃したとき・受けたときに増えるゲージの量は、編成では変わりません。変わるのは1本分の長さだけです。最大ストックに達すると、それ以上は溜まりません。</p>
+
+<details class="more"><summary>ダメージが決まるまでの手順</summary>
+<ol class="flow">
+<li>ラウンドの開始時に、両チームのストライカー人数を比べます。</li>
+<li>多い側に、差に応じた補正（1人差−42、2人差−84、3人差−126）を設定します。少ない側は0です。人数が同じで、両方ともストライカー3人のときだけは、両方に−32を設定します。</li>
+<li>攻撃を受けるたびに、受ける側の防御値（キャラごとの値。2発目からは残り体力による減算後の値）に、この補正を足します。</li>
+<li>乱数を足します。乱数は−15、−13、−11、−9、−7、−5、−3、−1、0、2、4、6、8、10、12、14の16通りです。</li>
+<li>基本ダメージ×防御値÷256を計算し、端数を切り捨てます。0になったときは1にします。</li>
+</ol>
+<p>人数の補正が足されるのはダメージの計算だけです。気絶値・ガードクラッシュ値の計算には人数の補正はかかりません（乱数はかかります）。</p>
+<p>確かめた例：京同士で近距離立ちC（基本ダメージ9）を受けた側の防御値は、ストライカーの差0で239、1人多いと197、2人多いと155、3人多いと113、1:3同士では207でした。1P側・2P側のどちらが多い場合でも同じです。</p>
+</details>
+
+<details class="more"><summary>キャラ別の防御値と、残り体力による減算</summary>
+<h3>キャラ別の防御値（人数の補正の前）</h3>
+<table>
+<thead><tr><th>防御値</th><th>キャラ</th></tr></thead>
+<tbody>
+<tr><td>192</td><td>ゼロ、イグニス</td></tr>
+<tr><td>225</td><td>マキシマ、大門、チャン</td></tr>
+<tr><td>231</td><td>真吾、セス、ラルフ、クラーク、リョウ、タクマ</td></tr>
+<tr><td>239</td><td>K′、麟、京、庵、ラモン、ハイデルン、テリー、アンディ、ジョー、ロバート、K9999、拳崇、キム</td></tr>
+<tr><td>249</td><td>ウィップ、紅丸、レオナ、マリー、ユリ、舞、雛子、アンヘル、メイ・リー</td></tr>
+<tr><td>255</td><td>ヴァネッサ、キング、香緋、クーラ、フォクシー、アテナ、鎮、包、チョイ</td></tr>
+</tbody>
+</table>
+
+<h3>残り体力による減算</h3>
+<p>攻撃を受けるたびに、受けた後の残り体力で防御値が下がり、次に受ける攻撃からその値が使われます（体力102の状態で最初に受ける攻撃は、表の値のままです）。</p>
+<table>
+<thead><tr><th>攻撃を受けた後の残り体力</th><th>防御値の減算</th></tr></thead>
+<tbody>
+<tr><td>52以上</td><td>−8</td></tr>
+<tr><td>26〜51</td><td>−16</td></tr>
+<tr><td>13〜25</td><td>−24</td></tr>
+<tr><td>7〜12</td><td>−32</td></tr>
+<tr><td>6以下</td><td>−48</td></tr>
+</tbody>
+</table>
+<p>人数の補正はこの減算とは別に足されるので、両方が重なります。例：京が3人多い状態で残り体力5まで減ったあとは、239−48−126＝65です。</p>
+</details>
+
+<h2>似ているが別の話</h2>
+<ul>
+<li><a href="/research/kof98/defense-rating-2005-2025.html">KOF'98の防御力</a>：ダメージの基本式（÷256）、乱数の16通り、残り体力による段階的な減算は'98と同じ形です。人数による補正は2001のストライカー制ならではのものです。</li>
+<li><a href="/research/kof2001/defense-rating-hypotheses-2025.html">KOF2001の防御力：'98・2000・2002との数値の基準の違い</a>：作品ごとの防御力の数値の基準についての見立てです。</li>
+</ul>
+
+<h2>気になること</h2>
+<ul>
+<li>ストライカーの攻撃で受けるダメージにも、同じ人数の補正がかかるか（個別には確かめていません）。</li>
+</ul>
+
+<h2>関連</h2>
+<ul class="src">
+<li><a href="/research/kof2001/">KOF2001研究アーカイブ</a> ／ <a href="/kof01-top.html">KOF2001トップ</a> ／ <a href="/kof-kininaru.html">気になること</a></li>
+</ul>
+</div></main><footer class="footer"><div class="wrap"><a href="/kof01-top.html">KOF2001トップへ</a></div></footer></body></html>
