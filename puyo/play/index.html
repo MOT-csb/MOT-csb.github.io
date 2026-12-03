@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>初代ルール対戦練習アプリ｜Come sono bravo?</title>
+<meta name="description" content="初代ぷよぷよのルール（相殺なし、クイック、1回30個のおじゃまぷよ、初代の得点ボーナス）で、CPU対戦ととこぷよ練習ができるブラウザアプリ。">
+<link rel="stylesheet" href="/assets/research.css">
+<style>
+.app{max-width:760px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.bar button,.bar select,.bar input{padding:7px 11px;font-size:15px}
+.bar input[type=number]{width:7.5em}
+.arena{display:flex;gap:10px;justify-content:center;align-items:flex-start;touch-action:manipulation}
+.side{display:flex;flex-direction:column;align-items:center;gap:4px}
+.side h3{margin:0;font-size:14px}
+.warn{min-height:1.4em;font-size:13px;font-weight:700;color:#c0392b;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.pstat{font-size:13px;font-variant-numeric:tabular-nums;text-align:center;line-height:1.5}
+canvas.board{background:#14212f;border:4px solid #283f57;border-radius:8px;display:block}
+.nexts{display:flex;flex-direction:column;gap:6px;align-items:center;padding-top:24px}
+.nexts canvas{background:#1b293a;border-radius:6px}
+.nexts span{font-size:11px;color:var(--muted)}
+.pad{display:none;justify-content:space-between;align-items:center;gap:12px;margin:4px auto 0;max-width:460px;user-select:none;-webkit-user-select:none}
+.pad.on{display:flex}
+.pad button{font-size:20px;border-radius:12px;touch-action:none;width:58px;height:58px;padding:0}
+.dpad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:4px}
+.dpad [data-k="L"]{grid-column:1;grid-row:1/3;height:auto}.dpad [data-k="R"]{grid-column:3;grid-row:1/3;height:auto}.dpad [data-k="D"]{grid-column:2;grid-row:2}
+.rot{display:flex;gap:10px;align-items:center}.rot button{border-radius:50%;width:64px;height:64px}.rot [data-k="RR"]{margin-top:-28px}
+.moves{font-size:15px;font-weight:800}
+.log{font-size:13px;margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:7px;max-height:180px;overflow:auto;font-variant-numeric:tabular-nums}
+.log ol{margin:0;padding-left:22px}
+.result{font-size:18px;font-weight:800;text-align:center;min-height:1.6em;margin:8px 0 0}
+.tblw{overflow-x:auto}
+.hint{font-size:13px;color:var(--muted)}
+.aiinfo{font-size:13px;margin:8px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:7px;font-variant-numeric:tabular-nums;min-height:1.5em}
+.aibar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
+</style></head><body>
+<header class="header"><div class="wrap topline"><a href="/" class="brand">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="hero"><div class="wrap"><div class="breadcrumbs"><a href="/">トップ</a> / <a href="/puyo/death-tower/">ぷよぷよ</a> / 初代ルール対戦練習アプリ</div><p class="kicker">PUYO / PLAY</p><h1>初代ルール対戦練習アプリ</h1><p>相殺なし・クイックあり・1回30個のおじゃまぷよ。初代のルールでCPU対戦と、とこぷよ（ひとり練習）ができます。デスタワーを組むAIも入っています。</p></div></div>
+<main class="main"><div class="wrap">
+<section class="section app" id="game">
+<div class="bar">
+<label>モード <select id="mode"><option value="vs">CPU対戦</option><option value="toko">とこぷよ（ひとり練習）</option></select></label>
+<label id="lvl-wrap">CPUの強さ <select id="level"><option value="0">やさしい</option><option value="1" selected>ふつう</option><option value="2">つよい</option><option value="3">デスタワーAI</option></select></label>
+<label>配ぷよ番号 <input id="seed" type="number" min="1" max="99999999"></label>
+<label>最初の組ぷよ <input id="open4" type="text" placeholder="例 AA BB AB CD" style="width:9.5em" autocomplete="off"></label>
+<button id="start" type="button">はじめる</button>
+<button id="pause" type="button">一時停止</button>
+<button id="undo" type="button" hidden>1手戻す</button>
+<button id="reccopy" type="button" hidden>手順をコピー</button>
+<button id="aiplay" type="button">AIに組ませる</button>
+<label id="grav-wrap" hidden><input id="grav" type="checkbox" checked> 自動で落ちる</label>
+</div>
+<div class="aibar"><b>デスタワーAI</b><label>致死の目安 <select id="dtTarget"><option value="4200" selected>4200点（10段・60個）</option><option value="4620">4620点（11段・66個）</option><option value="5040">5040点（12段・72個）</option></select></label><span class="hint">ネクネクは表示しません。相手の組ぷよ・NEXT欄に自分の先の組ぷよが見えているときだけ、AIもそれ（疑似ネクネクぷよ）を使います。</span></div>
+<div class="arena" id="arena">
+<div class="side"><h3>あなた</h3><div class="warn" id="w0"></div><canvas class="board" id="b0"></canvas><div class="pstat" id="s0"></div></div>
+<div class="nexts" id="nx"><span>NEXT</span><canvas id="n0a"></canvas></div>
+<div class="side" id="cpu-side"><h3>CPU</h3><div class="warn" id="w1"></div><canvas class="board" id="b1"></canvas><div class="pstat" id="s1"></div></div>
+<div class="nexts" id="nx1"><span>NEXT</span><canvas id="n1a"></canvas></div>
+</div>
+<div class="pad" id="pad">
+<div class="dpad"><button type="button" data-k="L" aria-label="左へ">◀</button><button type="button" data-k="D" aria-label="下へ">▼</button><button type="button" data-k="R" aria-label="右へ">▶</button></div><div class="rot"><button type="button" data-k="RL" aria-label="左回転">↺</button><button type="button" data-k="RR" aria-label="右回転">↻</button></div>
+</div>
+<p class="result" id="result" role="status" aria-live="polite"></p>
+<div class="aiinfo" id="aiinfo">「AIに組ませる」を押すと、あなたの盤面をデスタワーAIが操作します。CPUの強さで「デスタワーAI」を選ぶと、CPUがデスタワーを組みます。</div>
+<div id="recwrap" hidden><p class="hint">組んだ手順です（列-向き。向きは0子が上・1子が右・2子が下・3子が左）。この1行で、同じ配ぷよでの手順を残したり人に見せたりできます。</p><textarea id="recout" rows="3" style="width:100%;font:13px monospace" readonly></textarea></div>
+<div class="log" id="log"><b>連鎖の記録</b><div id="logbody">まだ連鎖していません</div></div>
+<p class="hint">操作：<kbd>←</kbd><kbd>→</kbd>移動、<kbd>↓</kbd>落とす、<kbd>Z</kbd>左回転、<kbd>X</kbd>・<kbd>↑</kbd>右回転、<kbd>P</kbd>一時停止。スマホでは盤面の下のボタンで操作します（左が移動・落下、右が回転）。手数は、いま操作している組ぷよが何手目かを表します。同じ配ぷよ番号なら、同じ組ぷよの順番で遊べます。</p>
+</section>
+
+<section class="section" id="rules"><h2>このアプリの初代ルール</h2>
+<p>初代のルールは、後のシリーズと違って相殺がありません。先に致死量を撃った方がほぼ勝つので、勝負は撃つ速さと潰し・掘り合いになります。このアプリでは次のルールで動きます。</p>
+<div class="tblw"><table><thead><tr><th>項目</th><th>このアプリの動き</th></tr></thead><tbody>
+<tr><td>盤面</td><td>6列×13段。13段目のぷよは消えません。3列目の12段目がふさがった状態で次の組ぷよが出ると負け（窒息）です。</td></tr>
+<tr><td>色</td><td>1試合4色。5色から4色を選びます。2人とも同じ順番で組ぷよが来ます。</td></tr>
+<tr><td>得点</td><td>消した色ぷよの数×10×倍率。倍率は連鎖ボーナス（2連鎖目8、3連鎖目16、4連鎖目32…、9連鎖目以降999）・色数ボーナス（2色3、3色6、4色12）・連結ボーナス（5個2、6個3…10個7、11個以上10）の合計で、最低1、最大999です。</td></tr>
+<tr><td>おじゃまぷよ</td><td>70点で1個。割り切れない端数の点は次の連鎖に持ち越します。</td></tr>
+<tr><td>相殺</td><td>ありません。送られたおじゃまぷよは必ず降ります。</td></tr>
+<tr><td>降るタイミング</td><td>連鎖した側のフィールドで落ちるぷよがなくなった時点で、相手に送られます。最後の消去で落ちるぷよがないと、その場で送られます（クイック）。受けた側には、操作中の組ぷよを置いて連鎖が終わったあとに降ります。</td></tr>
+<tr><td>1回に降る数</td><td>最大30個（5段）。残りは、組ぷよを1つ置くたびにまた最大30個ずつ降ります。</td></tr>
+<tr><td>回転</td><td>壁や床に当たるときは1マスずらして回ります。ずらせないときは回りません（クイックターンなし）。</td></tr>
+</tbody></table></div>
+<p>ルールの根拠は<a href="/puyo/strategy/rules/">初代ルールの対戦仕様</a>（クイックと降るタイミング）、<a href="/puyo/death-tower/theory/">盤面計算による分析</a>（1回30個・得点ボーナス・70点で1個）、<a href="/puyo/simulator/">研究用シミュレーター</a>（得点式）です。</p>
+<details class="more"><summary>実機と違うところ・まだ入っていないもの</summary>
+<ul>
+<li>落下の速さ、消えるまでの時間、連鎖の演出時間は、実機の値を測っていない目安です。クイックの起き方（最後に落ちるぷよがあるかどうかで送るタイミングが変わること）は再現していますが、連鎖時間の長さそのものは実機と同じではありません。</li>
+<li>おつりは、端数の点を持ち越す形にしています。<a href="/puyo/strategy/rules/#otsuri">おつりの項</a>にある、おじゃまぷよ1個がなかなか降ってこない現象の細かい条件は再現していません。</li>
+<li>おじゃまぷよが5段に満たないときの降る列の選び方は、ランダムにしています。</li>
+<li>大きいぷよ・特殊な組ぷよ、ゲーム開始時の組ぷよの決まり方、得点の表示方法は入れていません。</li>
+<li>CPUの「やさしい・ふつう・つよい」は独自の考え方で動き、デスタワー専用の組み方はしません。「デスタワーAI」は、デスタワー攻略ページの原則を評価関数にしたAIです（詳しくは下の「デスタワーAI」の項）。</li>
+</ul></details>
+</section>
+<section class="section" id="dtai"><h2>デスタワーAI</h2>
+<p>「AIに組ませる」を押すとあなたの盤面を、CPUの強さで「デスタワーAI」を選ぶとCPU側を、デスタワーで組むAIが操作します。2〜3連鎖で致死量（既定は4200点＝おじゃま60個）を送れる形を作り、届いたら撃ちます。</p>
+<p>とこぷよで配ぷよ1〜100を組ませると、100局すべてで致死を撃ち、撃った手は平均16.6手、2連鎖で撃ったのは56局でした（2026年12月時点）。</p>
+<details class="more"><summary>組み方の決め方</summary>
+<ul>
+<li>起爆部分は、3列目2段目・4列目1〜2段目の逆L字で、発火点は2列目2段目です。起爆で3列目は1段、4列目は2段落ちるので、落ちたあとの盤面で2連鎖目に何色まとめて消えるかを見て置き場所を選びます。</li>
+<li>序盤は<a href="/puyo/death-tower/two-pair-openings/">初手2組の配色別の置き方</a>の図に従います（起爆部分の位置が違う図は使いません）。</li>
+<li>見える組ぷよは、いまの組ぷよとNEXTだけです。ネクネクは表示しません。CPU対戦で相手の組ぷよやNEXT欄に自分の先の組ぷよが見えているときは、それも使います（疑似ネクネクぷよ）。見えない先の組ぷよは仮に引いて数手先まで読みます。</li>
+<li>2列目は発火点として空けておき、右端に同じ色を縦3つ重ねない、右2列の下2段を2色平行にしない、致死量を超えたらちぎらない、など<a href="/puyo/death-tower/">デスタワー攻略</a>の原則を点数にしています。</li>
+<li>1列目は致死量に届くまでは使わず、届いたあとは起爆色が来るまでの捨て場にします。捨てたぷよが次の組ぷよで間違って消えないように置きます（<a href="/puyo/death-tower/discard-before-ignition/">起爆部分の前にゴミぷよを捨てる</a>）。</li>
+<li>致死量に届く道が2連鎖と3連鎖の両方にあるときは2連鎖を優先します。4連鎖以上の道は追いません。</li>
+</ul></details>
+<details class="more"><summary>まだできないこと</summary>
+<ul>
+<li>起爆部分の型は逆L字の1つだけです。左右逆の形、<a href="/puyo/death-tower/tate3-yoko3/">タテ3タワー</a>、<a href="/puyo/death-tower/goshiki/">5式</a>は組みません。組む途中で起爆色を乗り換えることもしません。</li>
+<li>人が組むと2連鎖目で4色20個以上をまとめて消して100個前後を送ることが多いのに比べ、AIは60個を少し超えたところで撃ち、3連鎖になる局も半分近くあります。</li>
+<li>飽和連結数（その色があと何個までつながれるか）や5連結の連結ボーナスを見越した置き方は、まだ十分に扱えていません。</li>
+<li>CPU「つよい」との対戦では、多連鎖を先に撃たれて負けることが多いです。</li>
+</ul></details>
+</section>
+<section class="section"><h2>関連ページ</h2><p><a href="/puyo/death-tower/">デスタワー</a> ／ <a href="/puyo/death-tower/matchups/">デスタワーの相手別の有利不利</a> ／ <a href="/puyo/death-tower/lethal-amount/">致死量と起爆判断</a> ／ <a href="/puyo/simulator/">研究用シミュレーター</a> ／ <a href="/puyo/strategy/">初代ぷよぷよの攻略メモ</a></p></section>
+</div></main>
+<script id="dtai-src">
+/* デスタワーAI（初代ルール対戦練習アプリ用）
+ * 盤面の持ち方はアプリと同じ：f[y*6+x]、y=0が13段目、y=12が1段目。x=0が1列目。
+ * 色 1赤 2青 3黄 4緑 5紫、6おじゃま。組ぷよは [軸, 子]、回転 r: 0子が上 1子が右 2子が下 3子が左。
+ *
+ * 評価関数の各項目には、根拠の種類を付けている。
+ *   [サイト] サイト（本人の研究）に書かれている原則をそのままルールにしたもの
+ *   [工夫]   AIとして動かすために足した仕組み・重み（本人の研究ではない）
+ * 一覧は RULES にまとめ、結果の説明にも使う。
+ */
+(function (root) {
+'use strict';
+const W = 6, H = 13, N = W * H, GARB = 6, DUMMY = 7, RATE = 70;
+const CHAIN = [0, 0, 8, 16, 32, 64, 128, 256, 512, 999], CB = [0, 0, 3, 6, 12, 24];
+const gbon = n => n <= 4 ? 0 : n >= 11 ? 10 : n - 3;
+const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
+const idx = (x, row) => (H - row) * W + x;          // row: 1=1段目 … 13=13段目
+const NB = []; for (let k = 0; k < N; k++) { const x = k % W, y = (k / W) | 0, r = []; if (x > 0) r.push(k - 1); if (x < W - 1) r.push(k + 1); if (y > 1) r.push(k - W); if (y < H - 1) r.push(k + W); NB.push(r); }
+
+// ---- 物理（アプリと同じ処理）
+function fall(f) { for (let x = 0; x < W; x++) { let w = H - 1; for (let y = H - 1; y >= 0; y--) { const v = f[y * W + x]; if (v) { if (w !== y) { f[w * W + x] = v; f[y * W + x] = 0; } w--; } } } }
+function groups(f, min) { const seen = new Uint8Array(N), res = []; for (let i = W; i < N; i++) { const c = f[i]; if (!c || c === GARB || seen[i]) continue; const st = [i], g = []; seen[i] = 1; while (st.length) { const k = st.pop(); g.push(k); for (const m of NB[k]) if (m >= W && !seen[m] && f[m] === c) { seen[m] = 1; st.push(m); } } if (g.length >= min) res.push(g); } return res; }
+function topY(f, x) { for (let y = 0; y < H; y++) if (f[y * W + x]) return y; return H; }
+function height(f, x) { return H - topY(f, x); }
+/** 連鎖を最後まで計算。steps に各連鎖の色数・消えた数・得点。after は連鎖後の盤面 */
+function simChain(f0, keepSteps) {
+  const f = f0.slice(); fall(f); let ch = 0, sc = 0; const steps = [];
+  for (;;) {
+    const gs = groups(f, 4).filter(g => f[g[0]] !== DUMMY); if (!gs.length) break; ch++;
+    const set = new Set(), cols = new Set(); let gsum = 0;
+    for (const g of gs) { gsum += gbon(g.length); cols.add(f[g[0]]); for (const k of g) set.add(k); }
+    const colored = set.size, gar = new Set();
+    for (const k of set) for (const m of NB[k]) if (f[m] === GARB) gar.add(m);
+    const bonus = Math.max(1, Math.min(999, CHAIN[Math.min(ch, 9)] + CB[Math.min(cols.size, 5)] + gsum));
+    sc += colored * 10 * bonus;
+    if (keepSteps) steps.push({ colors: [...cols], n: colored, bonus, points: colored * 10 * bonus, maxLink: Math.max(...gs.map(g => g.length)) });
+    for (const k of set) f[k] = 0; for (const k of gar) f[k] = 0; fall(f);
+    if (ch === 1 && keepSteps) steps.board1 = f.slice();
+  }
+  return { ch, sc, steps, after: f };
+}
+// アプリの CPU と同じ置き方の判定（12段目が通れるか）
+function reachable(f, x, x2) { const lo = Math.min(2, x, x2), hi = Math.max(2, x, x2); for (let c = lo; c <= hi; c++) if (f[1 * W + c]) return false; return true; }
+function placeSim(f, pair, x, rot) {
+  const x2 = x + DX[rot]; if (x2 < 0 || x2 >= W) return null; if (!reachable(f, x, x2)) return null; const g = f.slice();
+  if (rot === 0 || rot === 2) { const t = topY(g, x); if (t - 2 < 0) return null; const lo = rot === 0 ? pair[0] : pair[1], up = rot === 0 ? pair[1] : pair[0]; g[(t - 1) * W + x] = lo; g[(t - 2) * W + x] = up; }
+  else { const t1 = topY(g, x), t2 = topY(g, x2); if (t1 < 1 || t2 < 1) return null; g[(t1 - 1) * W + x] = pair[0]; g[(t2 - 1) * W + x2] = pair[1]; }
+  return g;
+}
+const CANDS = []; for (let x = 0; x < W; x++) for (let r = 0; r < 4; r++) { const x2 = x + DX[r]; if (x2 >= 0 && x2 < W) CANDS.push([x, r]); }
+function moves(f, pair) {
+  const out = [], seen = new Set();
+  for (const [x, r] of CANDS) {
+    const g = placeSim(f, pair, x, r); if (!g) continue;
+    const key = g.join(''); if (seen.has(key)) continue; seen.add(key);
+    const chigiri = (r === 1 || r === 3) && topY(f, x) !== topY(f, x + DX[r]);
+    out.push({ x, r, g, chigiri });
+  }
+  return out;
+}
+
+// ---- デスタワーの形
+// 起爆部分（逆L字）：3列目2段目・4列目1段目・4列目2段目。土台：3列目1段目。発火点：2列目2段目。
+const T_IGN = [idx(2, 2), idx(3, 1), idx(3, 2)], T_BASE = idx(2, 1), T_TRIG = idx(1, 2), T_COL2B = idx(1, 1);
+
+const RULES = [
+  { id: 'ign', src: 'サイト', page: '/puyo/death-tower/（攻略の要点1）', text: '起爆部分（同じ色3個の逆L字：3列目2段目・4列目1〜2段目）をできるだけ早く作る。下に土台（別の色）。' },
+  { id: 'fire2', src: 'サイト', page: '/puyo/death-tower/（攻略の要点2）・/theory/', text: '2連鎖目に使う色と連結を増やす（2連鎖目の色数が火力を決める）。評価は「いま起爆色を足したら何個送れるか」を実際に連鎖計算して見る。' },
+  { id: 'col3', src: 'サイト', page: '/puyo/death-tower/（完成形と全体の指針）', text: '3列目に置ける不要ぷよは最大2つ。原則は確実に2連鎖目に使えるぷよだけを置き、不要ぷよは1つまで。' },
+  { id: 'col2', src: 'サイト', page: '/crush-resistance/・/basics-2009/', text: '2列目は空けておく（発火点。2列目にぷよを置かないと潰し耐性が上がる）。左側（1〜2列目）は土台の色をつなぐ場所・ゴミ置き場。' },
+  { id: 'right3', src: 'サイト', page: '/basics-2009/（右2列の置き方）', text: '右端（6列目）に同じ色を縦に3つ重ねると連鎖に使えなくなるので避ける。' },
+  { id: 'parallel', src: 'サイト', page: '/basics-2009/（右2列の置き方）', text: '右2列の下2段に2色を平行に置くと片方しか2連鎖目に使えない（一番下が起爆色なら例外）。' },
+  { id: 'tate2', src: 'サイト', page: '/ichishiki/・/renketsu/', text: 'タテ2連結を作る（特に5列目）。蓋をせず縦に連結を確保する。' },
+  { id: 'lethal', src: 'サイト', page: '/lethal-amount/', text: '起爆色が手元に来たら致死量に届いているか確かめ、届いていれば迷わず発火する。目安は10段4200点・11段4620点・12段5040点。' },
+  { id: 'nochigiri', src: 'サイト', page: '/lethal-amount/・/chigiri/', text: '致死量を超えたらちぎらない（高い所からのちぎりは厳禁）。段差があるとちぎりが出る。' },
+  { id: 'move3', src: 'サイト', page: '/lethal-amount/（3連鎖への移行）', text: '2連鎖では足りず、3連鎖なら足りるときは3連鎖でもよい。' },
+  { id: 'emergency', src: 'サイト', page: '/crush-resistance/・/next-judgment/', text: '相手の攻撃をそのまま受けると危ないときは、完成前でも撃つ（別発火）。' },
+  { id: 'book', src: 'サイト', page: '/two-pair-openings/・/opening-chart/', text: '序盤（3〜4手目まで）は、初手2組の配色別の置き方の図のとおりに置く。最初の2組の色の重なり方（9通り）と3手目の色で置き方を決め、4手目にCが見える場合の図があればそれに従う。' },
+  { id: 'pseudoNN', src: 'サイト', page: '/next-judgment/・/basics-2009/', text: '初代ルールではネクネクは見えない。相手より遅く進めていると、相手の組ぷよ・NEXTに自分のネクネクが見える（疑似ネクネクぷよ）ので、見えている分だけ先読みに使う。' },
+  { id: 'bookpick', src: '工夫', page: '—', text: '同じ局面に図が複数あるときは、ふだんの評価と先読みで1つを選ぶ。図にない配ぷよや、図と違う形になったあとは、ふだんの評価で置く。' },
+  { id: 'dead', src: '工夫', page: '—', text: '「使えなくなるぷよ」の判定：起爆後の盤面で、4個未満で周りに空きがない色のかたまりを死にぷよとして数える。' },
+  { id: 'link', src: '工夫', page: '—', text: '起爆後の盤面で2〜3個のかたまり（空きに面しているもの）を「伸ばせる連結」として少し加点。' },
+  { id: 'height', src: '工夫', page: '—', text: '3列目が高すぎる・全体が高すぎる・隣の列との段差が大きいと減点。' },
+  { id: 'search', src: '工夫', page: '—', text: '今の組ぷよとNEXT（設定でネクネクも）の置き方を全部試し、末端の盤面を評価する先読み。' },
+  { id: 'chainpref', src: '工夫', page: '—', text: '4連鎖以上で撃つ形は減点し、2連鎖（3連鎖まで）で撃つ形を優先する（デスタワーらしさを保つため）。' },
+];
+
+/** 起爆色の候補を選ぶ：起爆部分のマスにある色の数で決める（同点なら盤面に多い色） */
+function ignitionInfo(f, useCols) {
+  let best = null;
+  for (const c of useCols) {
+    let n = 0, broken = 0;
+    for (const k of T_IGN) { if (f[k] === c) n++; else if (f[k]) broken++; }
+    const baseOk = f[T_BASE] && f[T_BASE] !== c && f[T_BASE] !== GARB;
+    const baseBad = f[T_BASE] === c;
+    let total = 0; for (let i = W; i < N; i++) if (f[i] === c) total++;
+    const s = broken || baseBad ? -1 : n * 10 + (baseOk ? 3 : 0) + total * 0.1;
+    if (!best || s > best.s) best = { c, n, broken, baseOk, s };
+  }
+  return best;
+}
+
+/** いま起爆色1個を発火点に足したらどうなるか（仮想起爆） */
+function virtualFire(f, c) {
+  const h2 = height(f, 1);
+  if (h2 > 1) return null;                         // 発火点がふさがっている
+  const g = f.slice();
+  if (h2 === 0) g[T_COL2B] = DUMMY;                // 下に何か1個（縦置きの下側）がある前提
+  g[T_TRIG] = c;
+  return simChain(g, true);
+}
+/** 一般の「あと1〜2個で撃てる量」：各列の上に同じ色を1個／2個足して連鎖を計算した最大 */
+function bestAddFire(f, useCols, maxCount) {
+  let best = { gar: 0, ch: 0 };
+  for (let x = 0; x < W; x++) { const t = topY(f, x); if (t < 2) continue;
+    for (const c of useCols) for (let n = 1; n <= maxCount; n++) { if (t - n < 1) continue;
+      const g = f.slice(); for (let i = 1; i <= n; i++) g[(t - i) * W + x] = c;
+      const r = simChain(g, false); if (r.ch >= 1) { const gar = Math.floor(r.sc / RATE); if (gar > best.gar) best = { gar, ch: r.ch, x, c, n }; } } }
+  return best;
+}
+/** 何色で致死を撃てるか：各列の上に同じ色を1個か2個足して、2〜3連鎖で need 個以上送れる色の数 */
+function fireColors(f, useCols, need, maxCh) {
+  let n = 0;
+  for (const c of useCols) { let ok = false;
+    for (let x = 0; x < W && !ok; x++) { const t = topY(f, x); if (t < 3) continue;
+      for (let k = 1; k <= 2 && !ok; k++) { const g = f.slice(); for (let i = 1; i <= k; i++) g[(t - i) * W + x] = c;
+        const r = simChain(g, false); if (r.ch >= 2 && r.ch <= maxCh && Math.floor(r.sc / RATE) >= need) ok = true; } }
+    if (ok) n++; }
+  return n;
+}
+// 空きマス（呼吸点）。2列目の2段目より上は発火点として空けておく場所なので数えない [サイト: 2列目は空ける]
+function libertiesOf(f, g) { const s = new Set(); let mid = 0; for (const k of g) for (const m of NB[k]) if (m >= W && !f[m] && !(m % W === 1 && m < T_COL2B)) { if (!s.has(m)) { s.add(m); if (m % W === 2 || m % W === 3) mid++; } } return { n: s.size, mid }; }
+
+// ---- 序盤の定石 [サイト]：/puyo/death-tower/two-pair-openings/ の盤面図（2010年12月・2011年6月の旧ブログ記事）
+// 各図：[配色（A・Bは登場した順の色。1手目 2手目 3手目）, 4手目に見えている色の条件, 置き終わった組ぷよの数, 盤面(78マス), 図の名前]
+// BOOK-BEGIN（gen_book.py で作る。手で直さない）
+const BOOK = [["AA AA", "", 2, "000000000000000000000000000000000000000000000000000000000000000000400400400400", "AA→AA 基本 図1"],
+   ["AA AB", "", 2, "000000000000000000000000000000000000000000000000000000000000000000004400001400", "AA→AB 基本 図1"],
+   ["AA AB AA", "", 3, "000000000000000000000000000000000000000000000000000000000000000000404400401400", "AA→AB 3手目がAAの場合 図2"],
+   ["AA AB AA", "", 3, "000000000000000000000000000000000000000000000400000400000100000400000400000400", "AA→AB 3手目がAAの場合 図3"],
+   ["AA AB AA", "", 3, "000000000000000000000000000000000000000000000000000400000400000100000400000440", "AA→AB 3手目がAAの場合 図4"],
+   ["AA AB AB", "", 3, "000000000000000000000000000000000000000000000000000000000000004000001400041400", "AA→AB 3手目がABの場合 図5"],
+   ["AA AB AC", "", 3, "000000000000000000000000000000000000000000000000000000004000005000004400001400", "AA→AB 3手目がACの場合 図6"],
+   ["AA AB AC", "", 3, "000000000000000000000000000000000000000000000000000400000100000400000400005400", "AA→AB 3手目がACの場合 図7"],
+   ["AA AB AC", "", 3, "000000000000000000000000000000000000000000000000000000000400000100005400004400", "AA→AB 3手目がACの場合 図8"],
+   ["AA AB BB", "", 3, "000000000000000000000000000000000000000000000000000000000000000100004400001410", "AA→AB 3手目がBBの場合 図9"],
+   ["AA AB BC", "", 3, "000000000000000000000000000000000000000000000000000000000500000100004400001400", "AA→AB 3手目がBCの場合 図10"],
+   ["AA AB CC", "", 3, "000000000000000000000000000000000000000000000000000000000000000500004400001450", "AA→AB 3手目がCCの場合 図11"],
+   ["AA AB CC", "", 3, "000000000000000000000000000000000000000000000000000000005000005000004400001400", "AA→AB 3手目がCCの場合 図12"],
+   ["AA AB CC", "", 3, "000000000000000000000000000000000000000000000000000000000100000400005400005400", "AA→AB 3手目がCCの場合 図13"],
+   ["AA AB CC", "", 3, "000000000000000000000000000000000000000000000000000000000400000100005400005400", "AA→AB 3手目がCCの場合 図14"],
+   ["AA AB CD", "", 3, "000000000000000000000000000000000000000000000000000000000000000000004450001430", "AA→AB 3手目がCDの場合 図15"],
+   ["AA AB CD", "", 3, "000000000000000000000000000000000000000000000000000000005000003000004400001400", "AA→AB 3手目がCDの場合 図16"],
+   ["AA BB", "", 2, "000000000000000000000000000000000000000000000000000000000000000100000400000410", "AA→BB 基本 図1"],
+   ["AA BB AA", "", 3, "000000000000000000000000000000000000000000000000000000000000004000001400041400", "AA→BB 3手目がAAの場合 図2"],
+   ["AA BB AB", "", 3, "000000000000000000000000000000000000000000000000000000000000000100004400001410", "AA→BB 3手目がABの場合 図3"],
+   ["AA BB AC", "", 3, "000000000000000000000000000000000000000000000000000000000300000100004400001400", "AA→BB 3手目がACの場合 図4"],
+   ["AA BB BB", "", 3, "000000000000000000000000000000000000000000000000000000000000000100000400011410", "AA→BB 3手目がBBの場合 図5"],
+   ["AA BB BB", "", 3, "000000000000000000000000000000000000000000000000000000000000000100000400001411", "AA→BB 3手目がBBの場合 図6"],
+   ["AA BB BC", "", 3, "000000000000000000000000000000000000000000000000000000000500000100000400001410", "AA→BB 3手目がBCの場合 図7"],
+   ["AA BB CC", "", 3, "000000000000000000000000000000000000000000000000000000000500000100000450000410", "AA→BB 3手目がCCの場合 図8"],
+   ["AA BB CC", "C", 4, "000000000000000000000000000000000000000000000300000500000500000100000450000410", "AA→BB 3手目がCCの場合 図9"],
+   ["AA BB CD", "", 3, "000000000000000000000000000000000000000000000000000300000500000100000400000410", "AA→BB 3手目がCDの場合 図10"],
+   ["AA BC", "", 2, "000000000000000000000000000000000000000000000000000000000500000100000400000400", "AA→BC 基本 図1"],
+   ["AA BC AA", "", 3, "000000000000000000000000000000000000000000000000000400000400000500000400001400", "AA→BC 3手目がAAの場合 図2"],
+   ["AA BC AB", "", 3, "000000000000000000000000000000000000000000000000000000000500000100004400001400", "AA→BC 3手目がABの場合 図3"],
+   ["AA BC AC", "", 3, "000000000000000000000000000000000000000000000000000000000100000500004400005400", "AA→BC 3手目がACの場合 図4"],
+   ["AA BC BB", "", 3, "000000000000000000000000000000000000000000000000000000000000000100000450001410", "AA→BC 3手目がBBの場合 図5"],
+   ["AA BC BC", "", 3, "000000000000000000000000000000000000000000000000000000000500000100000450000410", "AA→BC 3手目がBCの場合 図6"],
+   ["AA BC BC", "C", 4, "000000000000000000000000000000000000000000000000000000000540000150000450000410", "AA→BC 3手目がBCの場合 図7"],
+   ["AA BC CC", "", 3, "000000000000000000000000000000000000000000000000000000000000000500000410005450", "AA→BC 3手目がCCの場合 図8"],
+   ["AA BC CD", "", 3, "000000000000000000000000000000000000000000000000000300000100000500000400000450", "AA→BC 3手目がCDの場合 図9"],
+   ["AB AB", "", 2, "000000000000000000000000000000000000000000000000000000000000000100000400000410", "AB→AB 基本 図1"],
+   ["AB AB AA", "", 3, "000000000000000000000000000000000000000000000000000000000000000100400400400410", "AB→AB 3手目がAAの場合 図2"],
+   ["AB AB AA", "", 3, "000000000000000000000000000000000000000000000000000000000000000040000014000414", "AB→AB 3手目がAAの場合 図3"],
+   ["AB AB AB", "", 3, "000000000000000000000000000000000000000000000000000000000000000100004400001410", "AB→AB 3手目がABの場合 図4"],
+   ["AB AB AC", "", 3, "000000000000000000000000000000000000000000000000000400000500000100000400000410", "AB→AB 3手目がACの場合 図5"],
+   ["AB AB AC", "", 3, "000000000000000000000000000000000000000000000000000000000050000040000010000414", "AB→AB 3手目がACの場合 図6"],
+   ["AB AB BB", "", 3, "000000000000000000000000000000000000000000000000000000000000000100000400011410", "AB→AB 3手目がBBの場合 図7"],
+   ["AB AB BC", "", 3, "000000000000000000000000000000000000000000000000000000000500000100000400001410", "AB→AB 3手目がBCの場合 図8"],
+   ["AB AB CC", "", 3, "000000000000000000000000000000000000000000000000000000000500000100000450000410", "AB→AB 3手目がCCの場合 図9"],
+   ["AB AB CD", "", 3, "000000000000000000000000000000000000000000000000000300000500000100000400000410", "AB→AB 3手目がCDの場合 図10"],
+   ["AB AB", "", 1, "000000000000000000000000000000000000000000000000000000000000000000000000001400", "AB→AB（2011年の別案） 1手目 図1"],
+   ["AB AB AA", "", 3, "000000000000000000000000000000000000000000000000000000000000004000001000441400", "AB→AB（2011年の別案） 3手目がAAの場合 図2"],
+   ["AB AB AB", "", 3, "000000000000000000000000000000000000000000000000000000000000000100004400001410", "AB→AB（2011年の別案） 3手目がABの場合 図3"],
+   ["AB AB AC", "", 3, "000000000000000000000000000000000000000000000000000000000000005100004400001400", "AB→AB（2011年の別案） 3手目がACの場合 図4"],
+   ["AB AB AC", "", 3, "000000000000000000000000000000000000000000000000000000000500000100004400001400", "AB→AB（2011年の別案） 3手目がACの場合 図5"],
+   ["AB AB BB", "", 3, "000000000000000000000000000000000000000000000000000000000000000100000400001411", "AB→AB（2011年の別案） 3手目がBBの場合 図6"],
+   ["AB AB BC", "", 3, "000000000000000000000000000000000000000000000000000000000000000100000450001410", "AB→AB（2011年の別案） 3手目がBCの場合 図7"],
+   ["AB AB CC", "", 3, "000000000000000000000000000000000000000000000000000500000500000100000400001400", "AB→AB（2011年の別案） 3手目がCCの場合 図8"],
+   ["AB AB CD", "", 3, "000000000000000000000000000000000000000000000000000300000500000100000400001400", "AB→AB（2011年の別案） 3手目がCDの場合 図9"],
+   ["AB AC", "", 2, "000000000000000000000000000000000000000000000000000000000000000000000450000410", "AB→AC 基本 図1"],
+   ["AB AC AA", "", 3, "000000000000000000000000000000000000000000000000000400000400000500000400000410", "AB→AC 3手目がAAの場合 図2"],
+   ["AB AC AB", "", 3, "000000000000000000000000000000000000000000000000000000000000000140000450000410", "AB→AC 3手目がABの場合 図3"],
+   ["AB AC AB", "", 3, "000000000000000000000000000000000000000000000000000000000100000400000450000410", "AB→AC 3手目がABの場合 図4"],
+   ["AB AC AC", "", 3, "000000000000000000000000000000000000000000000000000000000040000050000450000410", "AB→AC 3手目がACの場合 図5"],
+   ["AB AC BB", "", 3, "000000000000000000000000000000000000000000000000000000000000000100000450001410", "AB→AC 3手目がBBの場合 図6"],
+   ["AB AC BC", "", 3, "000000000000000000000000000000000000000000000000000000000500000100000450000410", "AB→AC 3手目がBCの場合 図7"],
+   ["AB AC CC", "", 3, "000000000000000000000000000000000000000000000000000000000000000000000400555410", "AB→AC 3手目がCCの場合 図8"],
+   ["AB AC CD", "", 3, "000000000000000000000000000000000000000000000000000000000030000050000450000410", "AB→AC 3手目がCDの場合 図9"],
+   ["AB AC CD", "", 3, "000000000000000000000000000000000000000000000000000000000500000300000450000410", "AB→AC 3手目がCDの場合 図10"],
+   ["AB CC", "", 2, "000000000000000000000000000000000000000000000000000000000000000000000510000540", "AB→CC 基本 図1"],
+   ["AB CC AA", "", 3, "000000000000000000000000000000000000000000000000000000000000000400000510004540", "AB→CC 3手目がAAの場合 図2"],
+   ["AB CC AB", "", 3, "000000000000000000000000000000000000000000000000000000000100000400000510000540", "AB→CC 3手目がABの場合 図3"],
+   ["AB CC AC", "", 3, "000000000000000000000000000000000000000000000000000000000000000450000510000540", "AB→CC 3手目がACの場合 図4"],
+   ["AB CC AC", "", 3, "000000000000000000000000000000000000000000000000000000000400000500000510000540", "AB→CC 3手目がACの場合 図5"],
+   ["AB CC BB", "", 3, "000000000000000000000000000000000000000000000000000000000100000100000510000540", "AB→CC 3手目がBBの場合 図6"],
+   ["AB CC BB", "", 3, "000000000000000000000000000000000000000000000000000000000000000000000511000541", "AB→CC 3手目がBBの場合 図7"],
+   ["AB CC BC", "", 3, "000000000000000000000000000000000000000000000000000000000000000500000110005540", "AB→CC 3手目がBCの場合 図8"],
+   ["AB CC BC", "", 3, "000000000000000000000000000000000000000000000000000000000050000010000015000045", "AB→CC 3手目がBCの場合 図9"],
+   ["AB CC CC", "", 3, "000000000000000000000000000000000000000000000000000000000000000000500510500540", "AB→CC 3手目がCCの場合 図10"],
+   ["AB CC CD", "", 3, "000000000000000000000000000000000000000000000000000000000000000000005510003540", "AB→CC 3手目がCDの場合 図11"],
+   ["AB CD", "", 1, "000000000000000000000000000000000000000000000000000000000000000000000000001400", "AB→CD 基本 図1"],
+   ["AB CD AA", "", 3, "000000000000000000000000000000000000000000000000000000000000000000004430001450", "AB→CD 3手目がAAの場合 図2"],
+   ["AB CD AB", "", 3, "000000000000000000000000000000000000000000000000000000000000004300001500001400", "AB→CD 3手目がABの場合 図3"],
+   ["AB CD AC", "", 3, "000000000000000000000000000000000000000000000000000000000000000500000430001450", "AB→CD 3手目がACの場合 図4"],
+   ["AB CD AD", "", 3, "000000000000000000000000000000000000000000000000000000000000000300000450001430", "AB→CD 3手目がADの場合 図5"],
+   ["AB CD BB", "", 3, "000000000000000000000000000000000000000000000000000000000000000000031100051400", "AB→CD 3手目がBBの場合 図6"],
+   ["AB CD BC", "", 3, "000000000000000000000000000000000000000000000000000000000000005000031000051400", "AB→CD 3手目がBCの場合 図7"],
+   ["AB CD CC", "", 3, "000000000000000000000000000000000000000000000000000000000000000500005500001430", "AB→CD 3手目がCCの場合 図8"],
+   ["AB CD CD", "", 3, "000000000000000000000000000000000000000000000000000000000300000500000500001430", "AB→CD 3手目がCDの場合 図9"]];
+// BOOK-END
+const PERM4 = (() => { const out = []; const rec = (a, rest) => { if (!rest.length) { out.push(a); return; } rest.forEach((v, i) => rec(a.concat(v), rest.filter((_, j) => j !== i))); }; rec([], [0, 1, 2, 3]); return out; })();
+const BOOKF = BOOK.map(([pat, cond, L, b, name]) => ({ pat: pat.split(' '), cond, L, b: Uint8Array.from(b, Number), name }));
+// [工夫] 今のAIが読める起爆部分（3列目2段目・4列目1〜2段目、発火点は2列目2段目）がくずれる図は使わない
+//        （起爆色を変えて起爆台をずらす図、2列目に縦に置く図など）。その局面はふだんの評価で置く。
+for (const e of BOOKF) e.fits = ignitionInfo(e.b, [1, 2, 3, 4, 5]).s >= 0 && height(e.b, 1) <= 1;
+/** 実際の配ぷよ seq（[[a,b],…]）が図の配色 pat（'AB' など）と同じ重なり方か。upto 組目まで比べる。cond は4手目に含まれる色 */
+function patternMatch(seq, pat, cond, useCols) {
+  // 3手目の文字は、ページの見出しが「3手目がAA・AB・AC・BB・BC・CC・CD」の8通りに統一されていて、
+  // 配色によっては同じ形を指す・足りない組み合わせがあるため、照合は最初の2組だけにする。
+  // 3手目は、図の残りのぷよの色と NEXT の色が合うか（fitsFigure）で確かめる。[工夫]
+  const upto = Math.min(seq.length, pat.length, 2);
+  for (const pm of PERM4) {                          // 実際の色 → A〜D の当てはめ方を全部試す
+    const L = c => 'ABCD'[pm[useCols.indexOf(c)]];
+    let ok = true;
+    for (let i = 0; i < upto && ok; i++) { const a = [L(seq[i][0]), L(seq[i][1])].sort().join(''); if (a !== pat[i]) ok = false; }
+    if (ok && cond && seq.length > 3) { if (L(seq[3][0]) !== cond && L(seq[3][1]) !== cond) ok = false; }
+    if (ok) return true;
+  }
+  return false;
+}
+/** 盤面 g が図の盤面 fb の一部になっているか（色は塗り替えてよい）。この先の見えている組ぷよ rest も図の残りに収まるか */
+function fitsFigure(g, fb, rest) {
+  const cols = []; for (let i = 0; i < N; i++) if (g[i] && !cols.includes(g[i])) cols.push(g[i]);
+  for (const c of rest) for (const v of c) if (!cols.includes(v)) cols.push(v);
+  const tryMap = (k, map, used) => {
+    if (k === cols.length) {
+      const rem = new Map();
+      for (let i = 0; i < N; i++) { if (g[i]) { if (fb[i] !== map.get(g[i])) return false; } else if (fb[i]) rem.set(fb[i], (rem.get(fb[i]) || 0) + 1); }
+      for (const p of rest) for (const v of p) { const m = map.get(v), r = rem.get(m) || 0; if (!r) return false; rem.set(m, r - 1); }
+      return true;
+    }
+    for (let fc = 1; fc <= 5; fc++) if (!used.has(fc)) { map.set(cols[k], fc); used.add(fc); if (tryMap(k + 1, map, used)) return true; used.delete(fc); map.delete(cols[k]); }
+    return false;
+  };
+  return tryMap(0, new Map(), new Set());
+}
+/**
+ * 序盤の定石に合う置き方を返す。hist はこれまでに置いた組ぷよ、pairs は [今, NEXT, (ネクネク)]。
+ * 合う図がなければ null（ふだんの評価で置く）。
+ */
+function bookMoves(field, hist, pairs, useCols, cand) {
+  if (!hist || hist.length > 4) return null;
+  let cnt = 0; for (let i = 0; i < N; i++) if (field[i]) { if (field[i] > 5) return null; cnt++; }
+  if (cnt !== hist.length * 2) return null;          // 連鎖が起きたなど、配ぷよと盤面が合わないときは使わない
+  const m = hist.length + 1, known = hist.concat(pairs.filter(Boolean));
+ const usable = BOOKF.filter(e => e.fits && e.L >= m && patternMatch(known, e.pat, e.cond, useCols) && !(e.cond && known.length < 4));
+  // NEXTまで見て決める図（置き終わりが m+1 組）を先に使う。4手目の条件つきの図は、条件に合えばふつうの図より優先。
+  const pick = (list) => { const res = []; for (const mv of cand) { const hits = list.filter(e => fitsFigure(mv.g, e.b, known.slice(m, e.L))); if (hits.length) res.push(Object.assign({}, mv, { book: hits.map(e => e.name) })); } return res; };
+  const condFigs = usable.filter(e => e.cond);
+  const tiers = [condFigs, usable.filter(e => !e.cond && (e.L === m + 1 || (e.L === m && e.L === 1))), usable.filter(e => !e.cond && e.L === m), usable.filter(e => !e.cond && e.L > m + 1)];
+  for (const t of tiers) { if (!t.length) continue; const r = pick(t); if (r.length) return r; }
+  return null;
+}
+
+const DEFAULT = {
+  target: 4200,          // [サイト] 10段4200点を致死の目安に（11段4620・12段5040も選べる）
+  useNextNext: false,    // true なら pairs の3つ目以降も使う。アプリは、相手の組ぷよ・NEXT欄に見えている分（疑似ネクネクぷよ）だけを渡す [サイト: /next-judgment/・/basics-2009/]
+  useBook: true,         // [サイト] 序盤は初手2組の配色別の置き方の図に従う
+  maxFireChain: 3,       // [サイト] 基本は致死2連鎖、サブは3連鎖への移行。[工夫] 4連鎖以上は狙わない
+  fireCap: 1.25,
+  mirror: false, mirrorMargin: 0,   // [本人の手順から＋工夫] 左右逆の起爆も評価する
+        // [工夫] 送れる量の加点はこの倍率（致死の目安に対して）まで
+  samples: 8, depth: 4, beam: 6, prune: 8,   // [工夫] 見えない組ぷよを仮に引いて先読みする量
+  w: { ign: 60, base: 12, fire: 120, colors: 25, link2: 1.5, link3: 5, dead: 9, deadCol3: 12, col3over: 25,
+       col2: 80, right3: 25, parallel: 18, tate2: 2.5, height: 6, step: 1.5, chigiri: 3, chigiriTenpai: 30, longChain: 0.5, multi: 0, ch3: 150,
+       d45good: 0, d45bad: 0, same2: 0, same1: 0, same34: 0, d56: 0, split: 0, shape: 0, col1: 15, discard: 40, col1Wait: 1, h3top: 150, sat: 0, sat5: 0, satV: 1 },
+  // ch3 [サイト] 基本は致死2連鎖、3連鎖はサブ（/transition-decision/ 2連鎖：3連鎖：4連鎖＝8:1:1）。先読みで見つけた致死の道は、3連鎖なら2連鎖より少し低く見る。値は [工夫]。12/3、1列目(col1)・色数(colors 25)と組み合わせた150を既定にした（61〜150で手数そのまま、2連鎖26→44局）
+  // multi [工夫] 何色で致死を撃てるかの加点（試したが効果がなかったので0）
+};
+
+function makeAI(opts) {
+  const o = Object.assign({}, DEFAULT, opts || {}); o.w = Object.assign({}, DEFAULT.w, (opts && opts.w) || {});
+  const targetGar = Math.floor(o.target / RATE);
+
+  /** 盤面の評価。返り値 {v, why} */
+  // [本人 12/3 配ぷよ24878] 左右逆の起爆（3〜4列目に逆向きの逆L字、発火点は5列目2段目）と、組む途中での起爆色の変更。
+  //   [工夫] 盤面を左右反転したものも同じ評価にかけ、良い方を採る。起爆色はどちらの向きでも毎回盤面から選び直すので、
+  //   右の起爆を作りかけてから左右逆の別の色に乗り換えることもできる。o.mirror=false で従来どおり。
+  function mirrorBoard(f) { const g = new Uint8Array(N); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g[y * W + x] = f[y * W + W - 1 - x]; return g; }
+  function evaluate(f, useCols, detail) {
+    if (f[1 * W + 2]) return { v: -1e9, why: detail ? {} : null, tenpai: 0, ign: null };
+    const a = evalOne(f, useCols, detail);
+    if (!o.mirror) return a;
+    const b = evalOne(mirrorBoard(f), useCols, detail);
+    if (b.v > a.v + o.mirrorMargin) { b.mirrored = true; return b; }
+    return a;
+  }
+  function evalOne(f, useCols, detail) {
+    const w = o.w, why = detail ? {} : null; let v = 0;
+    const add = (k, x) => { v += x; if (why) why[k] = (why[k] || 0) + x; };
+    const ign = ignitionInfo(f, useCols);
+    // [サイト] 起爆部分を早く作る
+    if (ign.s < 0) add('ign', -w.ign * 2);
+    else { add('ign', w.ign * ign.n * (ign.n === 3 ? 1.3 : 1)); if (ign.baseOk) add('base', w.base); }
+    // [サイト] 2列目は空けておく（発火点）
+    const h2 = height(f, 1); if (h2 > 1) add('col2', -w.col2 * (h2 - 1) - 400);
+    let tenpai = 0;
+    if (ign.n === 3 && ign.s >= 0) {
+      const r = virtualFire(f, ign.c);
+      if (r && r.ch >= 1) {
+        const trig = f.slice(); if (height(f, 1) === 0) trig[T_COL2B] = DUMMY; trig[T_TRIG] = ign.c;
+        const gar = Math.floor(r.sc / RATE); tenpai = gar;
+        // [サイト] 2連鎖目の色と連結を増やす（実際に計算した送れる量で評価）
+        let eff = Math.min(gar, targetGar * o.fireCap) / targetGar;
+        if (r.ch >= 4) eff *= w.longChain;                   // [工夫] 長い連鎖より2連鎖
+        add('fire', w.fire * eff);
+        if (r.steps[1]) add('colors', w.colors * r.steps[1].colors.length);
+        // 起爆後の盤面で、伸ばせる連結と死にぷよを見る
+        const b1 = r.steps.board1 || r.after;
+        let dead = 0, dead3 = 0, l2 = 0, l3 = 0;
+        for (const g of groups(b1, 1)) { const c = b1[g[0]]; if (c === DUMMY || c === GARB) continue; if (g.length >= 4) continue;
+          const lib = libertiesOf(b1, g);
+          // 起爆で動いたぷよを含むか、3〜4列目（起爆で落ちる列）に空きがあるかたまりだけが2連鎖目に育つ [工夫]
+          const moved = g.some(k => trig[k] !== b1[k]);
+          if (lib.n === 0) { dead += g.length; for (const k of g) if (k % W === 2) dead3++; }
+          else if (moved || lib.mid > 0) { if (g.length === 2) l2++; else if (g.length === 3) l3++; }
+          else if (g.length === 3) dead += 1; }
+        add('link', w.link2 * l2 + w.link3 * l3);            // [工夫]
+        // [サイト] 飽和連結数（その色があと何個までつながれるか。/memos-2015/「L字連結による飽和連結数の減少」、2025年の投稿でピロ彦さんの概念として言及）。
+        //   [工夫] 起爆後の盤面で、かたまりに隣り合う置ける空き（下が埋まっている空き。真上は2段まで）を数え、個数＋空きを6で頭打ちにして足す。
+        if (w.sat || w.sat5) { let sv = 0; for (const g of groups(b1, 1)) { const c = b1[g[0]]; if (c === DUMMY || c === GARB || g.length >= 4) continue;
+            const sp = new Set(); for (const k of g) for (const m of NB[k]) { if (m < W || b1[m]) continue; const below = m + W; if (below >= N || b1[below]) sp.add(m); }
+            for (const k of g) { const up = k - W; if (up >= W && !b1[up] && sp.has(up)) { const up2 = up - W; if (up2 >= W && !b1[up2]) sp.add(up2); } }
+            let pot = g.length + sp.size;
+            // satV 2 [工夫]: 置ける空きを順に足していく（足した空きの上・横も、支えがあれば次に置ける）。13段目と2列目、10段目より上は使わない。5個に届く分だけ数える
+            if (w.satV === 2) { const has = new Set(g); const add2 = new Set(); let grew = true;
+              while (grew && has.size < 5) { grew = false;
+                for (const k of [...has]) { for (const m of NB[k]) { if (has.has(m) || m < 3 * W || m % W === 1 || b1[m]) continue; const below = m + W; if (below < N && !b1[below] && !has.has(below)) continue; has.add(m); grew = true; if (has.size >= 5) break; } if (has.size >= 5) break; } }
+              pot = has.size; }
+            // [本人 12/3] 4連結は連結ボーナスがなく評価が低い。5連結（ボーナス2）の評価を高める（11連結は常に狙うものではない）
+            sv += w.sat5 ? (g.length >= 2 && pot >= 5 ? 1 : 0) : Math.min(6, pot) - g.length; }
+          add('sat', (w.sat5 || w.sat) * sv); }
+        add('dead', -w.dead * dead);                         // [工夫]
+        if (dead3 > 1) add('col3', -w.col3over * (dead3 - 1)); // [サイト] 3列目の不要ぷよは1つまで（最大2つ）
+      } else add('fire', -20);
+    }
+    // [サイト] 右端に同じ色を縦3つ重ねない
+    for (let y = 1; y < H - 2; y++) { const a = f[y * W + 5]; if (a && a !== GARB && f[(y + 1) * W + 5] === a && f[(y + 2) * W + 5] === a) add('right3', -w.right3); }
+    // [サイト] 右2列の下2段を2色平行にしない（一番下が起爆色なら例外）
+    { const a = f[idx(4, 1)], b = f[idx(5, 1)], c = f[idx(4, 2)], d = f[idx(5, 2)];
+      if (a && a === b && c && c === d && a !== c && !(ign && a === ign.c)) add('parallel', -w.parallel); }
+    // [サイト] タテ2連結（4〜6列目）
+    let t2 = 0; for (let x = 3; x < W; x++) for (let y = 1; y < H - 1; y++) { const a = f[y * W + x]; if (a && a !== GARB && f[(y + 1) * W + x] === a) t2++; }
+    add('tate2', w.tate2 * t2);
+    // [サイト＋工夫] 起爆後の盤面で形を見る。起爆部分（3列目2段目・4列目1〜2段目）が消えると、3列目は1段、4列目は2段落ちる。
+    //   この落ちた後の盤面で同じ色のかたまりを評価すると、4〜5列目の2段差・3〜4列目の1段差（/memos-2010-extra/、X 2009〜2011）、
+    //   スプリット（/split/）、蓋と伸ばし（/shelf-cap-extension/）がまとめて点数に表れる。起爆部分が揃う前から使う。
+    if (w.shape) {
+      const g = f.slice(); for (const k of T_IGN) g[k] = 0; fall(g);
+      let sv = 0;
+      for (const grp of groups(g, 1)) { const c = g[grp[0]]; if (c === GARB || c === DUMMY) continue; const n = grp.length;
+        const lib = libertiesOf(g, grp).n;
+        if (n < 4 && lib === 0) sv -= 3 * n;
+        else sv += [0, 0, 2, 5, 8][Math.min(n, 4)] + (n > 4 ? 1.5 * (n - 4) : 0); }
+      add('shape', w.shape * sv);
+    }
+    // [工夫・本人の手順から] 1列目を使わない（12/3 配ぷよ34459の本人手順は1列目が最後まで空）
+    if (w.col1 && !(w.col1Wait && tenpai >= targetGar)) add('col1', -w.col1 * height(f, 0));   // col1Wait: 致死量に届いて起爆色を待つ間は1列目を捨て場にしてよい
+    // [本人 12/3] 起爆色が来るまでの捨て方は「間違って消えるような捨て方はいけない」がほぼ全て。
+    //   1列目（捨て場）を含む3個のかたまりで、まだ空きに面しているものは、次の組ぷよで消えてしまうので減点する。
+    if (w.discard) { let n = 0; for (const g of groups(f, 3)) { const c = f[g[0]]; if (c === GARB || c === DUMMY || g.length >= 4) continue; if (g.some(k => k % W === 0) && libertiesOf(f, g).n > 0) n++; } add('discard', -w.discard * n); }
+    // [工夫] 高さ
+    const hs = []; for (let x = 0; x < W; x++) hs.push(height(f, x));
+    // [サイト] 3〜5列目の段差（/memos-2010-extra/「4〜5列目の2段差を優先」、/memos-2010-2011/「4列目と5列目が1段差は微妙」
+    //   「5列目が高くなってしまった場合」、X 2009〜2011「3列目と4列目の1段差」）。起爆で4列目は2段、3列目は1段落ちるので、
+    //   4列目は5列目より2段高く、同じ色も4列目を5列目より2段上、3列目より1段上に置くと、2連鎖目で横につながる。
+    if (hs[3] >= 3 || hs[4] >= 1) {
+      const d = hs[3] - hs[4];
+      if (d === 2) add('dan45', w.d45good);
+      else add('dan45', -w.d45bad * (d === 1 ? 1 : d <= 0 ? 2 - d : d - 2));
+    }
+    let s2 = 0, s1 = 0, s34 = 0;
+    for (let r = 1; r <= 11; r++) {
+      const c5 = f[idx(4, r)], c3 = f[idx(2, r)];
+      if (c5 && c5 !== GARB) { if (r + 2 <= 13 && f[idx(3, r + 2)] === c5) s2++; if (r + 1 >= 3 && f[idx(3, r + 1)] === c5) s1++; }
+      if (r >= 3 && c3 && c3 !== GARB && f[idx(3, r + 1)] === c3) s34++;
+    }
+    add('dan2', w.same2 * s2 - w.same1 * s1 + w.same34 * s34);
+    // [サイト] 5列目と6列目の高さが同じくらいなら5列目の色を6列目に伸ばせる。5列目が6列目より高くなると活用できない（/memos-2010-2011/「はさみ打ち」）
+    if (hs[4] - hs[5] > 1) add('dan56', -w.d56 * (hs[4] - hs[5] - 1));
+    // [サイト] 低い位置のスプリットは破綻しやすい（/split/）。3列目と5列目に同じ色があり、間をつなぐ4列目がまだ空いている形を低い位置で数える。
+    //   起爆で3列目は1段、4列目は2段落ちるので、3列目 r+1 段目・5列目 r 段目・4列目 r+2 段目が2連鎖目で横に並ぶ。[工夫] 低い＝5列目の5段目まで
+    let sp = 0;
+    for (let r = 1; r <= 5; r++) { const c = f[idx(4, r)]; if (!c || c === GARB) continue; if (f[idx(2, r + 1)] === c && !f[idx(3, r + 2)]) sp++; }
+    if (sp) add('split', -w.split * sp);
+    if (hs[2] > 9) add('height', -w.height * 4 * (hs[2] - 9));
+    // [工夫] 3列目が11段になると窒息を避けるために完成前でも撃つことになるので、10段目以上を強く減点（12/3 配ぷよ34459で59個の3連鎖を撃って崩れた）
+    if (w.h3top && hs[2] >= 10) add('height', -w.h3top * (hs[2] - 9) * (hs[2] - 9));
+    for (let x = 0; x < W; x++) if (hs[x] > 10) add('height', -w.height * (hs[x] - 10));
+    for (let x = 2; x < W - 1; x++) { const d = Math.abs(hs[x] - hs[x + 1]); if (d > 2) add('step', -w.step * (d - 2)); }
+    return { v, why, tenpai, ign };
+  }
+
+  /**
+   * 1手を決める。
+   * field: 盤面, pairs: [今の組ぷよ, NEXT, (ネクネク)], useCols: 使う4色
+   * ctx: { moveNo, incoming（受ける予定のおじゃま）, oppNeed（相手を倒すのに要る数。対戦時）, carry }
+   */
+  function decide(field, pairs, useCols, ctx) {
+    ctx = ctx || {};
+    // 撃つ量の目安。ひとり練習では致死の目安（既定4200点＝60個）。
+    // 対戦では、相手の3列目が高く、最初に降る30個（5段）で3列目が埋まる場合だけ目安を下げる。
+    // [サイト] 1回に降るのは30個まで（/theory/ 本人確認済み）。[工夫] 必要数は「6×（12−相手の3列目の段数）＋6」で近似
+    let need = targetGar;
+    if (ctx.oppH3 != null) { const fill = 6 * Math.max(0, 12 - ctx.oppH3); if (fill <= 30) need = Math.min(need, fill + 6); }
+    if (ctx.oppNeed != null) need = Math.min(need, ctx.oppNeed);
+    const myH3 = height(field, 2);
+    const myNeed = 6 * Math.max(0, 12 - myH3);               // [工夫] 自分が倒れる量の近似
+    const danger = (ctx.incoming || 0) >= Math.max(6, myNeed - 6) || myH3 >= 11;
+    const cand = moves(field, pairs[0]);
+    let best = null; const pool = [];
+    const consider = (m, val, info) => { if (!best || val > best.val) best = Object.assign({ x: m.x, r: m.r, val }, info); };
+    for (const m of cand) {
+      const r = simChain(m.g, true);
+      if (r.ch >= 1) {
+        const gar = Math.floor((r.sc + (ctx.carry || 0)) / RATE);
+        if (r.ch >= 2 && (r.ch <= o.maxFireChain || danger) && gar >= need) { consider(m, 1e7 + gar - (m.chigiri ? 0.5 : 0) - (r.ch >= 4 ? 50 : 0), { fire: true, lethal: true, gar, ch: r.ch, steps: r.steps }); continue; }   // [サイト] 致死なら迷わず発火
+        if (danger && (gar >= 6 || r.ch >= 2)) { consider(m, 5e6 + gar, { fire: true, lethal: false, gar, ch: r.ch, emergency: true, steps: r.steps }); continue; }       // [サイト] 危ないなら完成前でも撃つ
+        // 致死でない暴発は、撃った後の盤面で評価して大きく減点
+        const e = evaluate(r.after, useCols); consider(m, e.v - 400 + gar, { fire: true, lethal: false, gar, ch: r.ch, steps: r.steps });
+        continue;
+      }
+      pool.push(m);
+    }
+    // [サイト] 序盤の定石：図に合う置き方があれば、その中から選ぶ（どれを選ぶかは評価と先読み [工夫]）
+    let bookUsed = null;
+    if (o.useBook && !(best && (best.lethal || best.emergency)) && ctx.hist) {
+      const bm = bookMoves(field, ctx.hist, (o.useNextNext ? pairs : pairs.slice(0, 2)).filter(Boolean), useCols, pool);
+      if (bm && bm.length) { pool.length = 0; for (const mv of bm) pool.push(mv); bookUsed = true; }
+    }
+    // ---- 先読み [工夫]：NEXT（設定でネクネク）は見えている組ぷよ、その先は4色から仮に引いた組ぷよで、
+    //      幅 beam の探索を depth 手ぶん行い、最後の盤面の評価を samples 回平均する。
+    const known = (o.useNextNext ? pairs.slice(1).filter(Boolean) : pairs.slice(1, 2)).slice(0, o.depth);   // useNextNext：渡された先の組ぷよ（疑似ネクネクぷよ）も使う
+    let seedR = 12345; for (let i = 0; i < N; i++) seedR = (seedR * 31 + field[i] + 7) >>> 0;
+    const rnd = () => { seedR ^= seedR << 13; seedR >>>= 0; seedR ^= seedR >>> 17; seedR ^= seedR << 5; seedR >>>= 0; return seedR / 4294967296; };
+    const futures = [];
+    for (let s = 0; s < o.samples; s++) { const fu = known.slice(); while (fu.length < o.depth) fu.push([useCols[(rnd() * useCols.length) | 0], useCols[(rnd() * useCols.length) | 0]]); futures.push(fu); }
+    // 1手目の候補を絞る（今の盤面の評価）
+    for (const m of pool) { m.here = evaluate(m.g, useCols); }
+    pool.sort((a, b) => b.here.v - a.here.v);
+    const top = pool.slice(0, o.prune);
+    for (const m of top) {
+      let sum = 0;
+      for (const fu of futures) sum += beamValue(m.g, fu);
+      let v = sum / futures.length * 0.85 + m.here.v * 0.15;
+      if (o.w.multi) v += o.w.multi * fireColors(m.g, useCols, need, o.maxFireChain);
+      // [サイト] 致死量テンパイ後はちぎらない
+      if (m.chigiri) v -= (m.here.tenpai >= need ? o.w.chigiriTenpai : o.w.chigiri);
+      consider(m, v, { fire: false, tenpai: m.here.tenpai, book: m.book || null });
+    }
+    function beamValue(f0, fu) {
+      let beam = [{ f: f0, v: 0 }], terminal = -Infinity;
+      for (let d = 0; d < fu.length; d++) {
+        const next = [];
+        for (const b of beam) for (const m2 of moves(b.f, fu[d])) {
+          const r2 = simChain(m2.g, false);
+          if (r2.ch >= 1) {
+            const gar = Math.floor(r2.sc / RATE);
+            if (r2.ch >= 2 && r2.ch <= o.maxFireChain && gar >= need) { terminal = Math.max(terminal, 3000 + gar - d * 150 - (r2.ch - 2) * o.w.ch3); continue; }  // この先で致死を撃てる
+            const e = evaluate(r2.after, useCols); next.push({ f: r2.after, v: e.v - 400 }); continue;
+          }
+          const e = evaluate(m2.g, useCols); next.push({ f: m2.g, v: e.v - (m2.chigiri ? o.w.chigiri : 0) });
+        }
+        if (!next.length) break;
+        next.sort((a, b) => b.v - a.v); beam = next.slice(0, o.beam);
+      }
+      const last = beam.length ? beam[0].v : -1e6;
+      return Math.max(terminal, last);
+    }
+    if (!best) return { x: 2, r: 0, fire: false, dead: true };
+    return best;
+  }
+  return { decide, evaluate, opts: o, targetGar };
+}
+
+const api = { fireColors, BOOK, bookMoves, makeAI, simChain, placeSim, moves, ignitionInfo, virtualFire, bestAddFire, RULES, W, H, N, RATE, height, topY, idx };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DTAI = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(()=>{'use strict';
+const W=6,H=13,N=W*H,GARB=6,RATE=70,MAXDROP=30;
+const COL=['','#f04d53','#4aa4f4','#f6d24b','#53d47a','#aa72e6','#aeb9c5'];
+const CNAME=['','赤','青','黄','緑','紫','おじゃま'];
+const CHAIN=[0,0,8,16,32,64,128,256,512,999],CB=[0,0,3,6,12,24];
+const T={fall:20,soft:2,lock:16,pop:30,fallCell:3,das:10,arr:3};
+const gbon=n=>n<=4?0:n>=11?10:n-3;
+const $=id=>document.getElementById(id);
+
+function rng(seed){let s=(seed>>>0)||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+function makeSeq(seed){const r=rng(seed*2654435761);for(let i=0;i<10;i++)r();const pal=[1,2,3,4,5];for(let i=4;i>0;i--){const j=Math.floor(r()*(i+1));[pal[i],pal[j]]=[pal[j],pal[i]]}const use=pal.slice(0,4).sort();const seq=[];for(let i=0;i<4000;i++)seq.push([use[Math.floor(r()*4)],use[Math.floor(r()*4)]]);return{use,seq}}
+
+// ---- field logic (y=0 is the 13th row, y=12 the 1st row)
+function fall(f){let md=0;for(let x=0;x<W;x++){let w=H-1;for(let y=H-1;y>=0;y--){const v=f[y*W+x];if(v){if(w!==y){f[w*W+x]=v;f[y*W+x]=0;if(w-y>md)md=w-y}w--}}}return md}
+function nbs(k){const x=k%W,y=(k/W)|0,r=[];if(x>0)r.push(k-1);if(x<W-1)r.push(k+1);if(y>1)r.push(k-W);if(y<H-1)r.push(k+W);return r}
+function groups(f,min=4){const seen=new Uint8Array(N),res=[];for(let i=W;i<N;i++){const c=f[i];if(!c||c===GARB||seen[i])continue;const st=[i],g=[];seen[i]=1;while(st.length){const k=st.pop();g.push(k);for(const m of nbs(k))if(!seen[m]&&f[m]===c){seen[m]=1;st.push(m)}}if(g.length>=min)res.push(g)}return res}
+function popInfo(f,gs,chainNo){const set=new Set(),cols=new Set();let gsum=0;for(const g of gs){gsum+=gbon(g.length);cols.add(f[g[0]]);for(const k of g)set.add(k)}const colored=set.size,garb=new Set();for(const k of set)for(const m of nbs(k))if(f[m]===GARB)garb.add(m);const bonus=Math.max(1,Math.min(999,CHAIN[Math.min(chainNo,9)]+CB[Math.min(cols.size,5)]+gsum));return{cells:[...set,...garb],points:colored*10*bonus,colored,colors:cols.size,bonus}}
+function simChain(f){let ch=0,sc=0;fall(f);for(;;){const gs=groups(f);if(!gs.length)break;ch++;const p=popInfo(f,gs,ch);sc+=p.points;for(const k of p.cells)f[k]=0;fall(f)}return{ch,sc}}
+function topY(f,x){for(let y=0;y<H;y++)if(f[y*W+x])return y;return H}
+function emptyCount(f){let n=0;for(let i=W;i<N;i++)if(!f[i])n++;return n}
+function dropGarbage(f,k){const cnt=Array(W).fill(Math.floor(k/W));const cols=[0,1,2,3,4,5];for(let i=5;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cols[i],cols[j]]=[cols[j],cols[i]]}for(let i=0;i<k%W;i++)cnt[cols[i]]++;for(let x=0;x<W;x++){let y=topY(f,x)-1;for(let n=0;n<cnt[x]&&y>=0;n++,y--)f[y*W+x]=GARB}}
+
+// ---- game state
+const DX=[0,1,0,-1],DY=[-1,0,1,0];
+let mode='vs',level=1,players=[],seq=null,useCols=[],running=false,paused=false,over=false,frame=0,seed=1,logRows=[];
+function newPlayer(i,cpu){return{i,cpu,f:new Uint8Array(N),idx:0,cur:null,phase:'spawn',timer:0,g:0,lock:0,chain:0,chainScore:0,carry:0,pending:0,popCells:null,score:0,dead:false,soft:false,lastMsg:'',msgT:0,hist:[],ai:null,aiAct:0,rec:[]}}
+function pairAt(p,k){return seq[(p.idx+k)%seq.length]}
+function cells(c,x,y,r){return[[x,y,c.colors[0]],[x+DX[r],y+DY[r],c.colors[1]]]}
+function fits(f,x,y,r){for(const[cx,cy]of[[x,y],[x+DX[r],y+DY[r]]]){if(cx<0||cx>=W||cy<0||cy>=H||f[cy*W+cx])return false}return true}
+function spawn(p){if(p.f[1*W+2]){p.dead=true;p.phase='dead';finish(p);return}
+ if(mode==='toko')p.hist.push({f:p.f.slice(),idx:p.idx,score:p.score,carry:p.carry,logs:logRows.length});
+ p.cur={x:2,y:1,r:0,colors:pairAt(p,0)};p.idx++;p.phase='move';p.g=0;p.lock=0;p.rr=0;p.soft=false;
+ if(p.cpu||(autoAI&&p.i===0))startAI(p)}
+function move(p,dx){if(p.phase!=='move')return false;const c=p.cur;if(fits(p.f,c.x+dx,c.y,c.r)){c.x+=dx;p.lock=0;return true}return false}
+function rotate(p,d){const ok=rotate0(p,d);if(ok&&p.cur&&(p.rr=(p.rr||0)+1)<=15)p.lock=0;return ok}
+function rotate0(p,d){if(p.phase!=='move')return false;const c=p.cur,nr=(c.r+d+4)%4;
+ if(fits(p.f,c.x,c.y,nr)){c.r=nr;return true}
+ if(nr===1||nr===3){const sx=c.x-DX[nr];if(fits(p.f,sx,c.y,nr)){c.x=sx;c.r=nr;return true}}
+ if(nr===2){if(fits(p.f,c.x,c.y-1,nr)){c.y--;c.r=nr;return true}}
+ return false}
+function place(p){if(p.i===0&&mode==='toko'&&p.rec)p.rec[p.idx-1]=(p.cur.x+1)+'-'+p.cur.r;for(const[x,y,col]of cells(p.cur,p.cur.x,p.cur.y,p.cur.r))if(y>=0)p.f[y*W+x]=col;p.cur=null;const d=fall(p.f);p.phase='fall';p.timer=d*T.fallCell+4;p.chain=0;p.chainScore=0}
+function step(p){
+ if(p.dead||p.phase==='dead')return;
+ if(p.msgT>0)p.msgT--;
+ switch(p.phase){
+ case'spawn':spawn(p);break;
+ case'move':{const c=p.cur;const grav=!(mode==='toko'&&!$('grav').checked);const iv=p.soft?T.soft:T.fall;
+  if(p.soft||grav){p.g++;if(p.g>=iv){p.g=0;if(fits(p.f,c.x,c.y+1,c.r)){c.y++;p.lock=0}}}
+  if(!fits(p.f,c.x,c.y+1,c.r)){if(!grav&&!p.soft&&!p.cpu&&!(autoAI&&p.i===0))p.lock=0;else{p.lock++;if(p.soft||p.lock>=(c.y<=1?60:T.lock))place(p)}}
+  break}
+ case'fall':if(--p.timer<=0)p.phase='check';break;
+ case'check':{const gs=groups(p.f);if(gs.length){p.chain++;const info=popInfo(p.f,gs,p.chain);p.popCells=info.cells;p.chainScore+=info.points;p.score+=info.points;p.lastMsg=p.chain+'連鎖';p.msgT=60;p.phase='pop';p.timer=T.pop;p.lastInfo=info}else endChain(p);break}
+ case'pop':if(--p.timer<=0){for(const k of p.popCells)p.f[k]=0;p.popCells=null;const d=fall(p.f);if(d>0){p.phase='fall';p.timer=d*T.fallCell+2}else p.phase='check'}break;
+ case'gfall':if(--p.timer<=0)p.phase='spawn';break;
+ }}
+function endChain(p){
+ if(p.chain>0){const tot=p.carry+p.chainScore,g=Math.floor(tot/RATE);p.carry=tot%RATE;
+  const opp=players.find(q=>q!==p);if(opp&&!opp.dead)opp.pending+=g;
+  p.lastMsg=p.idx+'手目 '+p.chain+'連鎖 '+p.chainScore+'点'+(mode==='vs'?' → おじゃま'+g+'個':'（おじゃま'+g+'個ぶん）');p.msgT=120;
+  if(!p.cpu||mode==='vs')addLog(p,g)}
+ p.chain=0;p.chainScore=0;
+ if(p.pending>0){const k=Math.min(MAXDROP,p.pending);p.pending-=k;dropGarbage(p.f,k);p.phase='gfall';p.timer=12*T.fallCell/3+20}
+ else p.phase='spawn'}
+function addLog(p,g){logRows.push((mode==='vs'?(p.cpu?'CPU':'あなた')+'：':'')+p.idx+'手目　'+p.chain+'連鎖　'+p.chainScore+'点　おじゃま'+g+'個');const lb=$('logbody');lb.innerHTML='<ol>'+logRows.slice(-30).map(s=>'<li>'+s+'</li>').join('')+'</ol>';$('log').scrollTop=1e6}
+function finish(loser){over=true;running=false;const r=$('result');if(mode==='toko')r.textContent='窒息しました（'+(loser.idx)+'手目・'+loser.score+'点）';else r.textContent=loser.cpu?'あなたの勝ちです！':'CPUの勝ちです';}
+
+// ---- CPU
+const LV=[{ply:1,pot:false,noise:120,delay:14,think:2},{ply:1,pot:true,noise:20,delay:8,think:4},{ply:2,pot:true,noise:0,delay:4,think:7},{ply:2,pot:true,noise:0,delay:4,think:7}];
+function candidates(){const r=[];for(let x=0;x<W;x++)for(let rot=0;rot<4;rot++){const x2=x+DX[rot];if(x2<0||x2>=W)continue;r.push([x,rot])}return r}
+const CANDS=candidates();
+function reachable(f,x,x2){const lo=Math.min(2,x,x2),hi=Math.max(2,x,x2);for(let c=lo;c<=hi;c++)if(f[1*W+c])return false;return true}
+function placeSim(f,pair,x,rot){const x2=x+DX[rot];if(!reachable(f,x,x2))return null;const g=f.slice();
+ if(rot===0||rot===2){const t=topY(g,x);if(t-2<0)return null;const lo=rot===0?pair[0]:pair[1],up=rot===0?pair[1]:pair[0];g[(t-1)*W+x]=lo;g[(t-2)*W+x]=up}
+ else{const t1=topY(g,x),t2=topY(g,x2);if(t1<1||t2<1)return null;g[(t1-1)*W+x]=pair[0];g[(t2-1)*W+x2]=pair[1]}
+ return g}
+function leaf(g,cfg){if(g[W+2])return-1e9;let v=0;
+ for(let x=0;x<W;x++){const h=H-topY(g,x);if(h>9)v-=(h-9)*60;if(x===2&&h>8)v-=(h-8)*120}
+ for(const grp of groups(g,2)){const s=grp.length;v+=s===2?4:s===3?14:0}
+ if(cfg.pot){let best=0;for(let x=0;x<W;x++){const t=topY(g,x);if(t<3)continue;for(const c of useCols){const h=g.slice();h[(t-1)*W+x]=c;h[(t-2)*W+x]=c;const r=simChain(h);if(r.sc>best)best=r.sc}}v+=best/RATE*6}
+ return v}
+function judge(g,cfg,ctx){const r=simChain(g);if(g[W+2])return-1e9;const gar=Math.floor((r.sc+ctx.carry)/RATE);
+ let v=leaf(g,cfg);
+ if(r.ch>0){if(gar>=ctx.oppEmpty-6&&gar>=12)v+=1e6+gar;else if(ctx.danger)v+=5e4+gar*50;else if(r.ch===1&&gar<6)v+=(ctx.oppHot?gar*30:-400);else v-=250-gar*10}
+ return v}
+function* think(p){const cfg=LV[level],opp=players.find(q=>q!==p);
+ const ctx={carry:p.carry,oppEmpty:opp?emptyCount(opp.f):99,danger:p.pending>=12||H-topY(p.f,2)>=9,oppHot:opp&&opp.pending>0};
+ const pair0=p.cur.colors,pair1=pairAt(p,0);let best=null,bv=-Infinity;
+ for(const[x,rot]of CANDS){const g=placeSim(p.f,pair0,x,rot);if(!g){yield;continue}
+  let v;if(cfg.ply===1)v=judge(g,cfg,ctx);
+  else{const g1=g.slice();const r=simChain(g1);const gar=Math.floor((r.sc+ctx.carry)/RATE);
+   if(r.ch>0)v=judge(g,cfg,ctx);else{let m=-1e9;for(const[x2,r2]of CANDS){const h=placeSim(g1,pair1,x2,r2);if(!h)continue;const w=judge(h,{pot:cfg.pot&&false},ctx);if(w>m)m=w}v=Math.max(m*0.9,leaf(g1,cfg))}}
+  v+=(Math.random()-.5)*cfg.noise;if(v>bv){bv=v;best=[x,rot]}yield}
+ return best}
+function useDT(p){return (p.cpu&&level===3)||(!p.cpu&&autoAI)}
+let autoAI=false,dtWorker=null,dtReq=0;const CN2=['','赤','青','黄','緑','紫'];
+function dtWorkerGet(){if(dtWorker!==null)return dtWorker;try{const src=$('dtai-src').textContent+"\n;self.onmessage=e=>{const d=e.data;const ai=self.DTAI.makeAI(d.opts);const r=ai.decide(Uint8Array.from(d.f),d.pairs,d.use,d.ctx);postMessage({id:d.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency})}";dtWorker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));dtWorker.onmessage=e=>dtReply(e.data)}catch(err){dtWorker=false}return dtWorker}
+function dtReply(d){const p=players.find(q=>q.ai&&q.ai.id===d.id);if(!p)return;p.ai.plan=[d.x,d.r];
+ const ig=window.DTAI.ignitionInfo(p.f,useCols);const tgt=Math.floor(+$('dtTarget').value/70);
+ let t=(p.cpu?'CPU（デスタワーAI）：':'AI：')+p.idx+'手目　起爆色 '+(ig&&ig.s>=0?CN2[ig.c]+'（起爆部分'+ig.n+'/3）':'未定')+'　';
+ if(d.fire)t+=d.lethal?'致死の'+d.ch+'連鎖を撃ちます（おじゃま'+d.gar+'個）':(d.emergency?'危ないので完成前に撃ちます（'+d.ch+'連鎖・おじゃま'+d.gar+'個）':d.ch+'連鎖が出ます（おじゃま'+d.gar+'個）');
+ else t+='いま起爆したら送れる量 '+d.tenpai+'個／致死の目安 '+tgt+'個'+(d.tenpai>=tgt?'（テンパイ）':'');
+ if(p.ai.nn>0)t+='　疑似ネクネクぷよ '+p.ai.nn+'組を参照';
+ $('aiinfo').textContent=t}
+// 初代ルールではネクネクは表示されない。相手の操作中の組ぷよとNEXT欄に、自分のNEXTより先の組ぷよが見えている分だけ使う（疑似ネクネクぷよ）
+function dtPairs(p){const r=[p.cur.colors,pairAt(p,0)];const opp=players.find(q=>q!==p);if(mode!=='vs'||!opp||opp.dead)return r;
+ const vis=new Set([opp.idx]);if(opp.cur&&opp.phase==='move')vis.add(opp.idx-1);
+ for(let k=1;k<4&&vis.has(p.idx+k);k++)r.push(pairAt(p,k));return r}
+function startAI(p){p.aiAct=0;if(useDT(p)){p.ai={plan:null,id:++dtReq};const opp=players.find(q=>q!==p);
+  const ctx={incoming:p.pending,carry:p.carry,moveNo:p.idx,hist:p.idx<=5?seq.slice(0,p.idx-1):null};if(mode==='vs'&&opp&&!opp.dead)ctx.oppH3=H-topY(opp.f,2);
+  const msg={id:p.ai.id,f:Array.from(p.f),pairs:dtPairs(p),use:useCols,ctx,opts:{target:+$('dtTarget').value,useNextNext:true}};p.ai.nn=msg.pairs.length-2;
+  const w=dtWorkerGet();if(w)w.postMessage(msg);else{const ai=window.DTAI.makeAI(msg.opts);const r=ai.decide(p.f,msg.pairs,useCols,ctx);dtReply({id:msg.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency})}
+  return}
+ p.ai={gen:think(p),plan:null}}
+function aiFrame(p){if(!p.cur||p.phase!=='move'||!p.ai)return;const a=p.ai;
+ if(!a.plan){if(!a.gen)return;const t0=performance.now();let it=0;while(performance.now()-t0<LV[level].think){const r=a.gen.next();it++;if(r.done){a.plan=r.value||[2,0];break}}return}
+ if(++p.aiAct<(p.cpu?LV[level].delay:3))return;p.aiAct=0;const[tx,tr]=a.plan,c=p.cur;
+ if(c.r!==tr){const d=((tr-c.r+4)%4)<=2?1:-1;if(!rotate(p,d))p.soft=true;return}
+ if(c.x<tx){if(!move(p,1))p.soft=true;return}if(c.x>tx){if(!move(p,-1))p.soft=true;return}
+ p.soft=true}
+
+// ---- input
+const keys={L:false,R:false,D:false},rep={L:0,R:0};
+function human(){return players[0]}
+function press(k){const p=human();if(!p||!running||paused)return;if(k==='RL')rotate(p,-1);else if(k==='RR')rotate(p,1);else if(k==='L'||k==='R'){if(!keys[k]){keys[k]=true;rep[k]=0;move(p,k==='L'?-1:1)}}else if(k==='D')keys.D=true}
+function release(k){if(k in keys)keys[k]=false}
+function inputFrame(){const p=human();if(!p||autoAI)return;p.soft=keys.D&&p.phase==='move';for(const k of['L','R'])if(keys[k]){rep[k]++;if(rep[k]>=T.das&&(rep[k]-T.das)%T.arr===0)move(p,k==='L'?-1:1)}}
+const KM={ArrowLeft:'L',ArrowRight:'R',ArrowDown:'D',ArrowUp:'RR',x:'RR',X:'RR',z:'RL',Z:'RL'};
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.key==='p'||e.key==='P'){togglePause();return}const k=KM[e.key];if(!k||!running)return;e.preventDefault();if(e.repeat&&(k==='RL'||k==='RR'||k==='L'||k==='R'))return;press(k)});
+addEventListener('keyup',e=>{const k=KM[e.key];if(k)release(k)});
+document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);press(k)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,()=>release(k)))});
+if(matchMedia('(pointer:coarse)').matches)$('pad').classList.add('on');
+
+// ---- drawing
+let cs=28;const boards=[$('b0'),$('b1')],nx=[$('n0a'),$('n1a')];
+function sizeAll(){const aw=Math.min($('game').clientWidth,760);const nboards=mode==='vs'?2:1;cs=Math.max(14,Math.min(32,Math.floor((aw-nboards*60-nboards*18)/(nboards*6))));if(matchMedia('(pointer:coarse)').matches)cs=Math.max(14,Math.min(cs,Math.floor((innerHeight-215)/13)));const dpr=devicePixelRatio||1;
+ for(const c of boards){c.width=W*cs*dpr;c.height=H*cs*dpr;c.style.width=W*cs+'px';c.style.height=H*cs+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}
+ const ns=Math.max(12,Math.round(cs*.8));for(const c of nx){c.width=ns*dpr;c.height=ns*2*dpr;c.style.width=ns+'px';c.style.height=ns*2+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);c._s=ns}}
+function blob(ctx,x,y,s,v,alpha=1){ctx.globalAlpha=alpha;ctx.fillStyle=COL[v];ctx.beginPath();ctx.arc(x+s/2,y+s/2,s*.44,0,7);ctx.fill();if(v!==GARB){ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(x+s*.36,y+s*.36,s*.11,0,7);ctx.fill()}else{ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=1;ctx.stroke()}ctx.globalAlpha=1}
+function draw(p,c){const ctx=c.getContext('2d');const w=W*cs,h=H*cs;ctx.fillStyle='#14212f';ctx.fillRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.05)';ctx.fillRect(0,0,w,cs);
+ ctx.strokeStyle='rgba(255,90,90,.55)';ctx.lineWidth=2;const xx=2*cs,yy=cs;ctx.beginPath();ctx.moveTo(xx+cs*.25,yy+cs*.25);ctx.lineTo(xx+cs*.75,yy+cs*.75);ctx.moveTo(xx+cs*.75,yy+cs*.25);ctx.lineTo(xx+cs*.25,yy+cs*.75);ctx.stroke();
+ if(!p)return;const pop=p.popCells?new Set(p.popCells):null;
+ for(let i=0;i<N;i++){const v=p.f[i];if(!v)continue;const x=i%W,y=(i/W)|0;blob(ctx,x*cs,y*cs,cs,v,pop&&pop.has(i)?((frame>>2)&1?.25:1):(y===0?.6:1))}
+ if(p.cur&&p.phase==='move')for(const[x,y,v]of cells(p.cur,p.cur.x,p.cur.y,p.cur.r))if(y>=0)blob(ctx,x*cs,y*cs,cs,v);
+ if(p.msgT>0&&p.lastMsg){ctx.font='bold '+Math.max(11,Math.round(cs*.5))+'px sans-serif';ctx.textAlign='center';const tw=ctx.measureText(p.lastMsg).width+12;ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(w/2-tw/2,h*.38,tw,cs*.9);ctx.fillStyle='#fff';ctx.fillText(p.lastMsg,w/2,h*.38+cs*.65)}
+ if(p.dead){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#fff';ctx.font='bold '+Math.round(cs*.7)+'px sans-serif';ctx.textAlign='center';ctx.fillText('窒息',w/2,h/2)}}
+function drawNext(){for(let k=0;k<2;k++){const p=players[k];const c=nx[k],s=c._s,ctx=c.getContext('2d');ctx.clearRect(0,0,s,s*2);if(!p||!seq)continue;const pr=pairAt(p,0);blob(ctx,0,s,s,pr[0]);blob(ctx,0,0,s,pr[1])}}
+function hud(){players.forEach((p,i)=>{$('s'+i).innerHTML='<span class="moves">'+Math.max(p.idx,1)+'手目</span>　'+p.score+'点';$('w'+i).textContent=p.pending>0?'おじゃま予告 '+p.pending+'個':''});if(mode==='toko')$('w0').textContent=''}
+function render(){draw(players[0],boards[0]);if(mode==='vs')draw(players[1],boards[1]);drawNext();hud()}
+
+// ---- loop
+let acc=0,last=0;
+function tick(ts){requestAnimationFrame(tick);if(!last)last=ts;acc+=Math.min(100,ts-last);last=ts;
+ while(acc>=1000/60){acc-=1000/60;if(running&&!paused){frame++;inputFrame();for(const p of players){if(p.cpu||(autoAI&&p.i===0))aiFrame(p);step(p);if(over)break}}}
+ render()}
+requestAnimationFrame(tick);
+
+function openPat(){return(($('open4').value||'').toUpperCase().match(/[A-D]{2}/g)||[]).slice(0,4)}
+function openMatch(sq,pat){const m={},u={};function rec(i){if(i===pat.length)return true;const p=sq[i],t=pat[i];for(const o of[[0,1],[1,0]]){const a=p[o[0]],b=p[o[1]],sv=JSON.stringify([m,u]);let ok=true;for(const[c,L]of[[a,t[0]],[b,t[1]]]){if(m[c]===undefined&&u[L]===undefined){m[c]=L;u[L]=c}else if(m[c]!==L||u[L]!==c){ok=false;break}}if(ok&&rec(i+1))return true;const r=JSON.parse(sv);for(const k in m)delete m[k];for(const k in u)delete u[k];Object.assign(m,r[0]);Object.assign(u,r[1])}return false}return rec(0)}
+function findSeed(pat,s){for(let k=0;k<200000;k++){const t=((s+k-1)%99999999)+1;if(openMatch(makeSeq(t).seq,pat))return t}return s}
+function start(){mode=$('mode').value;level=+$('level').value;let s=parseInt($('seed').value,10);const pat=openPat();if(pat.length&&!(s>0&&openMatch(makeSeq(s).seq,pat))){s=findSeed(pat,1+Math.floor(Math.random()*99999));$('seed').value=s}if(!(s>0)){s=1+Math.floor(Math.random()*99999);$('seed').value=s}seed=s;const q=makeSeq(seed);seq=q.seq;useCols=q.use;
+ players=[newPlayer(0,false)];if(mode==='vs')players.push(newPlayer(1,true));
+ running=true;paused=false;over=false;frame=0;logRows=[];$('logbody').textContent='まだ連鎖していません';$('result').textContent='';$('pause').textContent='一時停止';
+ $('cpu-side').hidden=mode!=='vs';$('nx1').hidden=mode!=='vs';$('lvl-wrap').hidden=mode!=='vs';$('undo').hidden=mode!=='toko';$('reccopy').hidden=mode!=='toko';$('grav-wrap').hidden=mode!=='toko';
+ sizeAll();$('arena').scrollIntoView({block:'start'});document.activeElement&&document.activeElement.blur()}
+function togglePause(){if(!running)return;paused=!paused;$('pause').textContent=paused?'再開':'一時停止';$('result').textContent=paused?'一時停止中':''}
+function undo(){const p=players[0];if(mode!=='toko'||p.hist.length<2)return;p.hist.pop();const h=p.hist.pop();p.f=h.f.slice();p.idx=h.idx;if(p.rec)p.rec.length=h.idx;p.score=h.score;p.carry=h.carry;logRows.length=h.logs;$('logbody').innerHTML=logRows.length?'<ol>'+logRows.slice(-30).map(s=>'<li>'+s+'</li>').join('')+'</ol>':'まだ連鎖していません';p.dead=false;p.popCells=null;p.chain=0;p.msgT=0;p.phase='spawn';over=false;running=true;$('result').textContent=''}
+$('aiplay').onclick=()=>{autoAI=!autoAI;$('aiplay').textContent=autoAI?'AIを止める':'AIに組ませる';const p=players[0];if(autoAI&&p&&p.cur&&p.phase==='move')startAI(p);if(!autoAI&&p)p.ai=null;document.activeElement&&document.activeElement.blur()};
+$('reccopy').onclick=()=>{const p=players[0];if(!p)return;const t='DTREC seed='+seed+' moves='+(p.rec||[]).join(',');$('recout').value=t;$('recwrap').hidden=false;try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$('recout').select()};
+$('start').onclick=()=>{start();if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>$('arena').scrollIntoView({block:'start',behavior:'smooth'}),50)};$('pause').onclick=togglePause;$('undo').onclick=undo;
+$('mode').onchange=()=>{const m=$('mode').value;$('lvl-wrap').hidden=m!=='vs';$('undo').hidden=m!=='toko';$('reccopy').hidden=m!=='toko';$('grav-wrap').hidden=m!=='toko'};
+addEventListener('resize',()=>sizeAll());
+$('cpu-side').hidden=false;sizeAll();players=[newPlayer(0,false),newPlayer(1,true)];render();
+window.__puyo={get autoAI(){return autoAI},get players(){return players},simChain,popInfo,groups,makeSeq,fall,dropGarbage,step,T,setLevel:v=>level=v};
+})();
+</script>
+</body></html>
