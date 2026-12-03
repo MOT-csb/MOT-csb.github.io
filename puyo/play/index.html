@@ -68,7 +68,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <div class="aiinfo" id="aiinfo">「AIに組ませる」を押すと、あなたの盤面をデスタワーAIが操作します。CPUの強さで「デスタワーAI」を選ぶと、CPUがデスタワーを組みます。</div>
 <div id="recwrap" hidden><p class="hint">組んだ手順です（列-向き。向きは0子が上・1子が右・2子が下・3子が左）。この1行で、同じ配ぷよでの手順を残したり人に見せたりできます。</p><textarea id="recout" rows="3" style="width:100%;font:13px monospace" readonly></textarea></div>
 <div class="log" id="log"><b>連鎖の記録</b><div id="logbody">まだ連鎖していません</div></div>
-<p class="hint">操作：<kbd>←</kbd><kbd>→</kbd>移動、<kbd>↓</kbd>落とす、<kbd>Z</kbd>左回転、<kbd>X</kbd>・<kbd>↑</kbd>右回転、<kbd>P</kbd>一時停止。スマホでは盤面の下のボタンで操作します（左が移動・落下、右が回転）。手数は、いま操作している組ぷよが何手目かを表します。同じ配ぷよ番号なら、同じ組ぷよの順番で遊べます。</p>
+<p class="hint">操作：<kbd>←</kbd><kbd>→</kbd>移動、<kbd>↓</kbd>落とす、<kbd>Z</kbd>左回転、<kbd>X</kbd>・<kbd>↑</kbd>右回転、<kbd>P</kbd>一時停止、<kbd>B</kbd>1手戻す（とこぷよ）、<kbd>R</kbd>配ぷよを変えてはじめから。スマホでは盤面の下のボタンで操作します（左が移動・落下、右が回転）。手数は、いま操作している組ぷよが何手目かを表します。同じ配ぷよ番号なら、同じ組ぷよの順番で遊べます。</p>
 </section>
 
 <section class="section" id="rules"><h2>このアプリの初代ルール</h2>
@@ -428,6 +428,7 @@ const DEFAULT = {
   target: 4200,          // [サイト] 10段4200点を致死の目安に（11段4620・12段5040も選べる）
   useNextNext: false,    // true なら pairs の3つ目以降も使う。アプリは、相手の組ぷよ・NEXT欄に見えている分（疑似ネクネクぷよ）だけを渡す [サイト: /next-judgment/・/basics-2009/]
   useBook: true,         // [サイト] 序盤は初手2組の配色別の置き方の図に従う
+  explore: 0, exploreNoise: 100,   // 試行錯誤用（0で使わない）
   fire3Min: 0,          // [本人 12/3] 3連鎖で撃つのは2連鎖目までで この個数以上送れるときだけ（0で制限なし）
   maxFireChain: 3,       // [サイト] 基本は致死2連鎖、サブは3連鎖への移行。[工夫] 4連鎖以上は狙わない
   fireCap: 1.25,
@@ -437,7 +438,7 @@ const DEFAULT = {
   samples: 8, depth: 4, beam: 6, prune: 8,   // [工夫] 見えない組ぷよを仮に引いて先読みする量
   w: { ign: 60, base: 12, fire: 120, colors: 25, link2: 1.5, link3: 5, dead: 9, deadCol3: 12, col3over: 25,
        col2: 80, right3: 25, parallel: 18, tate2: 2.5, height: 6, step: 1.5, chigiri: 3, chigiriTenpai: 30, longChain: 0.5, multi: 0, ch3: 1000,
-       d45good: 0, d45bad: 0, same2: 0, same1: 0, same34: 0, d56: 0, split: 0, shape: 0, col1: 15, discard: 40, col1Wait: 1, h3top: 150, sat: 0, sat5: 0, satV: 1, lostColor: 0, shelf3: 0, plan: 0, planMargin: 3, join4: 0, join5: 0, c21: 60, c21n: 0, hi5: 0, rest3: 0, waste: 0, h56: 0 },
+       d45good: 0, d45bad: 0, same2: 0, same1: 0, same34: 0, d56: 0, split: 0, shape: 0, col1: 15, discard: 40, col1Wait: 1, h3top: 150, sat: 0, sat5: 0, satV: 1, lostColor: 0, shelf3: 0, plan: 0, planMargin: 3, join4: 0, join5: 0, c21: 60, c21n: 0, hi5: 0, rest3: 0, waste: 0, h56: 0, c3h: 0, c34: 0 },
   // ch3 [サイト] 基本は致死2連鎖、3連鎖はサブ（/transition-decision/ 2連鎖：3連鎖：4連鎖＝8:1:1）。先読みで見つけた致死の道は、3連鎖なら2連鎖より少し低く見る。値は [工夫]。12/3、1列目(col1)・色数(colors 25)と組み合わせた150を既定にした（61〜150で手数そのまま、2連鎖26→44局）
   // multi [工夫] 何色で致死を撃てるかの加点（試したが効果がなかったので0）
 };
@@ -602,6 +603,10 @@ function makeAI(opts) {
     if (hs[4] - hs[5] > 1) add('dan56', -w.d56 * (hs[4] - hs[5] - 1));
     // [本人 12/3] 5列目と6列目は起爆で落ちないので評価は似ていて、同じくらいの高さがよい。6列目は低くなりがちなので合わせて高くできると安定する（6列目だけ高くても意味はない）
     if (w.h56) add('h56', -w.h56 * Math.abs(hs[4] - hs[5]));
+    // [試行錯誤 12/3] 2連鎖で届いた組み方は、分かれた手で3列目でなく4〜6列目に置いていることが多い（元14回→4回）
+    if (w.c3h) add('c3h', -w.c3h * hs[2]);
+    // [本人 12/4 分かれ目①] 3列目だけ高くなると、4列目に置ける色が限られて1色待ちになる。3列目が4列目より2段以上高い分を減点
+    if (w.c34 && hs[2] >= hs[3] + 2) add('c34', -w.c34 * (hs[2] - hs[3] - 1));
     // [サイト] 低い位置のスプリットは破綻しやすい（/split/）。3列目と5列目に同じ色があり、間をつなぐ4列目がまだ空いている形を低い位置で数える。
     //   起爆で3列目は1段、4列目は2段落ちるので、3列目 r+1 段目・5列目 r 段目・4列目 r+2 段目が2連鎖目で横に並ぶ。[工夫] 低い＝5列目の5段目まで
     let sp = 0;
@@ -644,7 +649,8 @@ function makeAI(opts) {
     const myH3 = height(field, 2);
     const myNeed = 6 * Math.max(0, 12 - myH3);               // [工夫] 自分が倒れる量の近似
     const danger = (ctx.incoming || 0) >= Math.max(6, myNeed - 6) || myH3 >= 11;
-    const cand = moves(field, pairs[0]);
+    let cand = moves(field, pairs[0]);
+    if (ctx.only) cand = cand.filter(m => ctx.only.some(([x, r]) => m.x === x && m.r === r));   // 調整用：候補を指定の手だけにする
     let best = null; const pool = [];
     const consider = (m, val, info) => { if (!best || val > best.val) best = Object.assign({ x: m.x, r: m.r, val }, info); };
     for (const m of cand) {
@@ -681,6 +687,7 @@ function makeAI(opts) {
       let sum = 0;
       for (const fu of futures) sum += beamValue(m.g, fu);
       let v = sum / futures.length * 0.85 + m.here.v * 0.15;
+      if (o.explore) { let z = (o.explore * 2654435761 + (ctx.moveNo || 0) * 40503 + m.x * 97 + m.r * 13) >>> 0; z ^= z << 13; z >>>= 0; z ^= z >>> 17; z ^= z << 5; z >>>= 0; v += o.exploreNoise * (z / 4294967296 - 0.5); }   // 試行錯誤用：同じ配ぷよで別の置き方を試す
       if (o.w.multi) v += o.w.multi * fireColors(m.g, useCols, need, o.maxFireChain);
       // [サイト] 致死量テンパイ後はちぎらない
       if (m.chigiri) v -= (m.here.tenpai >= need ? o.w.chigiriTenpai : o.w.chigiri);
@@ -845,7 +852,7 @@ function press(k){const p=human();if(!p||!running||paused)return;if(k==='RL')rot
 function release(k){if(k in keys)keys[k]=false}
 function inputFrame(){const p=human();if(!p||autoAI)return;p.soft=keys.D&&p.phase==='move';for(const k of['L','R'])if(keys[k]){rep[k]++;if(rep[k]>=T.das&&(rep[k]-T.das)%T.arr===0)move(p,k==='L'?-1:1)}}
 const KM={ArrowLeft:'L',ArrowRight:'R',ArrowDown:'D',ArrowUp:'RR',x:'RR',X:'RR',z:'RL',Z:'RL'};
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.key==='p'||e.key==='P'){togglePause();return}const k=KM[e.key];if(!k||!running)return;e.preventDefault();if(e.repeat&&(k==='RL'||k==='RR'||k==='L'||k==='R'))return;press(k)});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.key==='p'||e.key==='P'){togglePause();return}if(e.key==='b'||e.key==='B'){e.preventDefault();undo();return}if(e.key==='r'||e.key==='R'){e.preventDefault();$('seed').value='';$('start').onclick();return}const k=KM[e.key];if(!k||!running)return;e.preventDefault();if(e.repeat&&(k==='RL'||k==='RR'||k==='L'||k==='R'))return;press(k)});
 addEventListener('keyup',e=>{const k=KM[e.key];if(k)release(k)});
 document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);press(k)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,()=>release(k)))});
 if(matchMedia('(pointer:coarse)').matches)$('pad').classList.add('on');
