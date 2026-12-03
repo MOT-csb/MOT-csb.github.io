@@ -95,7 +95,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 </section>
 <section class="section" id="dtai"><h2>デスタワーAI</h2>
 <p>「AIに組ませる」を押すとあなたの盤面を、CPUの強さで「デスタワーAI」を選ぶとCPU側を、デスタワーで組むAIが操作します。2〜3連鎖で致死量（既定は4200点＝おじゃま60個）を送れる形を作り、届いたら撃ちます。</p>
-<p>とこぷよで配ぷよ1〜100を組ませると、100局すべてで致死を撃ち、撃った手は平均16.6手、2連鎖で撃ったのは56局でした（2026年12月時点）。</p>
+<p>とこぷよで配ぷよ1〜100を組ませると、100局すべてで致死を撃ち、撃った手は平均17.2手、2連鎖で撃ったのは68局でした（2026年12月時点）。</p>
 <details class="more"><summary>組み方の決め方</summary>
 <ul>
 <li>起爆部分は、3列目2段目・4列目1〜2段目の逆L字で、発火点は2列目2段目です。起爆で3列目は1段、4列目は2段落ちるので、落ちたあとの盤面で2連鎖目に何色まとめて消えるかを見て置き場所を選びます。</li>
@@ -103,12 +103,12 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <li>見える組ぷよは、いまの組ぷよとNEXTだけです。ネクネクは表示しません。CPU対戦で相手の組ぷよやNEXT欄に自分の先の組ぷよが見えているときは、それも使います（疑似ネクネクぷよ）。見えない先の組ぷよは仮に引いて数手先まで読みます。</li>
 <li>2列目は発火点として空けておき、右端に同じ色を縦3つ重ねない、右2列の下2段を2色平行にしない、致死量を超えたらちぎらない、など<a href="/puyo/death-tower/">デスタワー攻略</a>の原則を点数にしています。</li>
 <li>1列目は致死量に届くまでは使わず、届いたあとは起爆色が来るまでの捨て場にします。捨てたぷよが次の組ぷよで間違って消えないように置きます（<a href="/puyo/death-tower/discard-before-ignition/">起爆部分の前にゴミぷよを捨てる</a>）。</li>
-<li>致死量に届く道が2連鎖と3連鎖の両方にあるときは2連鎖を優先します。4連鎖以上の道は追いません。</li>
+<li>組んでいる間は、2連鎖目までで送れる量だけを数えます。3連鎖目で稼ぐ分は当てにせず、3連鎖で撃つのは2連鎖では届かない最後の場面だけです。4連鎖以上の道は追いません。</li>
 </ul></details>
 <details class="more"><summary>まだできないこと</summary>
 <ul>
 <li>起爆部分の型は逆L字の1つだけです。左右逆の形、<a href="/puyo/death-tower/tate3-yoko3/">タテ3タワー</a>、<a href="/puyo/death-tower/goshiki/">5式</a>は組みません。組む途中で起爆色を乗り換えることもしません。</li>
-<li>人が組むと2連鎖目で4色20個以上をまとめて消して100個前後を送ることが多いのに比べ、AIは60個を少し超えたところで撃ち、3連鎖になる局も半分近くあります。</li>
+<li>人が組むと2連鎖目で4色20個以上をまとめて消して100個前後を送ることが多いのに比べ、AIは60個を少し超えたところで撃ち、3連鎖になる局も3割ほどあります。</li>
 <li>飽和連結数（その色があと何個までつながれるか）や5連結の連結ボーナスを見越した置き方は、まだ十分に扱えていません。</li>
 <li>CPU「つよい」との対戦では、多連鎖を先に撃たれて負けることが多いです。</li>
 </ul></details>
@@ -235,6 +235,14 @@ function ignitionInfo(f, useCols, lift) {
   return best;
 }
 
+/** 盤面 f を2連鎖目まで進めたとき、元の位置で消えたマスに1を立てた配列 */
+function popUpTo2(f0) { const f = f0.slice(); fall(f); const id = new Int16Array(N).fill(-1); for (let k = 0; k < N; k++) if (f[k]) id[k] = k;
+  const res = new Uint8Array(N);
+  for (let ch = 1; ch <= 2; ch++) { const gs = groups(f, 4).filter(g => f[g[0]] !== DUMMY); if (!gs.length) break; const set = new Set();
+    for (const g of gs) for (const c of g) set.add(c); const gar = []; for (const c of set) for (const m of NB[c]) if (f[m] === GARB) gar.push(m);
+    for (const c of set) { if (id[c] >= 0) res[id[c]] = 1; f[c] = 0; id[c] = -1; } for (const m of gar) { f[m] = 0; id[m] = -1; }
+    for (let x = 0; x < W; x++) { let w = H - 1; for (let y = H - 1; y >= 0; y--) { const k = y * W + x; if (f[k]) { if (w !== y) { const k2 = w * W + x; f[k2] = f[k]; id[k2] = id[k]; f[k] = 0; id[k] = -1; } w--; } } } }
+  return res; }
 /** 盤面 f を連鎖させたとき、マス k のぷよが消えるか（k は最下段など動かないマス） */
 function popsIn(f0, k) { const f = f0.slice(); fall(f);
   for (;;) { const gs = groups(f, 4).filter(g => f[g[0]] !== DUMMY); if (!gs.length) return false; const set = new Set();
@@ -420,6 +428,7 @@ const DEFAULT = {
   target: 4200,          // [サイト] 10段4200点を致死の目安に（11段4620・12段5040も選べる）
   useNextNext: false,    // true なら pairs の3つ目以降も使う。アプリは、相手の組ぷよ・NEXT欄に見えている分（疑似ネクネクぷよ）だけを渡す [サイト: /next-judgment/・/basics-2009/]
   useBook: true,         // [サイト] 序盤は初手2組の配色別の置き方の図に従う
+  fire3Min: 0,          // [本人 12/3] 3連鎖で撃つのは2連鎖目までで この個数以上送れるときだけ（0で制限なし）
   maxFireChain: 3,       // [サイト] 基本は致死2連鎖、サブは3連鎖への移行。[工夫] 4連鎖以上は狙わない
   fireCap: 1.25,
   lift: false,          // [工夫] おじゃまぷよの上に起爆部分を作り直す（12/3）
@@ -427,8 +436,8 @@ const DEFAULT = {
         // [工夫] 送れる量の加点はこの倍率（致死の目安に対して）まで
   samples: 8, depth: 4, beam: 6, prune: 8,   // [工夫] 見えない組ぷよを仮に引いて先読みする量
   w: { ign: 60, base: 12, fire: 120, colors: 25, link2: 1.5, link3: 5, dead: 9, deadCol3: 12, col3over: 25,
-       col2: 80, right3: 25, parallel: 18, tate2: 2.5, height: 6, step: 1.5, chigiri: 3, chigiriTenpai: 30, longChain: 0.5, multi: 0, ch3: 150,
-       d45good: 0, d45bad: 0, same2: 0, same1: 0, same34: 0, d56: 0, split: 0, shape: 0, col1: 15, discard: 40, col1Wait: 1, h3top: 150, sat: 0, sat5: 0, satV: 1, lostColor: 0, shelf3: 0, plan: 0, planMargin: 3, join4: 0, join5: 0, c21: 60, c21n: 0 },
+       col2: 80, right3: 25, parallel: 18, tate2: 2.5, height: 6, step: 1.5, chigiri: 3, chigiriTenpai: 30, longChain: 0.5, multi: 0, ch3: 1000,
+       d45good: 0, d45bad: 0, same2: 0, same1: 0, same34: 0, d56: 0, split: 0, shape: 0, col1: 15, discard: 40, col1Wait: 1, h3top: 150, sat: 0, sat5: 0, satV: 1, lostColor: 0, shelf3: 0, plan: 0, planMargin: 3, join4: 0, join5: 0, c21: 60, c21n: 0, hi5: 0, rest3: 0, waste: 0, h56: 0 },
   // ch3 [サイト] 基本は致死2連鎖、3連鎖はサブ（/transition-decision/ 2連鎖：3連鎖：4連鎖＝8:1:1）。先読みで見つけた致死の道は、3連鎖なら2連鎖より少し低く見る。値は [工夫]。12/3、1列目(col1)・色数(colors 25)と組み合わせた150を既定にした（61〜150で手数そのまま、2連鎖26→44局）
   // multi [工夫] 何色で致死を撃てるかの加点（試したが効果がなかったので0）
 };
@@ -467,7 +476,9 @@ function makeAI(opts) {
       const r = virtualFire(f, ign.c, ib);
       if (r && r.ch >= 1) {
         const trig = f.slice(); if (height(f, 1) === ib) trig[at(1, 1, ib)] = DUMMY; trig[at(1, 2, ib)] = ign.c;
-        const gar = Math.floor(r.sc / RATE); tenpai = gar;
+        let gar = Math.floor(r.sc / RATE); tenpai = gar;
+        // [本人 12/3「3連鎖回収は基本的には悪手」] 3連鎖目以降で稼ぐ分は割り引いて評価する（w.rest3=1で割引なし）
+        if (w.rest3 < 1 && r.ch >= 3) { const g2 = Math.floor((r.steps[0].points + r.steps[1].points) / RATE); gar = Math.floor(g2 + w.rest3 * (gar - g2)); }
         // [サイト] 2連鎖目の色と連結を増やす（実際に計算した送れる量で評価）
         let eff = Math.min(gar, targetGar * o.fireCap) / targetGar;
         if (r.ch >= 4) eff *= w.longChain;                   // [工夫] 長い連鎖より2連鎖
@@ -484,6 +495,8 @@ function makeAI(opts) {
           else if (moved || lib.mid > 0) { if (g.length === 2) l2++; else if (g.length === 3) l3++; }
           else if (g.length === 3) dead += 1; }
         add('link', w.link2 * l2 + w.link3 * l3);            // [工夫]
+        // [本人 12/3「6列目を使って連結を稼ぐ」「5列目の使い方が変」] 3〜6列目で、上にぷよが乗って埋もれたのに2連鎖目までで消えないぷよを減点
+        if (w.waste) { const pp = popUpTo2(trig); let nw = 0; for (let k = W; k < N - W; k++) { const x = k % W; if (x < 2) continue; const c = trig[k]; if (!c || c === GARB || c === DUMMY || pp[k]) continue; if (trig[k - W]) nw++; } add('waste', -w.waste * nw); }
         // [本人 12/3] 2列目1段目に、連鎖で消えないぷよを置くと連結が伸びない（最初から企画倒れ）
         if (w.c21) { const k21 = at(1, 1, ib), c21 = trig[k21]; if (c21 && c21 !== DUMMY && c21 !== GARB && !popsIn(trig, k21)) add('c21', -w.c21); }
         // [本人 12/3] 2連鎖目は、起爆で落ちてきたかたまりと動かないかたまりがくっついて消える。片方が1個だと、もう片方は3個までしか持てない
@@ -576,6 +589,8 @@ function makeAI(opts) {
       if (d === 2) add('dan45', w.d45good);
       else add('dan45', -w.d45bad * (d === 1 ? 1 : d <= 0 ? 2 - d : d - 2));
     }
+    // [本人 12/3・サイト /hasami-tasuki/] はさみうち：5列目でなく3列目に置いて5列目が高くなるのを防ぐ。本人記録では5列目が4列目より2段以上高い手はAIの約1/4
+    if (w.hi5 && hs[4] >= hs[3] + 2) add('hi5', -w.hi5 * (hs[4] - hs[3] - 1));
     let s2 = 0, s1 = 0, s34 = 0;
     for (let r = 1; r <= 11; r++) {
       const c5 = f[idx(4, r)], c3 = f[idx(2, r)];
@@ -585,6 +600,8 @@ function makeAI(opts) {
     add('dan2', w.same2 * s2 - w.same1 * s1 + w.same34 * s34);
     // [サイト] 5列目と6列目の高さが同じくらいなら5列目の色を6列目に伸ばせる。5列目が6列目より高くなると活用できない（/memos-2010-2011/「はさみ打ち」）
     if (hs[4] - hs[5] > 1) add('dan56', -w.d56 * (hs[4] - hs[5] - 1));
+    // [本人 12/3] 5列目と6列目は起爆で落ちないので評価は似ていて、同じくらいの高さがよい。6列目は低くなりがちなので合わせて高くできると安定する（6列目だけ高くても意味はない）
+    if (w.h56) add('h56', -w.h56 * Math.abs(hs[4] - hs[5]));
     // [サイト] 低い位置のスプリットは破綻しやすい（/split/）。3列目と5列目に同じ色があり、間をつなぐ4列目がまだ空いている形を低い位置で数える。
     //   起爆で3列目は1段、4列目は2段落ちるので、3列目 r+1 段目・5列目 r 段目・4列目 r+2 段目が2連鎖目で横に並ぶ。[工夫] 低い＝5列目の5段目まで
     let sp = 0;
@@ -634,7 +651,8 @@ function makeAI(opts) {
       const r = simChain(m.g, true);
       if (r.ch >= 1) {
         const gar = Math.floor((r.sc + (ctx.carry || 0)) / RATE);
-        if (r.ch >= 2 && (r.ch <= o.maxFireChain || danger) && gar >= need) { consider(m, 1e7 + gar - (m.chigiri ? 0.5 : 0) - (r.ch >= 4 ? 50 : 0), { fire: true, lethal: true, gar, ch: r.ch, steps: r.steps }); continue; }   // [サイト] 致死なら迷わず発火
+        const ok3 = r.ch < 3 || danger || !o.fire3Min || Math.floor((r.steps[0].points + r.steps[1].points) / RATE) >= o.fire3Min;   // [本人 12/3] 3連鎖回収は2連鎖が十分高まってから
+        if (r.ch >= 2 && (r.ch <= o.maxFireChain || danger) && gar >= need && ok3) { consider(m, 1e7 + gar - (m.chigiri ? 0.5 : 0) - (r.ch >= 4 ? 50 : 0), { fire: true, lethal: true, gar, ch: r.ch, steps: r.steps }); continue; }   // [サイト] 致死なら迷わず発火
         if (danger && (gar >= 6 || r.ch >= 2)) { consider(m, 5e6 + gar, { fire: true, lethal: false, gar, ch: r.ch, emergency: true, steps: r.steps }); continue; }       // [サイト] 危ないなら完成前でも撃つ
         // 致死でない暴発は、撃った後の盤面で評価して大きく減点
         const e = evaluate(r.after, useCols); consider(m, e.v - 400 + gar, { fire: true, lethal: false, gar, ch: r.ch, steps: r.steps });
@@ -676,7 +694,8 @@ function makeAI(opts) {
           const r2 = simChain(m2.g, false);
           if (r2.ch >= 1) {
             const gar = Math.floor(r2.sc / RATE);
-            if (r2.ch >= 2 && r2.ch <= o.maxFireChain && gar >= need) { terminal = Math.max(terminal, 3000 + gar - d * 150 - (r2.ch - 2) * o.w.ch3); continue; }  // この先で致死を撃てる
+            const ok3 = r2.ch < 3 || !o.fire3Min || (() => { const t = simChain(m2.g, true); return Math.floor((t.steps[0].points + t.steps[1].points) / RATE) >= o.fire3Min; })();
+            if (r2.ch >= 2 && r2.ch <= o.maxFireChain && gar >= need && ok3) { terminal = Math.max(terminal, 3000 + gar - d * 150 - (r2.ch - 2) * o.w.ch3); continue; }  // この先で致死を撃てる
             const e = evaluate(r2.after, useCols); next.push({ f: r2.after, v: e.v - 400 }); continue;
           }
           const e = evaluate(m2.g, useCols); next.push({ f: m2.g, v: e.v - (m2.chigiri ? o.w.chigiri : 0) });
