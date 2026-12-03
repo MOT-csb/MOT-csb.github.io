@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOF'98 大門：GCCD地上ヒット後の確定地雷震｜Come sono bravo?</title><meta name="description" content="KOF'98大門のGCCD（ガードキャンセルふっとばし）が地上で当たり、相手がダウン回避しなかった場合の確定地雷震。全38キャラについて、大門が動けるようになってから弱地雷震を出すまでの待ちを通常時とMAX発動中に分けて示し、待ちに合う安定したレシピをまとめました。"><link rel="stylesheet" href="/assets/research.css">
+<style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.6em;vertical-align:top}.article th{background:var(--soft,#eff3f0)}.note{background:var(--soft,#eff3f0);padding:12px 16px;border-left:4px solid var(--accent,#416958)}.scroll{overflow-x:auto}.src{font-size:.9em}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h3{font-size:1.05em}</style></head>
+<body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof98-top.html">KOF'98</a> / <a href="/research/kof98/index.html">研究アーカイブ</a> / <b>大門：GCCD地上ヒット後の確定地雷震</b></div></div>
+<main class="main"><div class="wrap article"><!-- chara-nav:start --><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof98-top.html#c-goro">KOF&#x27;98 キャラ選択</a><span>›</span><b>五郎</b></p><p class="cn-links"><a href="/research/kof98/frame/goro.html">通常技の硬直差（2005年）</a> ／ <a href="/research/kof98/all-characters-normal-frame-advantage-2005.html#c-goro">全38キャラの表（1ページ）</a> ／ <a href="/98kakukyara-hit-guard-koutyoku.htm">旧サイトの表</a></p><details open><summary>攻略・研究ページ 18件</summary><ul><li><a href="/98-goro-kakuteizirai.html">確定地雷震（旧サイト）</a></li><li><a href="/research/kof98/athena-daimon-gccd-phoenix-arrow-2015.html">アテナ対大門：GCCD対策とフェニックスアローの表裏</a></li><li><a href="/research/kof98/daimon-623-prebuffer-jirai-iori-projectile-2013.html">大門：623623仕込み弱地雷震による庵・飛び道具対策案（2013年）</a></li><li><a href="/research/kof98/daimon-arashi-no-yama-vs-rush-2015.html">大門：突進技に嵐の山を合わせる</a></li><li><a href="/research/kof98/daimon-early-jump-gcab-vs-gccd-2007.html">大門：庵の早出し中JDにGCCDかGCABか（2007年の戦術案）</a></li><li><a href="/research/kof98/daimon-gccd-startup-freeze-2015-2021.html">大門：GCCDの発生処理と最低打点・反撃条件</a></li><li><a href="/research/kof98/daimon-iori-chris-counterplay-2013-2014.html">大門対庵・クリス：地雷震仕込みとGC前転の未検証案</a></li><li><a href="/research/kof98/daimon-iori-defense-counterplay-2016.html">大門：庵の表裏・鬼焼きと屑風への防御案</a></li><li><a href="/research/kof98/daimon-jd-kyo-crouch-guard-2007.html">大門対京：昇り小JDヒット後の屈伸ガード可否（2007年）</a></li><li><a href="/research/kof98/daimon-jigoku-jirai-combo-2023.html">大門：地獄極楽入力を挟む屈D→弱地雷震の連続ヒット</a></li><li><a href="/research/kof98/daimon-jirai-through-down-recovery.html">大門：ダウン回避しても弱地雷震が当たる条件</a></li><li><b>大門：GCCD地上ヒット後の確定地雷震</b></li><li><a href="/research/kof98/daimon-kirikabugaeshi-punish-2007.html">大門：切り株返しガード後−20Fのキャラ別確定反撃</a></li><li><a href="/research/kof98/daimon-previous-input-ura-nage-distance-2024.html">大門：236A仕込みで裏投げの走行距離が短くなる現象</a></li><li><a href="/research/kof98/daimon-unfavorable-flag-mikirete-2024.html">大門：不利フラグ・弱地雷震で起こる「見切れてバグ」</a></li><li><a href="/research/kof98/joe-bhtk-setups-vs-daimon-2015.html">ジョー：爆裂ハリケーンタイガーカカトを狙う場面と対大門の牽制</a></li><li><a href="/research/kof98/joe-chris-goro-matchups-2005.html">ジョー：2005年のクリス・五郎対策としゃがみ判定の例外</a></li><li><a href="/research/kof98/mai-daimon-guardcrush-gccd-2015.html">舞対大門：低ジャンプの打点とGCCD・ガードクラッシュ</a></li></ul></details></nav><!-- chara-nav:end -->
+<h1>KOF'98 大門：GCCD地上ヒット後の確定地雷震</h1>
+<p class="lead">GCCDが地上で当たり、相手がダウン回避しなかった場合は、<strong>大門が動けるようになってから決まった時間だけ待って弱地雷震を出すと、相手が起き上がった瞬間に地震が当たります</strong>。待つ時間は相手キャラで決まっていて、通常時は21〜36F、MAX発動中は26〜44Fです。MAX発動中のGCCDは相手の起き上がり方が変わるので、同じ相手でも待ちが変わります。待ちにぴったり合う安定したレシピがあるのは、通常時・MAX発動中とも38人中20人です。</p>
+<p>GCCDは、ガード中にC＋Dで出すガードキャンセルふっとばし攻撃です。ダウン回避は、ダウンする瞬間にABを押して転がって起きる動作（受け身）のことです。レシピの「→」は、前の行動が終わってから次の行動を出す（先行入力しておく）という意味です。</p>
+
+<h2>原則：起き上がりの最後の1Fに地震判定を重ねる</h2>
+<p>弱地雷震の地震判定は、動作の28F目に1回だけ出ます。この判定が<strong>相手の起き上がりの最後の1F</strong>に重なると、相手がしゃがみ・ジャンプ・何もしないのどれを入れていても当たります。1F早いと当たらず、1F遅いとしゃがまれて避けられるので、当たるタイミングは1Fだけです。</p>
+<p>GCCDの後、大門はGCCDが当たってから30F後に動けるようになり、弱地雷震もこのフレームから出せます。この時点から弱地雷震を出すまでに空ける時間を「待ち」とすると、各キャラの待ちと、待ちに合うレシピは次のとおりです。レシピはどれも「GCCD → 表の行動 → 弱地雷震」です。</p>
+<div class="scroll"><table>
+<thead><tr><th>相手</th><th>通常時の待ち</th><th>通常時のレシピ</th><th>MAX発動中の待ち</th><th>MAX発動中のレシピ</th><th>MAXでの変化</th></tr></thead>
+<tbody>
+<tr><td>京</td><td>31F</td><td>ダッシュ予備動作→MAX発動</td><td>28F</td><td>（安定するレシピなし）</td><td>-3F</td></tr>
+<tr><td>紅丸</td><td>31F</td><td>ダッシュ予備動作→MAX発動</td><td>41F</td><td>超受け身<span class="ver">強</span></td><td>+10F</td></tr>
+<tr><td>大門</td><td>30F</td><td>（安定するレシピなし）</td><td>40F</td><td>（安定するレシピなし）</td><td>+10F</td></tr>
+<tr><td>テリー</td><td>30F</td><td>（安定するレシピなし）</td><td>36F</td><td>天地返し<span class="ver">弱</span><span class="ver">強</span>（空振り）／ダッシュ予備動作→前転</td><td>+6F</td></tr>
+<tr><td>アンディ</td><td>35F</td><td>地雷震<span class="ver">強</span></td><td>36F</td><td>天地返し<span class="ver">弱</span><span class="ver">強</span>（空振り）／ダッシュ予備動作→前転</td><td>+1F</td></tr>
+<tr><td>ジョー</td><td>25F</td><td>（安定するレシピなし）</td><td>32F</td><td>超大外刈り<span class="ver">弱</span><span class="ver">強</span>（空振り）</td><td>+7F</td></tr>
+<tr><td>リョウ</td><td>26F</td><td>（安定するレシピなし）</td><td>31F</td><td>（安定するレシピなし）</td><td>+5F</td></tr>
+<tr><td>ロバート</td><td>25F</td><td>（安定するレシピなし）</td><td>31F</td><td>（安定するレシピなし）</td><td>+6F</td></tr>
+<tr><td>ユリ</td><td>21F</td><td>（安定するレシピなし）</td><td>29F</td><td>根っこ返し<span class="ver">弱</span><span class="ver">強</span></td><td>+8F</td></tr>
+<tr><td>レオナ</td><td>32F</td><td>超大外刈り<span class="ver">弱</span><span class="ver">強</span>（空振り）</td><td>41F</td><td>超受け身<span class="ver">強</span></td><td>+9F</td></tr>
+<tr><td>ラルフ</td><td>26F</td><td>（安定するレシピなし）</td><td>30F</td><td>（安定するレシピなし）</td><td>+4F</td></tr>
+<tr><td>クラーク</td><td>26F</td><td>（安定するレシピなし）</td><td>26F</td><td>（安定するレシピなし）</td><td>+0F</td></tr>
+<tr><td>アテナ</td><td>26F</td><td>（安定するレシピなし）</td><td>30F</td><td>（安定するレシピなし）</td><td>+4F</td></tr>
+<tr><td>拳崇</td><td>30F</td><td>（安定するレシピなし）</td><td>35F</td><td>地雷震<span class="ver">強</span></td><td>+5F</td></tr>
+<tr><td>チン</td><td>34F</td><td>小ジャンプ攻撃（上昇中に出す）</td><td>38F</td><td>（安定するレシピなし）</td><td>+4F</td></tr>
+<tr><td>ちづる</td><td>34F</td><td>小ジャンプ攻撃（上昇中に出す）</td><td>44F</td><td>（安定するレシピなし）</td><td>+10F</td></tr>
+<tr><td>舞</td><td>26F</td><td>（安定するレシピなし）</td><td>28F</td><td>（安定するレシピなし）</td><td>+2F</td></tr>
+<tr><td>キング</td><td>31F</td><td>ダッシュ予備動作→MAX発動</td><td>34F</td><td>小ジャンプ攻撃（上昇中に出す）</td><td>+3F</td></tr>
+<tr><td>キム</td><td>26F</td><td>（安定するレシピなし）</td><td>44F</td><td>（安定するレシピなし）</td><td>+18F</td></tr>
+<tr><td>チャン</td><td>36F</td><td>天地返し<span class="ver">弱</span><span class="ver">強</span>（空振り）／ダッシュ予備動作→前転</td><td>41F</td><td>超受け身<span class="ver">強</span></td><td>+5F</td></tr>
+<tr><td>チョイ</td><td>31F</td><td>ダッシュ予備動作→MAX発動</td><td>36F</td><td>天地返し<span class="ver">弱</span><span class="ver">強</span>（空振り）／ダッシュ予備動作→前転</td><td>+5F</td></tr>
+<tr><td>社</td><td>29F</td><td>根っこ返し<span class="ver">弱</span><span class="ver">強</span></td><td>34F</td><td>小ジャンプ攻撃（上昇中に出す）</td><td>+5F</td></tr>
+<tr><td>シェルミー</td><td>36F</td><td>天地返し<span class="ver">弱</span><span class="ver">強</span>（空振り）／ダッシュ予備動作→前転</td><td>35F</td><td>地雷震<span class="ver">強</span></td><td>-1F</td></tr>
+<tr><td>クリス</td><td>34F</td><td>小ジャンプ攻撃（上昇中に出す）</td><td>31F</td><td>（安定するレシピなし）</td><td>-3F</td></tr>
+<tr><td>山崎</td><td>24F</td><td>（安定するレシピなし）</td><td>28F</td><td>（安定するレシピなし）</td><td>+4F</td></tr>
+<tr><td>マリー</td><td>26F</td><td>（安定するレシピなし）</td><td>31F</td><td>（安定するレシピなし）</td><td>+5F</td></tr>
+<tr><td>ビリー</td><td>36F</td><td>天地返し<span class="ver">弱</span><span class="ver">強</span>（空振り）／ダッシュ予備動作→前転</td><td>29F</td><td>根っこ返し<span class="ver">弱</span><span class="ver">強</span></td><td>-7F</td></tr>
+<tr><td>庵</td><td>33F</td><td>超受け身<span class="ver">弱</span>／前転／後転／小ジャンプ攻撃（下降中に出す）</td><td>30F</td><td>（安定するレシピなし）</td><td>-3F</td></tr>
+<tr><td>マチュア</td><td>26F</td><td>（安定するレシピなし）</td><td>35F</td><td>地雷震<span class="ver">強</span></td><td>+9F</td></tr>
+<tr><td>バイス</td><td>31F</td><td>ダッシュ予備動作→MAX発動</td><td>35F</td><td>地雷震<span class="ver">強</span></td><td>+4F</td></tr>
+<tr><td>ハイデルン</td><td>34F</td><td>小ジャンプ攻撃（上昇中に出す）</td><td>43F</td><td>ノーマルジャンプ攻撃（上昇中に出す）</td><td>+9F</td></tr>
+<tr><td>タクマ</td><td>28F</td><td>MAX発動</td><td>33F</td><td>超受け身<span class="ver">弱</span>／前転／後転／小ジャンプ攻撃（下降中に出す）</td><td>+5F</td></tr>
+<tr><td>柴舟</td><td>30F</td><td>（安定するレシピなし）</td><td>41F</td><td>超受け身<span class="ver">強</span></td><td>+11F</td></tr>
+<tr><td>ヘビィ・D!</td><td>35F</td><td>地雷震<span class="ver">強</span></td><td>39F</td><td>（安定するレシピなし）</td><td>+4F</td></tr>
+<tr><td>ラッキー</td><td>36F</td><td>天地返し<span class="ver">弱</span><span class="ver">強</span>（空振り）／ダッシュ予備動作→前転</td><td>40F</td><td>（安定するレシピなし）</td><td>+4F</td></tr>
+<tr><td>ブライアン</td><td>30F</td><td>（安定するレシピなし）</td><td>35F</td><td>地雷震<span class="ver">強</span></td><td>+5F</td></tr>
+<tr><td>ルガール</td><td>26F</td><td>（安定するレシピなし）</td><td>30F</td><td>（安定するレシピなし）</td><td>+4F</td></tr>
+<tr><td>真吾</td><td>31F</td><td>ダッシュ予備動作→MAX発動</td><td>29F</td><td>根っこ返し<span class="ver">弱</span><span class="ver">強</span></td><td>-2F</td></tr>
+</tbody></table></div>
+<ul>
+<li>表のレシピは、全キャラ・通常時とMAX発動中のそれぞれで、相手にしゃがみを入れっぱなしにさせて当たることを確かめています。弱地雷震の入力を2F早くしても遅くしても結果は同じでした（下の「入力のしかた」の範囲内）。</li>
+<li>MAX発動とダッシュ予備動作→MAX発動のレシピは、MAX発動していない状態でGCCDを当てた場合だけ使えます。</li>
+<li>大門が1P側でも2P側でも、待ちは同じでした。相手が立ち・しゃがみのどちらでGCCDを食らっても同じです。</li>
+</ul>
+
+<h2>挟む行動の消費フレームと入力の余裕</h2>
+<p>消費フレームは、GCCDから動けるようになったフレームにその行動を出し、終わってすぐ弱地雷震を出したときの、弱地雷震が出るまでの時間です。入力の余裕は、GCCDの戻り中に先行入力しておいて、動けるようになったフレームにちょうど出せる範囲です。</p>
+<div class="scroll"><table>
+<thead><tr><th>行動</th><th>消費</th><th>先行入力のしかたと余裕</th></tr></thead>
+<tbody>
+<tr><td>MAX発動（通常時のみ）</td><td>28F</td><td>ABCを動けるようになる5〜2F前に押す（4F）</td></tr>
+<tr><td>根っこ返し<span class="ver">弱</span><span class="ver">強</span></td><td>29F</td><td>236＋Bを入れ、Bを動けるようになる16〜4F前に押して押したままにする（13F）</td></tr>
+<tr><td>ダッシュ予備動作→MAX発動（通常時のみ）</td><td>31F</td><td>66の2回目の6を動けるようになる5〜3F前に入れて、動けるようになる直前に離す（3F）。ダッシュの出始め（3F）の間にABC</td></tr>
+<tr><td>超大外刈り<span class="ver">弱</span><span class="ver">強</span>（空振り）</td><td>32F</td><td>623＋Bを入れ、Bを13〜5F前に押して押したままにする（9F）</td></tr>
+<tr><td>超受け身<span class="ver">弱</span></td><td>33F</td><td>214＋B、Bを16〜4F前に押して押したまま（13F）</td></tr>
+<tr><td>前転・後転</td><td>33F</td><td>ABを5〜2F前に押す（4F）。後転は4を先に入れておく</td></tr>
+<tr><td>小ジャンプ攻撃（下降中に出す）</td><td>33F</td><td>8を3F前後だけ入れる（ジャンプが出るのは押し始めが3〜2F前のとき＝2F）。下降に入ってから攻撃</td></tr>
+<tr><td>小ジャンプ攻撃（上昇中に出す）</td><td>34F</td><td>同上。上昇中（頂点まで）に攻撃</td></tr>
+<tr><td>地雷震<span class="ver">強</span></td><td>35F</td><td>623＋C、Cを13〜5F前に押して押したまま（9F）</td></tr>
+<tr><td>天地返し<span class="ver">弱</span><span class="ver">強</span>（空振り）</td><td>36F</td><td>632146＋A、Aを13〜5F前に押して押したまま（9F）</td></tr>
+<tr><td>ダッシュ予備動作→前転</td><td>36F</td><td>ダッシュは上と同じ（3F）。出始めの間にAB</td></tr>
+<tr><td>超受け身<span class="ver">強</span></td><td>41F</td><td>214＋D、Dを16〜4F前に押して押したまま（13F）</td></tr>
+<tr><td>ノーマルジャンプ攻撃（上昇中に出す）</td><td>43F</td><td>8を動けるようになる21〜3F前から押したまま（19F）。上昇中に攻撃。下降中に出すと42F</td></tr>
+</tbody></table></div>
+<p>弱地雷震は、前の行動が終わる13〜4F前に623＋Aを入れてAを押したままにすると、前の行動が終わったフレームに出ます（9F）。Aを離してしまうと先行入力がほとんど効かず、ぴったり押さないと遅れます。ジャンプのレシピは、ジャンプ攻撃を出した後に623＋Aを入れてAを押したままにします（攻撃を出す前にAを押すとジャンプAが出ます）。</p>
+<p class="note">補足：小ジャンプは攻撃を出さないと、着地した瞬間に弱地雷震を出す必要があり（32F）、先行入力できません。ノーマルジャンプも同じです。また、バックステップ（25F）・通常技は、GCCDの戻りに先行入力できないため、表に入れていません。</p>
+
+<details class="more"><summary>仕組み：MAX発動中にGCCDを当てると起き上がりが変わる</summary>
+<ol class="flow">
+<li>GCCDは出てから13F目に当たります。ここからの流れは、相手の起き上がりの長さ以外は全キャラ同じです。</li>
+<li>通常時：相手は吹き飛んで、GCCDが当たってから39F後に着地し、バウンドして53F後から起き上がりを始めます。</li>
+<li>MAX発動中：吹き飛んで着地するまでは同じですが、53F後からさらに13F倒れたままになり、66F後から別の起き上がり動作を始めます。</li>
+<li>起き上がりの長さはキャラごとに違い、通常の起き上がりとMAX発動中の起き上がりでも長さの順番が違います。そのため、MAX発動中の待ちは京のように3F短くなる相手もいれば、キムのように18F長くなる相手もいます。</li>
+<li>相手はGCCDを食らったときから「地震判定を受けない」印が付いていて、起き上がりの最後の1Fで消えます。弱地雷震の地震判定はこの1Fにだけ当たり、次のフレームからはしゃがみで避けられます。ジャンプを入れっぱなしにしている相手には、跳び上がる前の地上の動作（4F）の間も当たります。</li>
+</ol>
+<h3>相手が動けるようになるまでの時間</h3>
+<p>GCCDが当たってからの時間です。弱地雷震は、相手が動けるようになる27F前に出します。</p>
+<div class="scroll"><table>
+<thead><tr><th>相手</th><th>通常時：動けるようになる</th><th>通常時：弱地雷震を出す</th><th>MAX発動中：動けるようになる</th><th>MAX発動中：弱地雷震を出す</th></tr></thead>
+<tbody>
+<tr><td>京</td><td>88F後</td><td>61F後</td><td>85F後</td><td>58F後</td></tr>
+<tr><td>紅丸</td><td>88F後</td><td>61F後</td><td>98F後</td><td>71F後</td></tr>
+<tr><td>大門</td><td>87F後</td><td>60F後</td><td>97F後</td><td>70F後</td></tr>
+<tr><td>テリー</td><td>87F後</td><td>60F後</td><td>93F後</td><td>66F後</td></tr>
+<tr><td>アンディ</td><td>92F後</td><td>65F後</td><td>93F後</td><td>66F後</td></tr>
+<tr><td>ジョー</td><td>82F後</td><td>55F後</td><td>89F後</td><td>62F後</td></tr>
+<tr><td>リョウ</td><td>83F後</td><td>56F後</td><td>88F後</td><td>61F後</td></tr>
+<tr><td>ロバート</td><td>82F後</td><td>55F後</td><td>88F後</td><td>61F後</td></tr>
+<tr><td>ユリ</td><td>78F後</td><td>51F後</td><td>86F後</td><td>59F後</td></tr>
+<tr><td>レオナ</td><td>89F後</td><td>62F後</td><td>98F後</td><td>71F後</td></tr>
+<tr><td>ラルフ</td><td>83F後</td><td>56F後</td><td>87F後</td><td>60F後</td></tr>
+<tr><td>クラーク</td><td>83F後</td><td>56F後</td><td>83F後</td><td>56F後</td></tr>
+<tr><td>アテナ</td><td>83F後</td><td>56F後</td><td>87F後</td><td>60F後</td></tr>
+<tr><td>拳崇</td><td>87F後</td><td>60F後</td><td>92F後</td><td>65F後</td></tr>
+<tr><td>チン</td><td>91F後</td><td>64F後</td><td>95F後</td><td>68F後</td></tr>
+<tr><td>ちづる</td><td>91F後</td><td>64F後</td><td>101F後</td><td>74F後</td></tr>
+<tr><td>舞</td><td>83F後</td><td>56F後</td><td>85F後</td><td>58F後</td></tr>
+<tr><td>キング</td><td>88F後</td><td>61F後</td><td>91F後</td><td>64F後</td></tr>
+<tr><td>キム</td><td>83F後</td><td>56F後</td><td>101F後</td><td>74F後</td></tr>
+<tr><td>チャン</td><td>93F後</td><td>66F後</td><td>98F後</td><td>71F後</td></tr>
+<tr><td>チョイ</td><td>88F後</td><td>61F後</td><td>93F後</td><td>66F後</td></tr>
+<tr><td>社</td><td>86F後</td><td>59F後</td><td>91F後</td><td>64F後</td></tr>
+<tr><td>シェルミー</td><td>93F後</td><td>66F後</td><td>92F後</td><td>65F後</td></tr>
+<tr><td>クリス</td><td>91F後</td><td>64F後</td><td>88F後</td><td>61F後</td></tr>
+<tr><td>山崎</td><td>81F後</td><td>54F後</td><td>85F後</td><td>58F後</td></tr>
+<tr><td>マリー</td><td>83F後</td><td>56F後</td><td>88F後</td><td>61F後</td></tr>
+<tr><td>ビリー</td><td>93F後</td><td>66F後</td><td>86F後</td><td>59F後</td></tr>
+<tr><td>庵</td><td>90F後</td><td>63F後</td><td>87F後</td><td>60F後</td></tr>
+<tr><td>マチュア</td><td>83F後</td><td>56F後</td><td>92F後</td><td>65F後</td></tr>
+<tr><td>バイス</td><td>88F後</td><td>61F後</td><td>92F後</td><td>65F後</td></tr>
+<tr><td>ハイデルン</td><td>91F後</td><td>64F後</td><td>100F後</td><td>73F後</td></tr>
+<tr><td>タクマ</td><td>85F後</td><td>58F後</td><td>90F後</td><td>63F後</td></tr>
+<tr><td>柴舟</td><td>87F後</td><td>60F後</td><td>98F後</td><td>71F後</td></tr>
+<tr><td>ヘビィ・D!</td><td>92F後</td><td>65F後</td><td>96F後</td><td>69F後</td></tr>
+<tr><td>ラッキー</td><td>93F後</td><td>66F後</td><td>97F後</td><td>70F後</td></tr>
+<tr><td>ブライアン</td><td>87F後</td><td>60F後</td><td>92F後</td><td>65F後</td></tr>
+<tr><td>ルガール</td><td>83F後</td><td>56F後</td><td>87F後</td><td>60F後</td></tr>
+<tr><td>真吾</td><td>88F後</td><td>61F後</td><td>86F後</td><td>59F後</td></tr>
+</tbody></table></div>
+</details>
+
+<h2>例外：チンはしゃがみ攻撃中だとGCCDが当たらない</h2>
+<p>チンのしゃがみBなどをガードしてGCCDを出すと、背の低いしゃがみ姿勢のチンの上をGCCDが空振りします。立ち攻撃をガードした場合は普通に当たり、待ちは表のとおりです。</p>
+
+<h2>似ているが別の話</h2>
+<ul>
+<li><a href="/research/kof98/daimon-jirai-through-down-recovery.html">大門：ダウン回避しても弱地雷震が当たる条件</a>：屈D・立CDから根っこ返し＞弱地雷震で、ダウン回避した相手にも当たる場合の話です。ヒットストップ中のキャンセルで「地震判定を受けない」印が消える仕組みを使っていて、このページの起き上がりに重ねる方法とは別です。</li>
+<li><a href="/98-goro-kakuteizirai.html">確定地雷震レシピ（旧サイト）</a>：投げ（近C投げ・天地返しなど）から始めるキャラ別レシピです。</li>
+</ul>
+
+<h2>気になること</h2>
+<ul>
+<li>安定するレシピがまだないキャラ。通常時は18人：21F（ユリ）、24F（山崎）、25F（ジョー・ロバート）、26F（リョウ・ラルフ・クラーク・アテナ・舞・キム・マリー・マチュア・ルガール）、30F（大門・テリー・拳崇・柴舟・ブライアン）。MAX発動中は18人：26F（クラーク）、28F（京・舞・山崎）、30F（ラルフ・アテナ・庵・ルガール）、31F（リョウ・ロバート・クリス・マリー）、38F（チン）、39F（ヘビィ・D!）、40F（大門・ラッキー）、44F（ちづる・キム）。上の表の行動の組み合わせでは待ちが合いません。歩きや通常技で時間を合わせることはできますが、入力の余裕がないので、手でタイミングを狙うのとほとんど変わりません。</li>
+<li>GCCDが空中の相手に当たった場合と、ダウン回避された場合は、まだ調べていません。</li>
+</ul>
+
+<details class="more src"><summary>出典・確認範囲</summary>
+<ul>
+<li>2026年12月に確認した結果です。</li>
+<li>確認範囲：全38キャラ（隠しキャラ・EX版は除く）。相手が立ち攻撃またはしゃがみ攻撃をガードされたところにGCCD、大門は1P側（一部のキャラは2P側でも確認）。当たるのは待ちがぴったりのときだけで、1Fずれると当たらないことを全キャラで確かめています。</li>
+</ul></details>
+<p><a href="./index.html">KOF'98研究アーカイブへ戻る</a></p>
+</div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
