@@ -45,6 +45,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <label>最初の組ぷよ <input id="open4" type="text" placeholder="例 AA BB AB CD" style="width:9.5em" autocomplete="off"></label>
 <button id="start" type="button">はじめる</button>
 <button id="pause" type="button">一時停止</button>
+<label id="ff-wrap"><input type="checkbox" id="ff"> 早回し</label>
 <button id="undo" type="button" hidden>1手戻す</button>
 <button id="reccopy" type="button" hidden>手順をコピー</button>
 <button id="aiplay" type="button">AIに組ませる</button>
@@ -199,27 +200,46 @@ const RULES = [
 ];
 
 /** 起爆色の候補を選ぶ：起爆部分のマスにある色の数で決める（同点なら盤面に多い色） */
-function ignitionInfo(f, useCols) {
+// [工夫] 起爆部分の高さ b：通常は0（盤面の一番下）。おじゃまぷよで2〜4列目の下が埋まったときは、その上に同じ形を作る（12/3 CPU対戦で作り切れない対策）。
+//   b段上げた形は、3列目(2+b)段目・4列目(1+b)〜(2+b)段目が起爆部分、3列目(1+b)段目が土台、2列目(2+b)段目が発火点。
+const at = (x, r, b) => idx(x, r + b);
+function ignAt(f, c, b) {
+  let n = 0, broken = 0;
+  for (const k of [at(2, 2, b), at(3, 1, b), at(3, 2, b)]) { if (f[k] === c) n++; else if (f[k]) broken++; }
+  const base = f[at(2, 1, b)];
+  const baseOk = base && base !== c && base !== GARB;
+  const baseBad = base === c;
+  return { n, broken, baseOk, baseBad };
+}
+function ignitionInfo(f, useCols, lift) {
   let best = null;
-  for (const c of useCols) {
-    let n = 0, broken = 0;
-    for (const k of T_IGN) { if (f[k] === c) n++; else if (f[k]) broken++; }
-    const baseOk = f[T_BASE] && f[T_BASE] !== c && f[T_BASE] !== GARB;
-    const baseBad = f[T_BASE] === c;
-    let total = 0; for (let i = W; i < N; i++) if (f[i] === c) total++;
-    const s = broken || baseBad ? -1 : n * 10 + (baseOk ? 3 : 0) + total * 0.1;
-    if (!best || s > best.s) best = { c, n, broken, baseOk, s };
+  for (let b = 0; b <= (lift ? 6 : 0); b++) {
+    if (b > 0) {   // 下がすべて埋まっていて、その中におじゃまがあるときだけ上げる
+      let ok = true, garb = false;
+      for (const x of [2, 3]) for (let r = 1; r <= b; r++) { const v = f[idx(x, r)]; if (!v) ok = false; if (v === GARB) garb = true; }
+      for (let r = 1; r <= b; r++) if (f[idx(1, r)] === GARB) garb = true;
+      const h2 = height(f, 1); if (h2 > b + 1) ok = false;
+      if (!ok || !garb) continue;
+    }
+    for (const c of useCols) {
+      const a = ignAt(f, c, b);
+      let total = 0; for (let i = W; i < N; i++) if (f[i] === c) total++;
+      const blocked = lift && height(f, 1) > 1 + b;   // 発火点がおじゃま等でふさがっている
+      const s = a.broken || a.baseBad || blocked ? -1 : a.n * 10 + (a.baseOk ? 3 : 0) + total * 0.1 - b * 0.01;
+      if (!best || s > best.s) best = { c, n: a.n, broken: a.broken, baseOk: a.baseOk, s, b };
+    }
   }
   return best;
 }
 
 /** いま起爆色1個を発火点に足したらどうなるか（仮想起爆） */
-function virtualFire(f, c) {
+function virtualFire(f, c, b) {
+  b = b || 0;
   const h2 = height(f, 1);
-  if (h2 > 1) return null;                         // 発火点がふさがっている
+  if (h2 > 1 + b) return null;                     // 発火点がふさがっている
   const g = f.slice();
-  if (h2 === 0) g[T_COL2B] = DUMMY;                // 下に何か1個（縦置きの下側）がある前提
-  g[T_TRIG] = c;
+  if (h2 === b) g[at(1, 1, b)] = DUMMY;            // 下に何か1個（縦置きの下側）がある前提
+  g[at(1, 2, b)] = c;
   return simChain(g, true);
 }
 /** 一般の「あと1〜2個で撃てる量」：各列の上に同じ色を1個／2個足して連鎖を計算した最大 */
@@ -393,12 +413,13 @@ const DEFAULT = {
   useBook: true,         // [サイト] 序盤は初手2組の配色別の置き方の図に従う
   maxFireChain: 3,       // [サイト] 基本は致死2連鎖、サブは3連鎖への移行。[工夫] 4連鎖以上は狙わない
   fireCap: 1.25,
+  lift: false,          // [工夫] おじゃまぷよの上に起爆部分を作り直す（12/3）
   mirror: false, mirrorMargin: 0,   // [本人の手順から＋工夫] 左右逆の起爆も評価する
         // [工夫] 送れる量の加点はこの倍率（致死の目安に対して）まで
   samples: 8, depth: 4, beam: 6, prune: 8,   // [工夫] 見えない組ぷよを仮に引いて先読みする量
   w: { ign: 60, base: 12, fire: 120, colors: 25, link2: 1.5, link3: 5, dead: 9, deadCol3: 12, col3over: 25,
        col2: 80, right3: 25, parallel: 18, tate2: 2.5, height: 6, step: 1.5, chigiri: 3, chigiriTenpai: 30, longChain: 0.5, multi: 0, ch3: 150,
-       d45good: 0, d45bad: 0, same2: 0, same1: 0, same34: 0, d56: 0, split: 0, shape: 0, col1: 15, discard: 40, col1Wait: 1, h3top: 150, sat: 0, sat5: 0, satV: 1 },
+       d45good: 0, d45bad: 0, same2: 0, same1: 0, same34: 0, d56: 0, split: 0, shape: 0, col1: 15, discard: 40, col1Wait: 1, h3top: 150, sat: 0, sat5: 0, satV: 1, lostColor: 0, shelf3: 0, plan: 0, planMargin: 3, join4: 0, join5: 0 },
   // ch3 [サイト] 基本は致死2連鎖、3連鎖はサブ（/transition-decision/ 2連鎖：3連鎖：4連鎖＝8:1:1）。先読みで見つけた致死の道は、3連鎖なら2連鎖より少し低く見る。値は [工夫]。12/3、1列目(col1)・色数(colors 25)と組み合わせた150を既定にした（61〜150で手数そのまま、2連鎖26→44局）
   // multi [工夫] 何色で致死を撃てるかの加点（試したが効果がなかったので0）
 };
@@ -423,17 +444,18 @@ function makeAI(opts) {
   function evalOne(f, useCols, detail) {
     const w = o.w, why = detail ? {} : null; let v = 0;
     const add = (k, x) => { v += x; if (why) why[k] = (why[k] || 0) + x; };
-    const ign = ignitionInfo(f, useCols);
+    const ign = ignitionInfo(f, useCols, o.lift);
+    const ib = ign ? ign.b || 0 : 0;
     // [サイト] 起爆部分を早く作る
     if (ign.s < 0) add('ign', -w.ign * 2);
     else { add('ign', w.ign * ign.n * (ign.n === 3 ? 1.3 : 1)); if (ign.baseOk) add('base', w.base); }
     // [サイト] 2列目は空けておく（発火点）
-    const h2 = height(f, 1); if (h2 > 1) add('col2', -w.col2 * (h2 - 1) - 400);
+    const h2 = height(f, 1); if (h2 > 1 + ib) add('col2', -w.col2 * (h2 - 1 - ib) - 400);
     let tenpai = 0;
     if (ign.n === 3 && ign.s >= 0) {
-      const r = virtualFire(f, ign.c);
+      const r = virtualFire(f, ign.c, ib);
       if (r && r.ch >= 1) {
-        const trig = f.slice(); if (height(f, 1) === 0) trig[T_COL2B] = DUMMY; trig[T_TRIG] = ign.c;
+        const trig = f.slice(); if (height(f, 1) === ib) trig[at(1, 1, ib)] = DUMMY; trig[at(1, 2, ib)] = ign.c;
         const gar = Math.floor(r.sc / RATE); tenpai = gar;
         // [サイト] 2連鎖目の色と連結を増やす（実際に計算した送れる量で評価）
         let eff = Math.min(gar, targetGar * o.fireCap) / targetGar;
@@ -451,6 +473,41 @@ function makeAI(opts) {
           else if (moved || lib.mid > 0) { if (g.length === 2) l2++; else if (g.length === 3) l3++; }
           else if (g.length === 3) dead += 1; }
         add('link', w.link2 * l2 + w.link3 * l3);            // [工夫]
+        // [本人 12/3] 2連鎖目は、起爆で落ちてきたかたまりと動かないかたまりがくっついて消える。片方が1個だと、もう片方は3個までしか持てない
+        //   （4個になるとその場で消える）ので4連結が確定し、連結ボーナスが付かない。片方が2個ならもう片方3個で5連結になる。
+        //   4連結にしかできない時は仕方ないが、選べるならなるべく4連結にしない（減点、join4）。両側2個以上でくっつく形は加点（join5）。
+        if (w.join4 || w.join5) {
+          // 起爆前の盤面（発火点に起爆色を置いた形）の各マスが、1連鎖目のあとどこへ落ちたかを列ごとに対応させる
+          const gone = new Set(); for (const g of groups(trig, 4)) for (const k of g) gone.add(k);
+          const pg = new Int16Array(N).fill(-1); const pgs = []; for (const g of groups(trig, 1)) { const id = pgs.length; pgs.push(g.length); for (const k of g) pg[k] = id; }
+          const map = new Int16Array(N).fill(-1);
+          for (let x = 0; x < W; x++) { const src = []; for (let y = H - 1; y >= 1; y--) { const k = y * W + x; if (trig[k] && !gone.has(k)) src.push(k); }
+            let i = 0; for (let y = H - 1; y >= 1 && i < src.length; y--) { const k = y * W + x; if (b1[k]) map[k] = src[i++]; } }
+          let j4 = 0, j5 = 0;
+          for (const g of groups(b1, 2)) { const c = b1[g[0]]; if (c === DUMMY || c === GARB) continue;
+            const parts = new Map(); for (const k of g) { const s0 = map[k]; if (s0 < 0) continue; const id = pg[s0]; if (id >= 0) parts.set(id, pgs[id]); }
+            if (parts.size < 2) continue; const sizes = [...parts.values()];
+            // 1個の側に空きがなく伸ばせない（＝4連結止まりが確定）ときだけ減点
+            let capped = false; for (const [id, n] of parts) if (n === 1) { const k0 = [...Array(N).keys()].find(k => pg[k] === id); if (libertiesOf(trig, [k0]).n === 0) capped = true; }
+            if (capped && g.length <= 4) j4++; else if (sizes.every(n => n >= 2)) j5++; }
+          add('join', -w.join4 * j4 + w.join5 * j5);
+        }
+        // [サイト] 2連鎖目のプランは「4色19個」か「3色19個（連結重視）」（本人12/3。/lethal-amount/：2016/3/25「19個消しについて 3色だと点数が出にくい 4色つよい」、
+        //   2009/10/30「３色の場合はつなげるボーナスで数えるといいかも。つなげるボーナス９点以上で致死」）。
+        //   [工夫] 起爆後の盤面で、色ごとに一番伸ばせるかたまりの見込み個数（個数＋下が埋まっている隣の空き、真上2段まで、11で頭打ち）を出し、
+        //   4色そろう見込みなら 色数ボーナス12＋各色の連結ボーナス、3色なら 6＋上位3色の連結ボーナス、の良い方を足す。
+        if (w.plan) { const best = {}; for (const g of groups(b1, 1)) { const c = b1[g[0]]; if (c === DUMMY || c === GARB) continue;
+            const sp = new Set(); for (const k of g) for (const m of NB[k]) { if (m < W || b1[m] || m % W === 1) continue; const below = m + W; if (below >= N || b1[below]) sp.add(m); }
+            for (const k of g) { const up = k - W; if (up >= W && !b1[up] && sp.has(up)) { const up2 = up - W; if (up2 >= W && !b1[up2]) sp.add(up2); } }
+            const pot = Math.min(11, g.length + sp.size); if (!best[c] || pot > best[c]) best[c] = pot; }
+          const pots = Object.values(best).filter(p => p >= 4).sort((a, b) => b - a);
+          const val = k => pots.length >= k ? CB[k] + pots.slice(0, k).reduce((a, p) => a + gbon(p), 0) : 0;
+          const v3 = val(3), v4 = val(4); planSeen = [v3, v4];
+          // [本人 12/3] プランは配ぷよを見て途中で決め、必要なら変える。決めたプラン（curPlan）の見込みだけを点数にする。決まっていなければ良い方
+          add('plan', w.plan * (curPlan === 4 ? v4 : curPlan === 3 ? v3 : Math.max(v3, v4))); }
+        // [本人 12/3「色を諦めてる場合がまだまだ目立ちます」] 起爆後の盤面で、起爆色以外の色に「空きに面したかたまり」が1つもない（＝2連鎖目に使えない）色を数えて減点。
+        if (w.lostColor) { const live = new Set(); for (const g of groups(b1, 1)) { const c = b1[g[0]]; if (c === DUMMY || c === GARB) continue; if (g.length >= 4 || libertiesOf(b1, g).n > 0) live.add(c); }
+          let lost = 0; for (const c of useCols) if (c !== ign.c && !live.has(c)) lost++; add('lost', -w.lostColor * lost); }
         // [サイト] 飽和連結数（その色があと何個までつながれるか。/memos-2015/「L字連結による飽和連結数の減少」、2025年の投稿でピロ彦さんの概念として言及）。
         //   [工夫] 起爆後の盤面で、かたまりに隣り合う置ける空き（下が埋まっている空き。真上は2段まで）を数え、個数＋空きを6で頭打ちにして足す。
         if (w.sat || w.sat5) { let sv = 0; for (const g of groups(b1, 1)) { const c = b1[g[0]]; if (c === DUMMY || c === GARB || g.length >= 4) continue;
@@ -494,7 +551,9 @@ function makeAI(opts) {
     // [本人 12/3] 起爆色が来るまでの捨て方は「間違って消えるような捨て方はいけない」がほぼ全て。
     //   1列目（捨て場）を含む3個のかたまりで、まだ空きに面しているものは、次の組ぷよで消えてしまうので減点する。
     if (w.discard) { let n = 0; for (const g of groups(f, 3)) { const c = f[g[0]]; if (c === GARB || c === DUMMY || g.length >= 4) continue; if (g.some(k => k % W === 0) && libertiesOf(f, g).n > 0) n++; } add('discard', -w.discard * n); }
-    // [工夫] 高さ
+    // [サイト] 棚上げで起爆部分の上に乗せる色が3色以上になると捌きにくい。2色以内に抑える（/reserve-memos/）。
+    //   [工夫] 起爆部分のすぐ上（3〜4列目の3〜4段目）にある起爆色以外の色の種類が3以上なら減点
+    if (w.shelf3 && ign && ign.c) { const cs = new Set(); for (const x of [2, 3]) for (const r of [3, 4]) { const c = f[idx(x, r)]; if (c && c !== GARB && c !== ign.c) cs.add(c); } if (cs.size >= 3) add('shelf3', -w.shelf3 * (cs.size - 2)); }
     const hs = []; for (let x = 0; x < W; x++) hs.push(height(f, x));
     // [サイト] 3〜5列目の段差（/memos-2010-extra/「4〜5列目の2段差を優先」、/memos-2010-2011/「4列目と5列目が1段差は微妙」
     //   「5列目が高くなってしまった場合」、X 2009〜2011「3列目と4列目の1段差」）。起爆で4列目は2段、3列目は1段落ちるので、
@@ -531,7 +590,20 @@ function makeAI(opts) {
    * field: 盤面, pairs: [今の組ぷよ, NEXT, (ネクネク)], useCols: 使う4色
    * ctx: { moveNo, incoming（受ける予定のおじゃま）, oppNeed（相手を倒すのに要る数。対戦時）, carry }
    */
+  // [本人 12/3] 2連鎖目のプラン（4＝4色19個、3＝3色19個で連結重視）。組む途中で配ぷよを見て決め、相手のプランの見込みが planMargin 以上良くなったら切り替える
+  let curPlan = null, planSeen = null;
+  function updatePlan(field, useCols, ctx) {
+    if (!o.w.plan) return;
+    if (!ctx.hist || ctx.hist.length === 0) curPlan = null;
+    const keep = curPlan; curPlan = null; planSeen = null; evaluate(field, useCols); curPlan = keep;
+    if (!planSeen) return;
+    const [v3, v4] = planSeen;
+    if (curPlan === null) { if (v3 || v4) curPlan = v4 >= v3 ? 4 : 3; }
+    else if (curPlan === 4 && v3 > v4 + o.w.planMargin) curPlan = 3;
+    else if (curPlan === 3 && v4 > v3 + o.w.planMargin) curPlan = 4;
+  }
   function decide(field, pairs, useCols, ctx) {
+    ctx = ctx || {}; updatePlan(field, useCols, ctx);
     ctx = ctx || {};
     // 撃つ量の目安。ひとり練習では致死の目安（既定4200点＝60個）。
     // 対戦では、相手の3列目が高く、最初に降る30個（5段）で3列目が埋まる場合だけ目安を下げる。
@@ -724,7 +796,7 @@ function dtPairs(p){const r=[p.cur.colors,pairAt(p,0)];const opp=players.find(q=
 function startAI(p){p.aiAct=0;if(useDT(p)){p.ai={plan:null,id:++dtReq};const opp=players.find(q=>q!==p);
   const ctx={incoming:p.pending,carry:p.carry,moveNo:p.idx,hist:p.idx<=5?seq.slice(0,p.idx-1):null};if(mode==='vs'&&opp&&!opp.dead)ctx.oppH3=H-topY(opp.f,2);
   const msg={id:p.ai.id,f:Array.from(p.f),pairs:dtPairs(p),use:useCols,ctx,opts:{target:+$('dtTarget').value,useNextNext:true}};p.ai.nn=msg.pairs.length-2;
-  const w=dtWorkerGet();if(w)w.postMessage(msg);else{const ai=window.DTAI.makeAI(msg.opts);const r=ai.decide(p.f,msg.pairs,useCols,ctx);dtReply({id:msg.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency})}
+  const w=ffMul()>1?null:dtWorkerGet();if(w)w.postMessage(msg);else{const ai=window.DTAI.makeAI(msg.opts);const r=ai.decide(p.f,msg.pairs,useCols,ctx);dtReply({id:msg.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency})}
   return}
  p.ai={gen:think(p),plan:null}}
 function aiFrame(p){if(!p.cur||p.phase!=='move'||!p.ai)return;const a=p.ai;
@@ -766,24 +838,26 @@ function render(){draw(players[0],boards[0]);if(mode==='vs')draw(players[1],boar
 // ---- loop
 let acc=0,last=0;
 function tick(ts){requestAnimationFrame(tick);if(!last)last=ts;acc+=Math.min(100,ts-last);last=ts;
- while(acc>=1000/60){acc-=1000/60;if(running&&!paused){frame++;inputFrame();for(const p of players){if(p.cpu||(autoAI&&p.i===0))aiFrame(p);step(p);if(over)break}}}
+ while(acc>=1000/60){acc-=1000/60;const sp=ffMul();for(let k=0;k<sp&&!over;k++)if(running&&!paused){frame++;inputFrame();for(const p of players){if(p.cpu||(autoAI&&p.i===0))aiFrame(p);step(p);if(over)break}}}
  render()}
 requestAnimationFrame(tick);
 
 function openPat(){return(($('open4').value||'').toUpperCase().match(/[A-D]{2}/g)||[]).slice(0,4)}
 function openMatch(sq,pat){const m={},u={};function rec(i){if(i===pat.length)return true;const p=sq[i],t=pat[i];for(const o of[[0,1],[1,0]]){const a=p[o[0]],b=p[o[1]],sv=JSON.stringify([m,u]);let ok=true;for(const[c,L]of[[a,t[0]],[b,t[1]]]){if(m[c]===undefined&&u[L]===undefined){m[c]=L;u[L]=c}else if(m[c]!==L||u[L]!==c){ok=false;break}}if(ok&&rec(i+1))return true;const r=JSON.parse(sv);for(const k in m)delete m[k];for(const k in u)delete u[k];Object.assign(m,r[0]);Object.assign(u,r[1])}return false}return rec(0)}
 function findSeed(pat,s){for(let k=0;k<200000;k++){const t=((s+k-1)%99999999)+1;if(openMatch(makeSeq(t).seq,pat))return t}return s}
+function settled(){return mode==='vs'&&players.some(p=>!p.dead&&p.pending>0&&Math.floor(p.pending/6)>=topY(p.f,2)-1)}
+function ffMul(){return mode!=='vs'?1:settled()?8:$('ff').checked?4:1}
 function start(){mode=$('mode').value;level=+$('level').value;let s=parseInt($('seed').value,10);const pat=openPat();if(pat.length&&!(s>0&&openMatch(makeSeq(s).seq,pat))){s=findSeed(pat,1+Math.floor(Math.random()*99999));$('seed').value=s}if(!(s>0)){s=1+Math.floor(Math.random()*99999);$('seed').value=s}seed=s;const q=makeSeq(seed);seq=q.seq;useCols=q.use;
  players=[newPlayer(0,false)];if(mode==='vs')players.push(newPlayer(1,true));
  running=true;paused=false;over=false;frame=0;logRows=[];$('logbody').textContent='まだ連鎖していません';$('result').textContent='';$('pause').textContent='一時停止';
- $('cpu-side').hidden=mode!=='vs';$('nx1').hidden=mode!=='vs';$('lvl-wrap').hidden=mode!=='vs';$('undo').hidden=mode!=='toko';$('reccopy').hidden=mode!=='toko';$('grav-wrap').hidden=mode!=='toko';
+ $('cpu-side').hidden=mode!=='vs';$('nx1').hidden=mode!=='vs';$('lvl-wrap').hidden=mode!=='vs';$('undo').hidden=mode!=='toko';$('reccopy').hidden=mode!=='toko';$('grav-wrap').hidden=mode!=='toko';$('ff-wrap').hidden=mode!=='vs';
  sizeAll();$('arena').scrollIntoView({block:'start'});document.activeElement&&document.activeElement.blur()}
 function togglePause(){if(!running)return;paused=!paused;$('pause').textContent=paused?'再開':'一時停止';$('result').textContent=paused?'一時停止中':''}
 function undo(){const p=players[0];if(mode!=='toko'||p.hist.length<2)return;p.hist.pop();const h=p.hist.pop();p.f=h.f.slice();p.idx=h.idx;if(p.rec)p.rec.length=h.idx;p.score=h.score;p.carry=h.carry;logRows.length=h.logs;$('logbody').innerHTML=logRows.length?'<ol>'+logRows.slice(-30).map(s=>'<li>'+s+'</li>').join('')+'</ol>':'まだ連鎖していません';p.dead=false;p.popCells=null;p.chain=0;p.msgT=0;p.phase='spawn';over=false;running=true;$('result').textContent=''}
 $('aiplay').onclick=()=>{autoAI=!autoAI;$('aiplay').textContent=autoAI?'AIを止める':'AIに組ませる';const p=players[0];if(autoAI&&p&&p.cur&&p.phase==='move')startAI(p);if(!autoAI&&p)p.ai=null;document.activeElement&&document.activeElement.blur()};
 $('reccopy').onclick=()=>{const p=players[0];if(!p)return;const t='DTREC seed='+seed+' moves='+(p.rec||[]).join(',');$('recout').value=t;$('recwrap').hidden=false;try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$('recout').select()};
 $('start').onclick=()=>{start();if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>$('arena').scrollIntoView({block:'start',behavior:'smooth'}),50)};$('pause').onclick=togglePause;$('undo').onclick=undo;
-$('mode').onchange=()=>{const m=$('mode').value;$('lvl-wrap').hidden=m!=='vs';$('undo').hidden=m!=='toko';$('reccopy').hidden=m!=='toko';$('grav-wrap').hidden=m!=='toko'};
+$('mode').onchange=()=>{const m=$('mode').value;$('lvl-wrap').hidden=m!=='vs';$('undo').hidden=m!=='toko';$('reccopy').hidden=m!=='toko';$('grav-wrap').hidden=m!=='toko';$('ff-wrap').hidden=m!=='vs'};
 addEventListener('resize',()=>sizeAll());
 $('cpu-side').hidden=false;sizeAll();players=[newPlayer(0,false),newPlayer(1,true)];render();
 window.__puyo={get autoAI(){return autoAI},get players(){return players},simChain,popInfo,groups,makeSeq,fall,dropGarbage,step,T,setLevel:v=>level=v};
