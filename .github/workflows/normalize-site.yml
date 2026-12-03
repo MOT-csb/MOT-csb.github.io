@@ -25,11 +25,21 @@ jobs:
           fetch-depth: 0
       - name: Run site normalization
         run: |
-          python3 tools/normalize_site.py
-          if ! git diff --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # ほかの更新と同時になって押し返されたら、最新を取り直して作り直す（最大5回）
+          for i in 1 2 3 4 5; do
+            python3 tools/normalize_site.py
+            if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+              exit 0
+            fi
             git add -A
-            git commit -m "site: regenerate navigation, sitemap and search index"
-            git push origin "HEAD:${{ github.ref_name }}"
-          fi
+            git commit -q -m "site: regenerate navigation, sitemap and search index"
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              exit 0
+            fi
+            sleep $((i * 5))
+            git fetch -q origin "${{ github.ref_name }}"
+            git reset -q --hard "origin/${{ github.ref_name }}"
+          done
+          exit 1

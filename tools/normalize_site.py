@@ -10,7 +10,7 @@
   3. KOF研究ページ（research/kofXX/）にパンくずがなければ付ける
   4. 全ページ一覧（/sitemap.html）を作り直す
   5. トップの検索窓で使う検索用データ（/search-index.json）を作り直す
-  6. トップの「最近の更新」（<!-- recent:start --> 〜 <!-- recent:end -->）を git の記録から作り直す
+  6. トップの「最近の更新」で読む /recent.json を git の記録から作り直す
 """
 import html
 import os
@@ -428,30 +428,13 @@ def build_recent(pages):
             break
     items = items[:RECENT_SHOW + RECENT_MORE]
 
-    def li(date, p, s):
+    out = []
+    for date, p, st in items:
         t = pages[p]
         url = "/" + (p[:-len("index.html")] if p.endswith("index.html") else p)
-        new = '<span class="new">新規</span>' if s == "A" else ""
-        y, m, d = date.split("-")
-        return (f'<li><time datetime="{date}">{int(m)}/{int(d)}</time><span>{new}'
-                f'<a href="{html.escape(url, quote=True)}">{html.escape(page_label(t, p).split("｜")[0])}</a>'
-                f'<span class="g">{html.escape(_short_group(page_group(t, p)))}</span></span></li>')
-    head = "".join(li(*x) for x in items[:RECENT_SHOW])
-    rest = "".join(li(*x) for x in items[RECENT_SHOW:])
-    out = f'<ul class="news">{head}</ul>'
-    if rest:
-        out += f'<details class="more-list"><summary>もっと見る</summary><ul class="news">{rest}</ul></details>'
+        out.append({"d": date, "u": url, "t": page_label(t, p).split("｜")[0],
+                    "g": _short_group(page_group(t, p)), "n": 1 if st == "A" else 0})
     return out
-
-
-def fix_recent(t, pages):
-    m = re.search(r"(<!-- recent:start -->)(.*?)(<!-- recent:end -->)", t, re.S)
-    if not m:
-        return t
-    body = build_recent(pages)
-    if body is None:
-        return t
-    return t[:m.start()] + m.group(1) + "\n" + body + "\n" + m.group(3) + t[m.end():]
 
 
 def main():
@@ -474,12 +457,16 @@ def main():
         if not os.path.exists(full) or read(full) != body:
             write(full, body)
             changed += 1
-    full = os.path.join(ROOT, "index.html")
-    t = read(full)
-    n = fix_recent(t, pages)
-    if n != t:
-        write(full, n)
-        changed += 1
+    # トップの「最近の更新」は recent.json に書き、index.html は読み込んで表示するだけ
+    # （index.html を毎回書き換えると、並行して更新するスレッドや自動整備と衝突するため）
+    import json
+    rec = build_recent(pages)
+    if rec is not None:
+        body = json.dumps(rec, ensure_ascii=False, separators=(",", ":"))
+        full = os.path.join(ROOT, "recent.json")
+        if not os.path.exists(full) or read(full) != body:
+            write(full, body)
+            changed += 1
     idx = build_search_index(pages)
     full = os.path.join(ROOT, "search-index.json")
     if not os.path.exists(full) or read(full) != idx:
