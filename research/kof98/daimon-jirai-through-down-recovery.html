@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOF'98 大門：ダウン回避しても弱地雷震が当たる条件｜Come sono bravo?</title><meta name="description" content="KOF'98大門の屈D≫根っこ返し＞弱地雷震は、ダウン回避の長さが27F以上の15キャラにはダウン回避されても当たります。ヒットストップ中のキャンセルで「地震判定を受けない」印が消える仕組み、全38キャラのダウン回避の長さ、MAX発動中の違いをまとめました。"><link rel="stylesheet" href="/assets/research.css">
+<style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.6em;vertical-align:top}.article th{background:var(--soft,#eff3f0)}.note{background:var(--soft,#eff3f0);padding:12px 16px;border-left:4px solid var(--accent,#416958)}.scroll{overflow-x:auto}.src{font-size:.9em}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h3{font-size:1.05em}</style></head>
+<body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof98-top.html">KOF'98</a> / <a href="/research/kof98/index.html">研究アーカイブ</a> / <b>大門：ダウン回避しても弱地雷震が当たる条件</b></div></div>
+<main class="main"><div class="wrap article"><!-- chara-nav:start --><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof98-top.html#c-goro">KOF&#x27;98 キャラ選択</a><span>›</span><b>五郎</b></p><p class="cn-links"><a href="/research/kof98/frame/goro.html">通常技の硬直差（2005年）</a> ／ <a href="/research/kof98/all-characters-normal-frame-advantage-2005.html#c-goro">全38キャラの表（1ページ）</a> ／ <a href="/98kakukyara-hit-guard-koutyoku.htm">旧サイトの表</a></p><details open><summary>攻略・研究ページ 17件</summary><ul><li><a href="/98-goro-kakuteizirai.html">確定地雷震（旧サイト）</a></li><li><a href="/research/kof98/athena-daimon-gccd-phoenix-arrow-2015.html">アテナ対大門：GCCD対策とフェニックスアローの表裏</a></li><li><a href="/research/kof98/daimon-623-prebuffer-jirai-iori-projectile-2013.html">大門：623623仕込み弱地雷震による庵・飛び道具対策案（2013年）</a></li><li><a href="/research/kof98/daimon-arashi-no-yama-vs-rush-2015.html">大門：突進技に嵐の山を合わせる</a></li><li><a href="/research/kof98/daimon-early-jump-gcab-vs-gccd-2007.html">大門：庵の早出し中JDにGCCDかGCABか（2007年の戦術案）</a></li><li><a href="/research/kof98/daimon-gccd-startup-freeze-2015-2021.html">大門：GCCDの発生処理と最低打点・反撃条件</a></li><li><a href="/research/kof98/daimon-iori-chris-counterplay-2013-2014.html">大門対庵・クリス：地雷震仕込みとGC前転の未検証案</a></li><li><a href="/research/kof98/daimon-iori-defense-counterplay-2016.html">大門：庵の表裏・鬼焼きと屑風への防御案</a></li><li><a href="/research/kof98/daimon-jd-kyo-crouch-guard-2007.html">大門対京：昇り小JDヒット後の屈伸ガード可否（2007年）</a></li><li><a href="/research/kof98/daimon-jigoku-jirai-combo-2023.html">大門：地獄極楽入力を挟む屈D→弱地雷震の連続ヒット</a></li><li><b>大門：ダウン回避しても弱地雷震が当たる条件</b></li><li><a href="/research/kof98/daimon-kirikabugaeshi-punish-2007.html">大門：切り株返しガード後−20Fのキャラ別確定反撃</a></li><li><a href="/research/kof98/daimon-previous-input-ura-nage-distance-2024.html">大門：236A仕込みで裏投げの走行距離が短くなる現象</a></li><li><a href="/research/kof98/daimon-unfavorable-flag-mikirete-2024.html">大門：不利フラグ・弱地雷震で起こる「見切れてバグ」</a></li><li><a href="/research/kof98/joe-bhtk-setups-vs-daimon-2015.html">ジョー：爆裂ハリケーンタイガーカカトを狙う場面と対大門の牽制</a></li><li><a href="/research/kof98/joe-chris-goro-matchups-2005.html">ジョー：2005年のクリス・五郎対策としゃがみ判定の例外</a></li><li><a href="/research/kof98/mai-daimon-guardcrush-gccd-2015.html">舞対大門：低ジャンプの打点とGCCD・ガードクラッシュ</a></li></ul></details></nav><!-- chara-nav:end -->
+<h1>KOF'98 大門：ダウン回避しても弱地雷震が当たる条件</h1>
+<p class="lead">屈D≫根っこ返し＞弱地雷震を最速でつなぐと、<strong>ダウン回避の長さが27F以上のキャラ（15人）には、ダウン回避されても弱地雷震が当たります</strong>。ダウン回避が終わってからしゃがもうとしても間に合いません。26F以下のキャラは、ダウン回避してからしゃがめば避けられます。</p>
+<p>記号：≫＝キャンセルあり、＞＝キャンセルなし。ダウン回避は、ダウンする瞬間にABを押して転がって起きる動作（受け身）のことです。</p>
+
+<h2>原則：ダウン回避の長さで決まる</h2>
+<p>屈Dを立っている相手に当てた場合、どのキャラも同じタイミングで着地してダウン回避を始めます。最速の根っこ返し＞弱地雷震は、<strong>相手のダウン回避の28F目</strong>に地震判定が来ます。ダウン回避が27F以上なら、まだ転がっている最中か、転がり終わった最初の1Fに当たります。</p>
+<div class="scroll"><table>
+<thead><tr><th>ダウン回避の長さ</th><th>キャラ</th><th>通常時</th><th>MAX発動中</th><th>ダウン回避後にジャンプ（通常時）</th></tr></thead>
+<tbody>
+<tr><td>33F</td><td>アテナ</td><td>当たる</td><td>当たる</td><td>当たる</td></tr>
+<tr><td>31F</td><td>マリー</td><td>当たる</td><td>当たる</td><td>当たる</td></tr>
+<tr><td>30F</td><td>チョイ</td><td>当たる</td><td>当たる</td><td>当たる</td></tr>
+<tr><td>29F</td><td>アンディ</td><td>当たる</td><td>当たる</td><td>当たる</td></tr>
+<tr><td>28F</td><td>テリー、拳崇、キム、ハイデルン、柴舟</td><td>当たる</td><td>当たる</td><td>当たる</td></tr>
+<tr><td>27F</td><td>紅丸、ロバート、ちづる、社、山崎、ラッキー</td><td>当たる</td><td>当たる</td><td>当たる</td></tr>
+<tr><td>26F</td><td>大門、リョウ、タクマ</td><td>しゃがめば避けられる</td><td>当たる</td><td>当たる</td></tr>
+<tr><td>25F</td><td>ジョー、キング、ビリー、ルガール</td><td>しゃがめば避けられる</td><td>しゃがめば避けられる</td><td>当たる</td></tr>
+<tr><td>24F</td><td>レオナ、ラルフ、クラーク、チン、チャン、庵、マチュア、バイス</td><td>しゃがめば避けられる</td><td>しゃがめば避けられる</td><td>当たる</td></tr>
+<tr><td>23F</td><td>京、ユリ、ヘビィ・D!、ブライアン、真吾</td><td>しゃがめば避けられる</td><td>しゃがめば避けられる</td><td>当たる</td></tr>
+<tr><td>22F</td><td>シェルミー</td><td>しゃがめば避けられる</td><td>しゃがめば避けられる</td><td>避けられる</td></tr>
+<tr><td>20F</td><td>舞、クリス</td><td>しゃがめば避けられる</td><td>しゃがめば避けられる</td><td>避けられる</td></tr>
+</tbody></table></div>
+<ul>
+<li>「当たる」は、ダウン回避の最中からレバーを下に入れっぱなしにしていても当たる、という意味です。ダウン回避しなかった場合は、全キャラ起き上がり中に当たります。</li>
+<li>ジャンプで逃げられるのは、ダウン回避が22F以下の舞・クリス・シェルミーだけです。ほかのキャラは、跳び上がる前の地上の動作中に当たります。</li>
+<li>大門を1P・2Pのどちらにしても結果は同じでした。</li>
+</ul>
+<p>27F以上の15人は、<a href="https://k-c-e.jp/kof98/systemanalyze/high-tech.html">づねさんの「上級システム解析」</a>の地雷震の項で、屈D→根っこ返し→弱地雷震が確定するキャラとして挙げられている顔ぶれと一致します。MAX発動中に増える3人（大門・リョウ・タクマ）も同じです。2016年には、大門（26F）には決まらず紅丸（27F）には決まること、アテナ（33F）には屈D→弱超受け身→弱地雷震でも間に合うことが、ダウン回避のフレーム数と合わせて確かめられています。</p>
+
+<h2>仕組み：ヒットストップ中のキャンセルで「地震判定を受けない」印が消える</h2>
+<p>普通は、ダウン回避中の相手に弱地雷震は当たりません。当たるようになるのは、屈Dのヒットストップ中に根っこ返しを入れているからです。</p>
+<ol class="flow">
+<li>攻撃が当たると、食らった側に「地震判定を受けない」印が付きます。この印は、普通は動けるようになるまで消えません。起き上がりの場合は動けるようになる直前の1Fで消え、ダウン回避の場合は転がっている間ずっと残ります。</li>
+<li>屈Dが当たると、両者が11F止まります（ヒットストップ）。この間に236＋Bを入れ終えると、根っこ返しが予約され、ヒットストップが終わったフレームに出ます。</li>
+<li>予約したキャンセルがヒットストップの終わりで成立したとき、<strong>両者の「地震判定を受けない」印が消えます</strong>。キャンセルで出る技は根っこ返しでなくてもよく、弱超受け身や雲つかみ投げでも同じように消えました。</li>
+<li>相手は印がないまま吹き飛び、屈Dが当たってから40F後に着地して、ダウン回避を始めます。</li>
+<li>根っこ返し（29F）が終わったフレームに弱地雷震が出ます。このフレームは、相手が着地してダウン回避を始めるフレームと同じです。</li>
+<li>弱地雷震の地震判定は、動作の28F目に1回だけ出ます。このとき相手が「空中ではない」「しゃがんでいない」「印がない」の3つを満たしていれば当たります。ダウン回避で転がっている間は、空中でもしゃがみでもない扱いなので、印さえなければ当たります。</li>
+<li>ダウン回避が終わった最初の1Fは、レバーを下に入れていてもまだしゃがみになっていません。そのため、27Fのキャラは転がり終わった直後の1Fに当たり、26F以下のキャラは2F目以降にしゃがんで避けられます。</li>
+</ol>
+<p class="note">補足：236＋Bを入れ終えるのが1F遅れて、根っこ返しがヒットストップの後に出ると、印は消えません。アテナ（33F）で確かめると、この場合は弱地雷震の出るタイミングをどうずらしても、ダウン回避中には1回も当たりませんでした。根っこ返しの出るタイミングは1Fしか違わないのに、結果がまったく変わります。</p>
+
+<h2>入力のしかた</h2>
+<ol class="flow">
+<li>立っている相手に屈Dを当てます（このページの結果は、立っている相手に当てた場合のものです）。</li>
+<li>屈Dのヒットストップが終わるまでに236＋Bを入れ終えます（キャンセルを先行入力して、ヒットストップが終わった瞬間に根っこ返しが出る形にします）。</li>
+<li>根っこ返しの終わり際より少し前に623＋Aを入れ、Aを押したままにすると、根っこ返しが終わった次のフレームに弱地雷震が出ます。Aを押すのが遅いと、弱地雷震が1F遅れます。</li>
+</ol>
+<p>1F遅れると地震判定もダウン回避の29F目になるので、27Fのキャラ（紅丸・ロバート・ちづる・社・山崎・ラッキー）はしゃがんで避けられるようになります。</p>
+
+<h2>例外その1：MAX発動中は1F余裕が増える</h2>
+<p>MAX発動中に同じ入力をすると、弱地雷震が相手のダウン回避より1F早く出て、地震判定がダウン回避の27F目に来ます。そのため、26Fの大門・リョウ・タクマにも、しゃがまれても当たるようになります。25Fのジョー・キング・ビリー・ルガールは、MAX発動中でもしゃがめば避けられます。</p>
+
+<h2>例外その2：弱地雷震を食らった後はダウン回避できる</h2>
+<p>「弱地雷震でダウン回避できない」のは、ダウン回避で弱地雷震を避けられない、という意味です。弱地雷震そのもので倒れた後は、普通にダウン回避できます。ダウン回避中・起き上がり中・立っている相手のどれに当てても、やられ方は同じ種類で、着地の前にABを押せば転がって起きられました。ダウン回避できないのは、その弱地雷震で体力がなくなったときと、気絶したときだけです。</p>
+
+<h2>似ているが別の話</h2>
+<ul>
+<li><a href="/kof-kakuteizirai.html">確定地雷震</a>（<a href="/98-goro-kakuteizirai.html">'98大門のレシピ</a>）：キャンセルで印を消さずに、起き上がりで印が消える最後の1Fに地震判定を重ねるものです。ダウン回避された場合は、印が付いたまま動けるようになるので、この形は使えません。</li>
+<li><a href="/research/kof-series/daimon-quake-down-combos.html">大門の地震判定コンボ（作品別まとめ）</a>：出せない超必殺技のコマンドで印を消す形や、KOF2002の同じ仕組みはこちらです。</li>
+<li><a href="./daimon-jigoku-jirai-combo-2023.html">大門：地獄極楽入力を挟む屈D→弱地雷震の連続ヒット</a>：根っこ返しの代わりに出せない地獄極楽落としのコマンドで印を消す形です。</li>
+</ul>
+
+<h2>まだ分かっていないこと</h2>
+<ul>
+<li>「上級システム解析」では、弱地雷震のダウンには、ダウン回避中やダウン直後に当てた場合と、少し遅めに当てた場合の2種類があり、遅めのほうは切り株返しで追い打ちできると説明されています。ダウン回避中・起き上がり中・立っている相手に当てた範囲では、やられ方もダウンの長さも同じで、弱地雷震の後の切り株返しは間に合いませんでした。どの条件で違いが出るのかは、まだ分かっていません。</li>
+<li>MAX発動中に1F余裕が増える理由（どの部分が1F変わっているか）は、まだ調べていません。</li>
+<li>確かめたのは、屈Dを距離40ドットで当てた場合と、通常キャラ38人です。裏キャラや、頭上払い・ふっとばし攻撃からの形は、ダウン回避の長さや着地のタイミングを測り直す必要があります。</li>
+</ul>
+
+<details class="more"><summary>詳しいフレームと出典</summary>
+<h3>屈D≫根っこ返し＞弱地雷震のフレーム（通常時）</h3>
+<p>屈Dが当たったフレームを0Fとして数えます。</p>
+<div class="scroll"><table>
+<thead><tr><th>経過</th><th>大門</th><th>相手</th></tr></thead>
+<tbody>
+<tr><td>0F</td><td>屈Dが当たる</td><td>「地震判定を受けない」印が付く</td></tr>
+<tr><td>0〜10F</td><td>ヒットストップ（この間に236＋B）</td><td>ヒットストップ</td></tr>
+<tr><td>11F</td><td>根っこ返しが出る。両者の印が消える</td><td>吹き飛び始める</td></tr>
+<tr><td>11〜39F</td><td>根っこ返し（29F）</td><td>空中</td></tr>
+<tr><td>40F</td><td>弱地雷震が出る（1F目）</td><td>着地してダウン回避を始める（1F目）</td></tr>
+<tr><td>67F</td><td>弱地雷震の地震判定（28F目）</td><td>ダウン回避の28F目</td></tr>
+</tbody></table></div>
+<p>ダウン回避しなかった場合、相手は着地後に小さくバウンドしてから起き上がります。印が消えているので、起き上がりの動作中にも弱地雷震が当たります（印が残っていると、起き上がりの動作中は当たらず、当たるのは動けるようになる境目の1Fだけです。これが確定地雷震です）。</p>
+<h3>ダウン回避の受け付け</h3>
+<ul>
+<li>ダウン回避は、着地するフレームに一度だけ調べられます。そのフレームを含む直前の4Fに新しく押したものが、ちょうどAとBの2つなら成立します。この間に新しくレバーを入れた場合は成立しません。押すタイミングの幅は4Fです。</li>
+<li>攻撃で体力がなくなったときと気絶したときは、どの技のダウンでもダウン回避できません。</li>
+</ul>
+<h3>出典・関連ページ</h3>
+<ul class="src">
+<li>づねさん「<a href="https://k-c-e.jp/kof98/systemanalyze/high-tech.html">KOF98 上級システム解析</a>」の「地雷震について」「地震バグ」「ダウン回避詳細」：確定するキャラの一覧と、弱地雷震のダウンの種類の説明を参考にし、内容を確かめ直しました。</li>
+<li>X投稿（日本時間）：<a href="https://x.com/mot_csb/status/754853602812846081">2016/07/18 大門の屈D→根っこ返し→弱地雷震がダウン回避されても決まるか</a> ／ <a href="https://x.com/mot_csb/status/754854311746613248">2016/07/18 アテナには弱超受け身でも間に合う</a></li>
+<li><a href="./move-list.html">KOF'98 技表</a>（根っこ返し 236＋B or D、地雷震 623＋A or C、超受け身 214＋B or D）</li>
+</ul>
+</details>
+<p><a href="./index.html">KOF'98研究アーカイブへ戻る</a></p>
+</div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
