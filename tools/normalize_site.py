@@ -10,6 +10,7 @@
   3. KOF研究ページ（research/kofXX/）にパンくずがなければ付ける
   4. 全ページ一覧（/sitemap.html）を作り直す
   5. トップの検索窓で使う検索用データ（/search-index.json）を作り直す
+  6. トップの「最近の更新」（<!-- recent:start --> 〜 <!-- recent:end -->）を git の記録から作り直す
 """
 import html
 import os
@@ -23,9 +24,9 @@ GLOBAL_NAV = (
     '<nav class="nav" aria-label="主要ナビゲーション">'
     '<a href="/">トップ</a>'
     '<a href="/kof-top.html">KOF</a>'
-    '<a href="/sonota.html">作品一覧</a>'
+    '<a href="/#works">作品一覧</a>'
     '<a href="/msx/">MSX</a>'
-    '<a href="/puyo/death-tower/">ぷよぷよ</a>'
+    '<a href="/puyo/">ぷよぷよ</a>'
     '<a href="/sitemap.html">全ページ一覧</a>'
     "</nav>"
 )
@@ -338,6 +339,121 @@ def build_search_index(pages):
     return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 
 
+# ---------- 6. トップの「最近の更新」 ----------
+RECENT_SHOW = 8      # 最初から見せる件数
+RECENT_MORE = 30     # 「もっと見る」に入れる件数
+RECENT_BULK = 6      # 新規ページのないコミットで、これより多くのページを触ったものは「一括の手直し」として数えない
+
+
+def _is_hub(p):
+    """作品トップ・研究アーカイブの目次・気になることなど、リンクを足すだけで触ることが多いページ。"""
+    return (p.endswith("/index.html") and p.count("/") <= 2) or re.match(r"^kof[^/]*-top\.html?$", p) \
+        or p in ("kof-top.html", "kof-kininaru.html", "sonota.html", "main.html", "link.html")
+
+
+def _git_changes():
+    """新しい順に (日付, {ページ: 'A' or 'M'}) を返す。git が使えなければ None。"""
+    import subprocess
+    env = dict(os.environ, TZ="Asia/Tokyo")
+    try:
+        out = subprocess.run(
+            ["git", "-C", ROOT, "log", "-n", "400", "--date=format-local:%Y-%m-%d", "--format=@@%ad",
+             "--name-status", "--no-renames"], capture_output=True, text=True, env=env, check=True).stdout
+        st = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--untracked-files=all"],
+                            capture_output=True, text=True, check=True).stdout
+    except Exception:
+        return None
+    import datetime
+    commits = []
+    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
+    wt = {}
+    for line in st.splitlines():
+        code, f = line[:2], line[3:].strip().strip('"')
+        if "D" in code:
+            continue
+        wt[f] = "A" if ("?" in code or "A" in code) else "M"
+    if wt:
+        commits.append((today, wt))
+    cur = None
+    for line in out.splitlines():
+        if line.startswith("@@"):
+            cur = (line[2:], {})
+            commits.append(cur)
+        elif line.strip() and cur is not None:
+            parts = line.split("\t")
+            if len(parts) >= 2 and parts[0][:1] in "AM":
+                cur[1][parts[-1]] = parts[0][:1]
+    return commits
+
+
+def _commit_pages(files, pages):
+    """1回分の変更から、更新として載せるページを選ぶ。"""
+    picked = {}
+    for f, s in files.items():
+        if f.endswith((".html", ".htm")):
+            p = f
+        else:  # アプリの js・css などは同じフォルダの index.html の更新として数える
+            p = os.path.join(os.path.dirname(f), "index.html")
+            s = "M"
+        if p in pages:
+            picked[p] = "A" if s == "A" or picked.get(p) == "A" else "M"
+    picked = {p: s for p, s in picked.items()
+              if p not in ("index.html", "sitemap.html") and p not in HIDDEN and not is_redirect(pages[p])
+              and not re.search(r'name=["\']robots["\'][^>]*noindex', pages[p], re.I)}
+    new = {p: s for p, s in picked.items() if s == "A"}
+    if new:
+        return new
+    body = {p: s for p, s in picked.items() if not _is_hub(p)} or picked
+    return body if len(body) <= RECENT_BULK else {}
+
+
+def _short_group(g):
+    if g.startswith("ぷよぷよ"):
+        return "初代ぷよぷよ"
+    return g.replace(" 研究アーカイブ", "").replace("（MSX2版）", "")
+
+
+def build_recent(pages):
+    commits = _git_changes()
+    if commits is None:
+        return None
+    seen, items = set(), []
+    for date, files in commits:
+        for p, s in sorted(_commit_pages(files, pages).items()):
+            if p in seen:
+                continue
+            seen.add(p)
+            items.append((date, p, s))
+        if len(items) >= RECENT_SHOW + RECENT_MORE:
+            break
+    items = items[:RECENT_SHOW + RECENT_MORE]
+
+    def li(date, p, s):
+        t = pages[p]
+        url = "/" + (p[:-len("index.html")] if p.endswith("index.html") else p)
+        new = '<span class="new">新規</span>' if s == "A" else ""
+        y, m, d = date.split("-")
+        return (f'<li><time datetime="{date}">{int(m)}/{int(d)}</time><span>{new}'
+                f'<a href="{html.escape(url, quote=True)}">{html.escape(page_label(t, p).split("｜")[0])}</a>'
+                f'<span class="g">{html.escape(_short_group(page_group(t, p)))}</span></span></li>')
+    head = "".join(li(*x) for x in items[:RECENT_SHOW])
+    rest = "".join(li(*x) for x in items[RECENT_SHOW:])
+    out = f'<ul class="news">{head}</ul>'
+    if rest:
+        out += f'<details class="more-list"><summary>もっと見る</summary><ul class="news">{rest}</ul></details>'
+    return out
+
+
+def fix_recent(t, pages):
+    m = re.search(r"(<!-- recent:start -->)(.*?)(<!-- recent:end -->)", t, re.S)
+    if not m:
+        return t
+    body = build_recent(pages)
+    if body is None:
+        return t
+    return t[:m.start()] + m.group(1) + "\n" + body + "\n" + m.group(3) + t[m.end():]
+
+
 def main():
     pages, changed = {}, 0
     for p in all_pages():
@@ -358,6 +474,12 @@ def main():
         if not os.path.exists(full) or read(full) != body:
             write(full, body)
             changed += 1
+    full = os.path.join(ROOT, "index.html")
+    t = read(full)
+    n = fix_recent(t, pages)
+    if n != t:
+        write(full, n)
+        changed += 1
     idx = build_search_index(pages)
     full = os.path.join(ROOT, "search-index.json")
     if not os.path.exists(full) or read(full) != idx:
