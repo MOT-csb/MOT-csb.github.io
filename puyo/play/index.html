@@ -42,6 +42,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <label>モード <select id="mode"><option value="vs">CPU対戦</option><option value="toko">とこぷよ（ひとり練習）</option></select></label>
 <label id="lvl-wrap">CPUの強さ <select id="level"><option value="0">やさしい</option><option value="1" selected>ふつう</option><option value="2">つよい</option><option value="3">デスタワーAI</option></select></label>
 <label>配ぷよ番号 <input id="seed" type="number" min="1" max="99999999"></label>
+<label><input type="checkbox" id="newseed"> スタートごとに配ぷよを変える</label>
 <label>最初の組ぷよ <input id="open4" type="text" placeholder="例 AA BB AB CD" style="width:9.5em" autocomplete="off"></label>
 <button id="start" type="button">はじめる</button>
 <button id="pause" type="button">一時停止</button>
@@ -232,6 +233,12 @@ function ignitionInfo(f, useCols, lift) {
   return best;
 }
 
+/** 盤面 f を連鎖させたとき、マス k のぷよが消えるか（k は最下段など動かないマス） */
+function popsIn(f0, k) { const f = f0.slice(); fall(f);
+  for (;;) { const gs = groups(f, 4).filter(g => f[g[0]] !== DUMMY); if (!gs.length) return false; const set = new Set();
+    for (const g of gs) for (const c of g) set.add(c); if (set.has(k)) return true;
+    const gar = []; for (const c of set) for (const m of NB[c]) if (f[m] === GARB) gar.push(m);
+    for (const c of set) f[c] = 0; for (const m of gar) f[m] = 0; fall(f); } }
 /** いま起爆色1個を発火点に足したらどうなるか（仮想起爆） */
 function virtualFire(f, c, b) {
   b = b || 0;
@@ -419,7 +426,7 @@ const DEFAULT = {
   samples: 8, depth: 4, beam: 6, prune: 8,   // [工夫] 見えない組ぷよを仮に引いて先読みする量
   w: { ign: 60, base: 12, fire: 120, colors: 25, link2: 1.5, link3: 5, dead: 9, deadCol3: 12, col3over: 25,
        col2: 80, right3: 25, parallel: 18, tate2: 2.5, height: 6, step: 1.5, chigiri: 3, chigiriTenpai: 30, longChain: 0.5, multi: 0, ch3: 150,
-       d45good: 0, d45bad: 0, same2: 0, same1: 0, same34: 0, d56: 0, split: 0, shape: 0, col1: 15, discard: 40, col1Wait: 1, h3top: 150, sat: 0, sat5: 0, satV: 1, lostColor: 0, shelf3: 0, plan: 0, planMargin: 3, join4: 0, join5: 0 },
+       d45good: 0, d45bad: 0, same2: 0, same1: 0, same34: 0, d56: 0, split: 0, shape: 0, col1: 15, discard: 40, col1Wait: 1, h3top: 150, sat: 0, sat5: 0, satV: 1, lostColor: 0, shelf3: 0, plan: 0, planMargin: 3, join4: 0, join5: 0, c21: 0, c21n: 0 },
   // ch3 [サイト] 基本は致死2連鎖、3連鎖はサブ（/transition-decision/ 2連鎖：3連鎖：4連鎖＝8:1:1）。先読みで見つけた致死の道は、3連鎖なら2連鎖より少し低く見る。値は [工夫]。12/3、1列目(col1)・色数(colors 25)と組み合わせた150を既定にした（61〜150で手数そのまま、2連鎖26→44局）
   // multi [工夫] 何色で致死を撃てるかの加点（試したが効果がなかったので0）
 };
@@ -451,6 +458,8 @@ function makeAI(opts) {
     else { add('ign', w.ign * ign.n * (ign.n === 3 ? 1.3 : 1)); if (ign.baseOk) add('base', w.base); }
     // [サイト] 2列目は空けておく（発火点）
     const h2 = height(f, 1); if (h2 > 1 + ib) add('col2', -w.col2 * (h2 - 1 - ib) - 400);
+    if (w.c21n && !(ign.n === 3 && ign.s >= 0)) { const c21 = f[at(1, 1, ib)];
+      if (c21 && c21 !== GARB && c21 !== f[at(0, 1, ib)] && c21 !== f[at(2, 1, ib)] && c21 !== f[at(0, 2, ib)]) add('c21', -w.c21n); }
     let tenpai = 0;
     if (ign.n === 3 && ign.s >= 0) {
       const r = virtualFire(f, ign.c, ib);
@@ -473,6 +482,8 @@ function makeAI(opts) {
           else if (moved || lib.mid > 0) { if (g.length === 2) l2++; else if (g.length === 3) l3++; }
           else if (g.length === 3) dead += 1; }
         add('link', w.link2 * l2 + w.link3 * l3);            // [工夫]
+        // [本人 12/3] 2列目1段目に、連鎖で消えないぷよを置くと連結が伸びない（最初から企画倒れ）
+        if (w.c21) { const k21 = at(1, 1, ib), c21 = trig[k21]; if (c21 && c21 !== DUMMY && c21 !== GARB && !popsIn(trig, k21)) add('c21', -w.c21); }
         // [本人 12/3] 2連鎖目は、起爆で落ちてきたかたまりと動かないかたまりがくっついて消える。片方が1個だと、もう片方は3個までしか持てない
         //   （4個になるとその場で消える）ので4連結が確定し、連結ボーナスが付かない。片方が2個ならもう片方3個で5連結になる。
         //   4連結にしかできない時は仕方ないが、選べるならなるべく4連結にしない（減点、join4）。両側2個以上でくっつく形は加点（join5）。
@@ -680,7 +691,7 @@ function makeAI(opts) {
   return { decide, evaluate, opts: o, targetGar };
 }
 
-const api = { fireColors, BOOK, bookMoves, makeAI, simChain, placeSim, moves, ignitionInfo, virtualFire, bestAddFire, RULES, W, H, N, RATE, height, topY, idx };
+const api = { groups, fall, NB, fireColors, BOOK, bookMoves, makeAI, simChain, placeSim, moves, ignitionInfo, virtualFire, bestAddFire, RULES, W, H, N, RATE, height, topY, idx };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DTAI = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -847,7 +858,7 @@ function openMatch(sq,pat){const m={},u={};function rec(i){if(i===pat.length)ret
 function findSeed(pat,s){for(let k=0;k<200000;k++){const t=((s+k-1)%99999999)+1;if(openMatch(makeSeq(t).seq,pat))return t}return s}
 function settled(){return mode==='vs'&&players.some(p=>!p.dead&&p.pending>0&&Math.floor(p.pending/6)>=topY(p.f,2)-1)}
 function ffMul(){return mode!=='vs'?1:settled()?8:$('ff').checked?4:1}
-function start(){mode=$('mode').value;level=+$('level').value;let s=parseInt($('seed').value,10);const pat=openPat();if(pat.length&&!(s>0&&openMatch(makeSeq(s).seq,pat))){s=findSeed(pat,1+Math.floor(Math.random()*99999));$('seed').value=s}if(!(s>0)){s=1+Math.floor(Math.random()*99999);$('seed').value=s}seed=s;const q=makeSeq(seed);seq=q.seq;useCols=q.use;
+function start(){if($('newseed').checked)$('seed').value='';mode=$('mode').value;level=+$('level').value;let s=parseInt($('seed').value,10);const pat=openPat();if(pat.length&&!(s>0&&openMatch(makeSeq(s).seq,pat))){s=findSeed(pat,1+Math.floor(Math.random()*99999));$('seed').value=s}if(!(s>0)){s=1+Math.floor(Math.random()*99999);$('seed').value=s}seed=s;const q=makeSeq(seed);seq=q.seq;useCols=q.use;
  players=[newPlayer(0,false)];if(mode==='vs')players.push(newPlayer(1,true));
  running=true;paused=false;over=false;frame=0;logRows=[];$('logbody').textContent='まだ連鎖していません';$('result').textContent='';$('pause').textContent='一時停止';
  $('cpu-side').hidden=mode!=='vs';$('nx1').hidden=mode!=='vs';$('lvl-wrap').hidden=mode!=='vs';$('undo').hidden=mode!=='toko';$('reccopy').hidden=mode!=='toko';$('grav-wrap').hidden=mode!=='toko';$('ff-wrap').hidden=mode!=='vs';
