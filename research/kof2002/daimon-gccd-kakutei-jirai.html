@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOF2002 大門：GCCD地上ヒット後の確定地雷震｜Come sono bravo?</title><meta name="description" content="KOF2002大門のGCCD（ガードキャンセルふっとばし攻撃）が地上で当たり、相手が受け身を取らなかった場合の確定地雷震。全キャラの待ちと、待ちに合う弱地雷震・MAX2のレシピをまとめました。"><link rel="stylesheet" href="/assets/research.css">
+<style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.6em;vertical-align:top}.article th{background:var(--soft,#eff3f0)}.note{background:var(--soft,#eff3f0);padding:12px 16px;border-left:4px solid var(--accent,#416958)}.scroll{overflow-x:auto}.src{font-size:.9em}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h3{font-size:1.05em}</style></head>
+<body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/sonota.html">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/death-tower/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof02-top.html">KOF2002</a> / <a href="/research/kof2002/index.html">研究アーカイブ</a> / <b>大門：GCCD地上ヒット後の確定地雷震</b></div></div>
+<main class="main"><div class="wrap article"><!-- chara-nav:start --><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof02-top.html#c-goro">KOF2002 キャラ選択</a><span>›</span><b>大門五郎</b></p><p class="cn-links"><a href="/research/kof2002/frame/goro.html">フレームデータ</a></p><details open><summary>攻略・研究ページ 15件</summary><ul><li><a href="/02goro-rennzokuwaza.htm">連続技</a></li><li><a href="/02goro-kakuteizirai.html">確定地雷震レシピ</a></li><li><a href="/02goro-kakuteizirai-top-i.html">確定地震連続技（キャラ別）</a></li><li><a href="/02goro-kakuteizirai-all-sidouwazabetu.html">確定地震連続技（始動技別）</a></li><li><a href="/02goro-kakuteizirai-ann.html">確定弱地雷震／MAX2 キャラ別レシピ表</a></li><li><b>大門：GCCD地上ヒット後の確定地雷震</b></li><li><a href="/research/kof2002/daimon-jiraishin-legacy-corrections-2007.html">大門確定地雷震：2007年の訂正・追記と資料統一の記録</a></li><li><a href="/research/kof2002/daimon-jiraishin-ralf-yamazaki-2007-2025.html">大門の確定地雷震：2007年の対ラルフ資料と2025年の再検証</a></li><li><a href="/research/kof2002/daimon-legacy-character-recipes-41.html">大門確定地雷震：旧キャラ別41人のレシピ原表と注記</a></li><li><a href="/research/kof2002/daimon-legacy-vs-current-recipe-audit.html">大門確定地雷震：2007年レシピ表と現行早見表の記載差</a></li><li><a href="/research/kof2002/daimon-maxima-52f-legacy-2007.html">大門の確定地雷震：2007年対マキシマ用52Fレシピ</a></li><li><a href="/research/kof2002/daimon-play-2005-2009.html">大門の使い方と対大門：立ち回り・GCC+D無効化（根っこ返し・超大外刈り・嵐の山）・連続技と受け身狩り（2005～2009年）</a></li><li><a href="/research/kof2002/daimon-vertical-jcd-40f-2024.html">大門の天地返し後40F消費：垂直最速JCDレシピ</a></li><li><a href="/research/kof2002/jiraishin-avoidance-2024.html">確定地雷震の回避方法と2024年の訂正・追記</a></li><li><a href="/02goro-kakuwaza-koutyokusa.html">旧サイトの表（2008年）</a></li></ul></details></nav><!-- chara-nav:end -->
+<h1>KOF2002 大門：GCCD地上ヒット後の確定地雷震</h1>
+<p class="lead">GCCDが地上で当たり、相手が受け身を取らなかった場合は、<strong>大門が動けるようになってから決まった時間だけ待って弱地雷震を出すと、相手が起き上がった瞬間に地震が当たります</strong>。待ちは相手キャラで決まっていて6〜29Fです。'98と違い、MAX発動中にGCCDを当てても待ちは変わりません。待ちに合うレシピがあるのは、弱地雷震で41人中13人、MAX2で8人です。</p>
+<p>GCCDは、ガード中にC＋Dで出すガードキャンセルふっとばし攻撃です。レシピの「→」は、前の行動が終わってから次の行動を出す（先行入力しておく）という意味です。</p>
+
+<h2>原則：起き上がりの最後の1Fに地震判定を重ねる</h2>
+<p>弱地雷震の地震判定が<strong>相手の起き上がりの最後の1F</strong>に重なると、相手がしゃがみを入れていても当たります。1F早くても遅くても当たらないので、当たるタイミングは1Fだけです。</p>
+<p>大門はGCCDが当たってから42F後に動けるようになり、弱地雷震もこのフレームから出せます。この時点から弱地雷震を出すまでに空ける時間を「待ち」とすると、各キャラの待ちと、待ちに合うレシピは次のとおりです。レシピはどれも「GCCD → 表の行動 → 弱地雷震（MAX2）」です。</p>
+<div class="scroll"><table>
+<thead><tr><th>相手</th><th>待ち</th><th>弱地雷震のレシピ</th><th>MAX2のレシピ（MAX発動中・体力が少ないとき）</th></tr></thead>
+<tbody>
+<tr><td>京</td><td>19F</td><td>遠B（猶予なし）</td><td>－</td></tr>
+<tr><td>紅丸</td><td>25F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>大門</td><td>18F</td><td>（なし）</td><td>遠B空振りキャンセル→MAX2（遠Bもキャンセルも猶予なし）</td></tr>
+<tr><td>テリー</td><td>18F</td><td>（なし）</td><td>遠B空振りキャンセル→MAX2（遠Bもキャンセルも猶予なし）</td></tr>
+<tr><td>アンディ</td><td>23F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>ジョー</td><td>13F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>キム</td><td>14F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>チャン</td><td>19F</td><td>遠B（猶予なし）</td><td>－</td></tr>
+<tr><td>チョイ</td><td>19F</td><td>遠B（猶予なし）</td><td>－</td></tr>
+<tr><td>アテナ</td><td>8F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>ケンスウ</td><td>18F</td><td>（なし）</td><td>遠B空振りキャンセル→MAX2（遠Bもキャンセルも猶予なし）</td></tr>
+<tr><td>チン</td><td>22F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>レオナ</td><td>21F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>ラルフ</td><td>6F</td><td>遠B空振りキャンセル（遠Bは猶予なし）</td><td>－</td></tr>
+<tr><td>クラーク</td><td>18F</td><td>（なし）</td><td>遠B空振りキャンセル→MAX2（遠Bもキャンセルも猶予なし）</td></tr>
+<tr><td>リョウ</td><td>14F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>ロバート</td><td>13F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>タクマ</td><td>16F</td><td>立ちCD空振りキャンセル</td><td>－</td></tr>
+<tr><td>舞</td><td>14F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>ユリ</td><td>6F</td><td>遠B空振りキャンセル（遠Bは猶予なし）</td><td>－</td></tr>
+<tr><td>メイリー</td><td>18F</td><td>（なし）</td><td>遠B空振りキャンセル→MAX2（遠Bもキャンセルも猶予なし）</td></tr>
+<tr><td>庵</td><td>21F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>マチュア</td><td>14F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>バイス</td><td>19F</td><td>遠B（猶予なし）</td><td>－</td></tr>
+<tr><td>山崎</td><td>12F</td><td>（なし）</td><td>そのままMAX2</td></tr>
+<tr><td>マリー</td><td>14F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>ビリー</td><td>24F</td><td>バックステップ</td><td>－</td></tr>
+<tr><td>社</td><td>17F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>シェルミー</td><td>24F</td><td>バックステップ</td><td>－</td></tr>
+<tr><td>クリス</td><td>22F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>K'</td><td>16F</td><td>立ちCD空振りキャンセル</td><td>－</td></tr>
+<tr><td>マキシマ</td><td>29F</td><td>根っこ返し<span class="ver">弱</span><span class="ver">強</span></td><td>－</td></tr>
+<tr><td>ウィップ</td><td>10F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>ヴァネッサ</td><td>18F</td><td>（なし）</td><td>遠B空振りキャンセル→MAX2（遠Bもキャンセルも猶予なし）</td></tr>
+<tr><td>セス</td><td>19F</td><td>遠B（猶予なし）</td><td>－</td></tr>
+<tr><td>ラモン</td><td>25F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>クーラ</td><td>12F</td><td>（なし）</td><td>そのままMAX2</td></tr>
+<tr><td>K9999</td><td>14F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>アンヘル</td><td>13F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>ルガール</td><td>14F</td><td>（なし）</td><td>－</td></tr>
+<tr><td>クローン京</td><td>19F</td><td>遠B（猶予なし）</td><td>－</td></tr>
+</tbody></table></div>
+<ul>
+<li>表のレシピは、相手にしゃがみを入れっぱなしにさせて当たることを確かめています。</li>
+<li>待ちは、通常時とMAX発動中で同じでした（全キャラで確認）。MAX2は、MAX発動中に体力が少ないとき（MAX2が出る条件）だけ使えます。地震が弱地雷震より12F早く出るので、同じ待ちでも12F短いレシピになります。</li>
+<li>GCCDの後は相手が離れているので、通常技はすべて遠距離版が出ます。近距離の通常技を使うレシピ（近A・近Cなど）は使えません。</li>
+</ul>
+
+<h2>挟む行動の消費フレームと入力の余裕</h2>
+<p>消費フレームは、GCCDから動けるようになったフレームにその行動を出し、終わってすぐ弱地雷震を出したときの、弱地雷震が出るまでの時間です。入力の余裕は、GCCDの戻り中に先行入力しておいて、動けるようになったフレームにちょうど出せる範囲です。</p>
+<div class="scroll"><table>
+<thead><tr><th>行動</th><th>消費</th><th>入力のしかたと余裕</th></tr></thead>
+<tbody>
+<tr><td>そのままMAX2</td><td>0F（MAX2）</td><td>MAX2のコマンドを入れ、BCを動けるようになる13〜2F前に押して押したままにする（12F）</td></tr>
+<tr><td>遠B空振りキャンセル</td><td>6F</td><td>Bを動けるようになるちょうど5F前に押す（猶予なし。1F遅いと遠Bが1F遅れて出る）。遠Bが出てから1〜4F目に623＋Aを入れてAを押したままにする（4F）</td></tr>
+<tr><td>立ちCD空振りキャンセル</td><td>16F</td><td>CDを動けるようになる4〜1F前に押す（4F）。CDが出てから4〜14F目に623＋Aを入れてAを押したままにする（11F）</td></tr>
+<tr><td>遠B</td><td>19F</td><td>Bを動けるようになるちょうど5F前に押す（猶予なし）。弱地雷震は遠Bが出てから7〜17F目に623＋Aを入れてAを押したまま（11F）</td></tr>
+<tr><td>バックステップ</td><td>24F</td><td>4を2F以上入れて離し、もう一度4を入れて押したままにする。2回目の4は動けるようになる7〜2F前（6F）。弱地雷震はバックステップが出てから12〜22F目に入れてAを押したまま（11F）</td></tr>
+<tr><td>根っこ返し<span class="ver">弱</span><span class="ver">強</span></td><td>29F</td><td>236＋Bを入れ、Bを動けるようになる12〜2F前に押して押したままにする（11F）。弱地雷震は根っこ返しが出てから17〜27F目に入れてAを押したまま（11F）</td></tr>
+<tr><td>遠B空振りキャンセル→MAX2</td><td>18F（MAX2）</td><td>Bは上と同じ（猶予なし）。遠Bが出てからちょうど4F目にMAX2のコマンドを完成させる（猶予なし）</td></tr>
+</tbody></table></div>
+<p class="note">補足：2002の通常技は、ボタンを押してから5F後に出ます。GCCDの戻り中に早く押しても出ないので、遠Bのレシピは手でタイミングを合わせるのとほぼ変わりません。そのほかの行動の消費フレーム（前転・後転33F、強地雷震35F、天地返し36Fなど）は<a href="/02goro-kakuteizirai-all-sidouwazabetu.html">始動技別レシピ一覧</a>のとおりで、どれも待ちより長いので表に入れていません。</p>
+
+<details class="more"><summary>仕組み：GCCDが当たってから起き上がるまで</summary>
+<ol class="flow">
+<li>GCCDは出てから9F目に当たります。ここからの流れは、相手の起き上がりの長さ以外は全キャラ同じです（ウィップとラモンは着地後のバウンドが1〜2Fずれます）。</li>
+<li>相手は吹き飛んで、GCCDが当たってから39F後に着地し、バウンドして53F後から起き上がりを始めます。</li>
+<li>MAX発動中にGCCDを当てても、吹き飛び方と起き上がりは同じです。'98ではMAX発動中のGCCDで相手が倒れたままの時間が加わりますが、2002ではそれがありません。</li>
+<li>相手はGCCDを食らったときから「地震判定を受けない」印が付いていて、起き上がりの最後の1Fで消えます。弱地雷震の地震判定はこの1Fにだけ当たり、次のフレームからはしゃがみで避けられます。</li>
+</ol>
+<h3>相手が動けるようになるまでの時間</h3>
+<p>GCCDが当たってからの時間です。弱地雷震は、相手が動けるようになる27F前に出します。</p>
+<div class="scroll"><table>
+<thead><tr><th>相手</th><th>動けるようになる</th><th>弱地雷震を出す</th></tr></thead>
+<tbody>
+<tr><td>京</td><td>88F後</td><td>61F後</td></tr>
+<tr><td>紅丸</td><td>94F後</td><td>67F後</td></tr>
+<tr><td>大門</td><td>87F後</td><td>60F後</td></tr>
+<tr><td>テリー</td><td>87F後</td><td>60F後</td></tr>
+<tr><td>アンディ</td><td>92F後</td><td>65F後</td></tr>
+<tr><td>ジョー</td><td>82F後</td><td>55F後</td></tr>
+<tr><td>キム</td><td>83F後</td><td>56F後</td></tr>
+<tr><td>チャン</td><td>88F後</td><td>61F後</td></tr>
+<tr><td>チョイ</td><td>88F後</td><td>61F後</td></tr>
+<tr><td>アテナ</td><td>77F後</td><td>50F後</td></tr>
+<tr><td>ケンスウ</td><td>87F後</td><td>60F後</td></tr>
+<tr><td>チン</td><td>91F後</td><td>64F後</td></tr>
+<tr><td>レオナ</td><td>90F後</td><td>63F後</td></tr>
+<tr><td>ラルフ</td><td>75F後</td><td>48F後</td></tr>
+<tr><td>クラーク</td><td>87F後</td><td>60F後</td></tr>
+<tr><td>リョウ</td><td>83F後</td><td>56F後</td></tr>
+<tr><td>ロバート</td><td>82F後</td><td>55F後</td></tr>
+<tr><td>タクマ</td><td>85F後</td><td>58F後</td></tr>
+<tr><td>舞</td><td>83F後</td><td>56F後</td></tr>
+<tr><td>ユリ</td><td>75F後</td><td>48F後</td></tr>
+<tr><td>メイリー</td><td>87F後</td><td>60F後</td></tr>
+<tr><td>庵</td><td>90F後</td><td>63F後</td></tr>
+<tr><td>マチュア</td><td>83F後</td><td>56F後</td></tr>
+<tr><td>バイス</td><td>88F後</td><td>61F後</td></tr>
+<tr><td>山崎</td><td>81F後</td><td>54F後</td></tr>
+<tr><td>マリー</td><td>83F後</td><td>56F後</td></tr>
+<tr><td>ビリー</td><td>93F後</td><td>66F後</td></tr>
+<tr><td>社</td><td>86F後</td><td>59F後</td></tr>
+<tr><td>シェルミー</td><td>93F後</td><td>66F後</td></tr>
+<tr><td>クリス</td><td>91F後</td><td>64F後</td></tr>
+<tr><td>K'</td><td>85F後</td><td>58F後</td></tr>
+<tr><td>マキシマ</td><td>98F後</td><td>71F後</td></tr>
+<tr><td>ウィップ</td><td>79F後</td><td>52F後</td></tr>
+<tr><td>ヴァネッサ</td><td>87F後</td><td>60F後</td></tr>
+<tr><td>セス</td><td>88F後</td><td>61F後</td></tr>
+<tr><td>ラモン</td><td>94F後</td><td>67F後</td></tr>
+<tr><td>クーラ</td><td>81F後</td><td>54F後</td></tr>
+<tr><td>K9999</td><td>83F後</td><td>56F後</td></tr>
+<tr><td>アンヘル</td><td>82F後</td><td>55F後</td></tr>
+<tr><td>ルガール</td><td>83F後</td><td>56F後</td></tr>
+<tr><td>クローン京</td><td>88F後</td><td>61F後</td></tr>
+</tbody></table></div>
+</details>
+
+<h2>似ているが別の話</h2>
+<ul>
+<li><a href="/research/kof98/daimon-gccd-kakutei-jirai.html">KOF'98 大門：GCCD地上ヒット後の確定地雷震</a>：'98版です。'98はMAX発動中にGCCDを当てると相手の起き上がりが変わり、待ちが変わります。</li>
+<li><a href="/02goro-kakuteizirai.html">確定地雷震レシピ（2002）</a>：投げや天地返しなどから始めるキャラ別レシピです。</li>
+</ul>
+
+<h2>気になること</h2>
+<ul>
+<li>弱地雷震のレシピがまだないキャラは28人です：8F（アテナ）、10F（ウィップ）、12F（山崎・クーラ）、13F（ジョー・ロバート・アンヘル）、14F（キム・リョウ・舞・マチュア・マリー・K9999・ルガール）、17F（社）、18F（大門・テリー・ケンスウ・クラーク・メイリー・ヴァネッサ）、21F（レオナ・庵）、22F（チン・クリス）、23F（アンディ）、25F（紅丸・ラモン）。山崎・クーラと、待ち18Fの6人は、MAX発動中で体力が少なければMAX2で狙えます。</li>
+<li>GCCDが空中の相手に当たった場合と、受け身を取られた場合は、まだ調べていません。</li>
+</ul>
+
+<details class="more src"><summary>出典・確認範囲</summary>
+<ul>
+<li>2026年12月3日、モトアキからの依頼「2002の大門のガードキャンセル吹っ飛ばし攻撃に受け身を取られなかった場合の確定地雷震」を受けて確認しました。</li>
+<li>確認範囲：全41キャラ。相手のしゃがみB（シェルミー・マキシマ・ヴァネッサは立ちA）をガードしてGCCD、大門は1P側、相手はしゃがみを入れっぱなし。待ちは全キャラで通常時・MAX発動中とも前後3Fで当たらないことを確かめています。レシピは表の行動ごとに、該当するキャラ（バックステップはビリー・シェルミー、MAX2は山崎・クーラ・テリー・クラークなど）で入力の幅を確かめました。</li>
+</ul></details>
+<p><a href="/research/kof2002/index.html">← KOF2002研究アーカイブへ戻る</a></p>
+</div></main>
+<footer class="footer"><div class="wrap"><a href="/">Come sono bravo?</a>｜作成：MOT</div></footer>
+</body></html>
