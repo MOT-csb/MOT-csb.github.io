@@ -135,7 +135,11 @@
       "frame/ralf.html"
      ],
      "research": [
-      "ralf-original-frame-data-2011.html"
+      "ralf-original-frame-data-2011.html",
+      [
+       "mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
+      ]
      ]
     },
     {
@@ -159,7 +163,11 @@
      "name": "アテナ",
      "frame": [],
      "research": [
-      "athena-2011-frame-teleport.html"
+      "athena-2011-frame-teleport.html",
+      [
+       "mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
+      ]
      ]
     },
     {
@@ -279,7 +287,11 @@
      "research": [
       "geese-jc-max-loop.html",
       "geese-kasumi-parry.html",
-      "geese-neutral-counterplay.html"
+      "geese-neutral-counterplay.html",
+      [
+       "mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
+      ]
      ]
     },
     {
