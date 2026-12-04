@@ -95,7 +95,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 </section>
 <section class="section" id="dtai"><h2>デスタワーAI</h2>
 <p>「AIに組ませる」を押すとあなたの盤面を、CPUの強さで「デスタワーAI」を選ぶとCPU側を、デスタワーで組むAIが操作します。2〜3連鎖で致死量（既定は4200点＝おじゃま60個）を送れる形を作り、届いたら撃ちます。</p>
-<p>とこぷよで配ぷよ1〜100を組ませると、100局すべてで致死を撃ち、撃った手は平均17.2手、2連鎖で撃ったのは68局でした（2026年12月時点）。</p>
+<p>とこぷよで配ぷよ1〜100を組ませると、100局すべてで致死を撃ち、撃った手は平均17.1手、2連鎖で撃ったのは67局でした（2026年12月時点）。</p>
 <details class="more"><summary>組み方の決め方</summary>
 <ul>
 <li>起爆部分は、3列目2段目・4列目1〜2段目の逆L字で、発火点は2列目2段目です。起爆で3列目は1段、4列目は2段落ちるので、落ちたあとの盤面で2連鎖目に何色まとめて消えるかを見て置き場所を選びます。</li>
@@ -104,6 +104,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <li>2列目は発火点として空けておき、右端に同じ色を縦3つ重ねない、右2列の下2段を2色平行にしない、致死量を超えたらちぎらない、など<a href="/puyo/death-tower/">デスタワー攻略</a>の原則を点数にしています。</li>
 <li>1列目は致死量に届くまでは使わず、届いたあとは起爆色が来るまでの捨て場にします。捨てたぷよが次の組ぷよで間違って消えないように置きます（<a href="/puyo/death-tower/discard-before-ignition/">起爆部分の前にゴミぷよを捨てる</a>）。</li>
 <li>組んでいる間は、2連鎖目までで送れる量だけを数えます。3連鎖目で稼ぐ分は当てにせず、3連鎖で撃つのは2連鎖では届かない最後の場面だけです。4連鎖以上の道は追いません。</li>
+<li>4列目と5列目でつながる同じ色は、3列目にも置いて、起爆で落ちたあとに3〜5列目で横に大きくつながる形を高く見ます（<a href="/puyo/death-tower/hasami-tasuki/">はさみうち</a>）。</li>
 </ul></details>
 <details class="more"><summary>まだできないこと</summary>
 <ul>
@@ -428,7 +429,7 @@ const DEFAULT = {
   target: 4200,          // [サイト] 10段4200点を致死の目安に（11段4620・12段5040も選べる）
   useNextNext: false,    // true なら pairs の3つ目以降も使う。アプリは、相手の組ぷよ・NEXT欄に見えている分（疑似ネクネクぷよ）だけを渡す [サイト: /next-judgment/・/basics-2009/]
   useBook: true,         // [サイト] 序盤は初手2組の配色別の置き方の図に従う
-  explore: 0, exploreNoise: 100,   // 試行錯誤用（0で使わない）
+  explore: 0, uke: 0, ukeMode: 'low', ukeMargin: 30, exploreNoise: 100,   // 試行錯誤用（0で使わない）
   fire3Min: 0,          // [本人 12/3] 3連鎖で撃つのは2連鎖目までで この個数以上送れるときだけ（0で制限なし）
   maxFireChain: 3,       // [サイト] 基本は致死2連鎖、サブは3連鎖への移行。[工夫] 4連鎖以上は狙わない
   fireCap: 1.25,
@@ -438,7 +439,7 @@ const DEFAULT = {
   samples: 8, depth: 4, beam: 6, prune: 8,   // [工夫] 見えない組ぷよを仮に引いて先読みする量
   w: { ign: 60, base: 12, fire: 120, colors: 25, link2: 1.5, link3: 5, dead: 9, deadCol3: 12, col3over: 25,
        col2: 80, right3: 25, parallel: 18, tate2: 2.5, height: 6, step: 1.5, chigiri: 3, chigiriTenpai: 30, longChain: 0.5, multi: 0, ch3: 1000,
-       d45good: 0, d45bad: 0, same2: 0, same1: 0, same34: 0, d56: 0, split: 0, shape: 0, col1: 15, discard: 40, col1Wait: 1, h3top: 150, sat: 0, sat5: 0, satV: 1, lostColor: 0, shelf3: 0, plan: 0, planMargin: 3, join4: 0, join5: 0, c21: 60, c21n: 0, hi5: 0, rest3: 0, waste: 0, h56: 0, c3h: 0, c34: 0 },
+       d45good: 0, d45bad: 0, same2: 0, same1: 0, same34: 0, d56: 0, split: 0, shape: 0, col1: 15, discard: 40, col1Wait: 1, h3top: 150, sat: 0, sat5: 0, satV: 1, lostColor: 0, shelf3: 0, plan: 0, planMargin: 3, join4: 0, join5: 0, c21: 60, c21n: 0, hi5: 0, rest3: 0, waste: 0, h56: 0, c3h: 0, c34: 0, low3: 0, span3: 3, unused: 0 },
   // ch3 [サイト] 基本は致死2連鎖、3連鎖はサブ（/transition-decision/ 2連鎖：3連鎖：4連鎖＝8:1:1）。先読みで見つけた致死の道は、3連鎖なら2連鎖より少し低く見る。値は [工夫]。12/3、1列目(col1)・色数(colors 25)と組み合わせた150を既定にした（61〜150で手数そのまま、2連鎖26→44局）
   // multi [工夫] 何色で致死を撃てるかの加点（試したが効果がなかったので0）
 };
@@ -498,6 +499,10 @@ function makeAI(opts) {
         add('link', w.link2 * l2 + w.link3 * l3);            // [工夫]
         // [本人 12/3「6列目を使って連結を稼ぐ」「5列目の使い方が変」] 3〜6列目で、上にぷよが乗って埋もれたのに2連鎖目までで消えないぷよを減点
         if (w.waste) { const pp = popUpTo2(trig); let nw = 0; for (let k = W; k < N - W; k++) { const x = k % W; if (x < 2) continue; const c = trig[k]; if (!c || c === GARB || c === DUMMY || pp[k]) continue; if (trig[k - W]) nw++; } add('waste', -w.waste * nw); }
+        // [本人 12/4] 2連鎖で使わないぷよは、同じ色が1個ならまだよいが、3個ぐらい使わないとすごく損。3〜6列目で上にぷよが乗って埋もれ、
+        //   2連鎖目までで消えないぷよを色ごとに数え、2個目からは個数が増えるほど大きく減点（(個数−1)の2乗）
+        if (w.unused) { const pp = popUpTo2(trig); const cnt = {}; for (let k = W; k < N - W; k++) { const x = k % W; if (x < 2) continue; const c = trig[k]; if (!c || c === GARB || c === DUMMY || pp[k] || !trig[k - W]) continue; cnt[c] = (cnt[c] || 0) + 1; }
+          let pen = 0; for (const c in cnt) if (cnt[c] >= 2) pen += (cnt[c] - 1) * (cnt[c] - 1); add('unused', -w.unused * pen); }
         // [本人 12/3] 2列目1段目に、連鎖で消えないぷよを置くと連結が伸びない（最初から企画倒れ）
         if (w.c21) { const k21 = at(1, 1, ib), c21 = trig[k21]; if (c21 && c21 !== DUMMY && c21 !== GARB && !popsIn(trig, k21)) add('c21', -w.c21); }
         // [本人 12/3] 2連鎖目は、起爆で落ちてきたかたまりと動かないかたまりがくっついて消える。片方が1個だと、もう片方は3個までしか持てない
@@ -603,6 +608,13 @@ function makeAI(opts) {
     if (hs[4] - hs[5] > 1) add('dan56', -w.d56 * (hs[4] - hs[5] - 1));
     // [本人 12/3] 5列目と6列目は起爆で落ちないので評価は似ていて、同じくらいの高さがよい。6列目は低くなりがちなので合わせて高くできると安定する（6列目だけ高くても意味はない）
     if (w.h56) add('h56', -w.h56 * Math.abs(hs[4] - hs[5]));
+    // [本人 12/4] 4・5列目が高く3列目だけ低い形は放っておかず、近い高さにする。起爆で3列目は1段・4列目は2段落ちるので、落ちた後の高さで比べ、
+    //   3列目が4・5列目の低い方より2段以上低い分を減点（low3）
+    if (w.low3) { const p3 = hs[2] - 1, p4 = hs[3] - 2, p5 = hs[4]; const d = Math.min(p4, p5) - p3; if (hs[3] >= 3 && d >= 2) add('low3', -w.low3 * (d - 1)); }
+    // [本人 12/4] 4列目と5列目でつながる同じ色を3列目にも置くと連結数がかなり増える（はさみの形）。起爆後に落ちた盤面で、3・4・5列目にまたがるかたまりを加点（span3、個数あたり）
+    if (w.span3) { const g = f.slice(); for (const k of T_IGN) g[k] = 0; fall(g); let n = 0;
+      for (const grp of groups(g, 3)) { const c = g[grp[0]]; if (c === GARB || c === DUMMY) continue; const xs = new Set(grp.map(k => k % W)); if (xs.has(2) && xs.has(3) && xs.has(4)) n += grp.length; }
+      add('span3', w.span3 * n); }
     // [試行錯誤 12/3] 2連鎖で届いた組み方は、分かれた手で3列目でなく4〜6列目に置いていることが多い（元14回→4回）
     if (w.c3h) add('c3h', -w.c3h * hs[2]);
     // [本人 12/4 分かれ目①] 3列目だけ高くなると、4列目に置ける色が限られて1色待ちになる。3列目が4列目より2段以上高い分を減点
@@ -687,6 +699,16 @@ function makeAI(opts) {
       let sum = 0;
       for (const fu of futures) sum += beamValue(m.g, fu);
       let v = sum / futures.length * 0.85 + m.here.v * 0.15;
+      // [本人 12/4「受けが広い置き方が優秀」] 次に来うる組ぷよ全通り（使う色の組み合わせ）それぞれで一番良い置き方を調べ、
+      //   困る組ぷよ（一番良い置き方でも評価が低い）が少ない手を高く見る。ukeMode 'low'：悪い方から3通りの平均、'count'：今より大きく下がらない組ぷよの割合
+      if (o.uke) { const vals = [];
+        for (let i = 0; i < useCols.length; i++) for (let j = i; j < useCols.length; j++) { const pr = [useCols[i], useCols[j]]; let b = -1e6;
+          for (const m2 of moves(m.g, pr)) { const r2 = simChain(m2.g, false); let e;
+            if (r2.ch >= 1) { const gar = Math.floor(r2.sc / RATE); e = (r2.ch >= 2 && r2.ch <= o.maxFireChain && gar >= need) ? m.here.v + 300 : evaluate(r2.after, useCols).v - 400; }
+            else e = evaluate(m2.g, useCols).v; if (e > b) b = e; }
+          vals.push({ b, wgt: i === j ? 1 : 2 }); }
+        if (o.ukeMode === 'count') { let ok = 0, tw = 0; for (const t of vals) { tw += t.wgt; if (t.b >= m.here.v - o.ukeMargin) ok += t.wgt; } v += o.uke * 100 * ok / tw; }
+        else { vals.sort((a, b) => a.b - b.b); const k = Math.min(3, vals.length); let s0 = 0; for (let i = 0; i < k; i++) s0 += vals[i].b; v += o.uke * (s0 / k - m.here.v); } }
       if (o.explore) { let z = (o.explore * 2654435761 + (ctx.moveNo || 0) * 40503 + m.x * 97 + m.r * 13) >>> 0; z ^= z << 13; z >>>= 0; z ^= z >>> 17; z ^= z << 5; z >>>= 0; v += o.exploreNoise * (z / 4294967296 - 0.5); }   // 試行錯誤用：同じ配ぷよで別の置き方を試す
       if (o.w.multi) v += o.w.multi * fireColors(m.g, useCols, need, o.maxFireChain);
       // [サイト] 致死量テンパイ後はちぎらない
