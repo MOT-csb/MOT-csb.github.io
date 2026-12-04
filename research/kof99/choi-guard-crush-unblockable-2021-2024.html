@@ -43,9 +43,48 @@
 </ul>
 <figure><img src="https://pbs.twimg.com/media/Ev_pRIJUUAcfTbN.png" alt="チョイの屈Cの判定" loading="lazy"><figcaption>チョイの屈Cの判定（<a href="https://x.com/mot_csb/status/1369069301198508033">2021/3/8</a>）</figcaption></figure>
 
-<h2>ガード不能JC</h2>
-<p>チョイのJCは低い打点で当てるとガード不能になります。低ジャンプと高ジャンプのどちらでもできるようです。2015年には、攻撃判定が下に伸びたのでガード不能になったのでは、と推測していました。</p>
+<h2 id="jc">ガード不能JC</h2>
+<p>チョイの斜めJCは、着地直前ぎりぎりの最低打点で当てるとガード不能になります。小ジャンプ（低いジャンプ）と通常ジャンプ（高いジャンプ）のどちらでもできます。猶予は1Fです。KOF'98のチョイの同じJCは、どの打点で当ててもガードされます。</p>
 <figure><img src="https://pbs.twimg.com/media/GRPLmx2akAA69ED.png" alt="チョイの小中ジャンプJCのガード不能" loading="lazy" style="max-width:48%"> <img src="https://pbs.twimg.com/media/GRPLoKbaIAATiNQ.png" alt="チョイの大ジャンプJCのガード不能" loading="lazy" style="max-width:48%"><figcaption>チョイのJCのガード不能（<a href="https://x.com/mot_csb/status/1807011782541611077">2024/6/29</a>）</figcaption></figure>
+<h3>原則：立ちガードは足元をガードできない</h3>
+<p>立ちガードの姿勢をとったキャラの食らい判定は、ガードできる部分（頭と胴）と、ガードできない部分（足元）に分かれています。足元は地面から32ドットの高さまでで、KOF'98・'99とも全キャラ同じ高さです。攻撃判定が足元にだけ触れて、頭と胴に触れなければ、レバーを後ろに入れていてもヒットします。</p>
+<table><thead><tr><th>項目</th><th>KOF'98</th><th>KOF'99</th></tr></thead><tbody>
+<tr><th scope="row">JCの3・4コマ目の、キャラに当たる攻撃判定（縦の範囲）</th><td>チョイの足元の36ドット上〜4ドット下</td><td>チョイの足元の20ドット上〜4ドット下</td></tr>
+<tr><th scope="row">攻撃判定の横幅</th><td>32ドット</td><td>32ドット</td></tr>
+<tr><th scope="row">立ちガードでガードできない足元の高さ</th><td>地面から32ドットまで</td><td>地面から32ドットまで</td></tr>
+<tr><th scope="row">ガード不能になる条件</th><td>なし（足元に届くときは必ず胴にも触れる）</td><td>チョイの足元の高さが12ドット以下のときに最初に当たる</td></tr>
+</tbody></table>
+<p class="legend">3コマ目は前方の斜め下、4コマ目は後ろ側の斜め下を切り裂くコマです。ドットは画面の1ドット。</p>
+<p>KOF'98とKOF'99で、攻撃判定の下端の位置は同じです。KOF'99では上端が16ドット低くなり、判定が小さくなりました。2015年には「攻撃判定が下に伸びたのかな」と推測していましたが、実際は下に伸びたのではなく、上側が削られて足元だけを狙える形になっています。</p>
+
+<h3>仕組み</h3>
+<ol class="flow">
+<li>攻撃が当たったかどうかは、攻撃側の攻撃判定と相手の食らい判定が重なるかで調べます。相手の食らい判定は頭・胴・足元の順に調べ、最初に重なった部分で結果が決まります。</li>
+<li>重なったのが頭か胴ならガード、足元だけならヒットです。</li>
+<li>KOF'98のJCの攻撃判定は足元の36ドット上まであるので、ガードできない足元（地面から32ドットまで）に触れるときは、必ずガードできる胴にも触れています。そのためガードになります。</li>
+<li>KOF'99のJCの攻撃判定は足元の20ドット上までです。チョイの足元が地面から12ドット以下の高さにあると、攻撃判定の上端が32ドットに届かず、相手の足元だけに触れます。そのためヒットします。</li>
+</ol>
+<p>補足：KOF'99のJCの3・4コマ目には、もう1枚大きい攻撃判定（チョイの足元の44ドット上〜4ドット下）があります。ただしこの判定はキャラへの当たりには使われないので、ガードかヒットかには関係しません。</p>
+
+<h3>打点と猶予</h3>
+<p>チョイは着地直前に1Fで約10ドット下がるので、足元が12ドット以下になるのは着地直前の1Fだけです。</p>
+<table><thead><tr><th>ジャンプ</th><th>着地前3Fの足元の高さ</th><th>ガード不能になる高さ</th></tr></thead><tbody>
+<tr><th scope="row">小ジャンプ</th><td class="num">24→15→5→着地</td><td>5ドット</td></tr>
+<tr><th scope="row">通常ジャンプ</th><td class="num">27→14→1→着地</td><td>1ドット</td></tr>
+</tbody></table>
+<p>JCの3コマ目は、JCが出てから9F目に出ます。この3コマ目が着地直前の1Fちょうどに出るようにJCを出すと、ガード不能になります。言いかえると、3コマ目がぎりぎり出る、いちばん遅いタイミングのJCです。</p>
+<ul>
+<li>1F早いと、3コマ目が15ドット（通常ジャンプは14ドット）の高さで当たり、ガードされます。</li>
+<li>1F遅いと、3コマ目が出る前に着地して空振りします。</li>
+</ul>
+<p>リョウ相手に、正面からの小ジャンプ（ジャンプ前の間合い10〜58ドット）と通常ジャンプ（44〜68ドット）で確かめました。どの間合いでも、成立するのはこの1Fだけです。ほかの16キャラでも成立を確かめています。足元の高さの条件は全キャラ同じです。</p>
+<p>補足：KOF'94・'95のチョイのJC3段目と同じく猶予はほぼありませんが、KOF'99は正面から狙えて、小ジャンプ・通常ジャンプのどちらでもできるのが違いです。</p>
+
+<h3>似ているが別の話</h3>
+<ul>
+<li><a href="/research/kof94/choi-jc-unblockable-2011-2024.html">KOF'94のチョイの斜めJC3段目</a>・<a href="/research/kof95/low-hit-jump-unblockable-2012-2024.html">KOF'95の低い打点のジャンプ攻撃</a>：同じく立ちガードの足元を狙うガード不能です。こちらはほぼめくり専用で、猶予はありません。</li>
+<li><a href="/research/kof99/whip-unblockable-jump-gccd-2003-2024.html">KOF'99のウィップの斜めJC</a>：同じ種類のガード不能で、猶予は3Fくらいあるとされています。</li>
+</ul>
 
 <h2>技の性能</h2>
 <table><thead><tr><th>技</th><th>性能・使い方</th></tr></thead><tbody>
@@ -70,7 +109,6 @@
 
 <h2>気になること</h2>
 <ul>
-<li>チョイのJCをガード不能にできる高さと猶予フレーム（2012年に「猶予フレーム調べてみたい」）。KOF'94・'95のチョイのJCの3枚目も最低打点でガード不能になりますが、こちらは猶予なしでした。</li>
 <li>ジョンがチョイの6A→鳳凰脚を無効化できる具体的な方法。</li>
 <li>STクラークの空中ヒット（相打ち）の後、チョイの超竜巻で追い打ちできるか（ジャンプ攻撃以外の追い打ち候補）。</li>
 </ul>
@@ -78,7 +116,7 @@
 <h2>出典</h2>
 <ul class="src">
 <li>6A・鳳凰脚：<a href="https://x.com/mot_csb/status/1369920842650460160">6A（ガークラ）から（2021/3/11）</a> ／ <a href="https://x.com/mot_csb/status/1369921812407087105">中央ではカスヒット（3/11）</a> ／ <a href="https://x.com/mot_csb/status/1391792947524292611">チョイ対策（2021/5/10）</a> ／ <a href="https://x.com/mot_csb/status/1391793726117146624">対策の方針（5/10）</a> ／ <a href="https://x.com/mot_csb/status/1369069301198508033">屈Cの判定（3/8）</a> ／ <a href="https://x.com/mot_csb/status/1369072032818728961">屈C→飛翔空裂斬（3/8）</a> ／ <a href="https://x.com/mot_csb/status/1369072878696550402">キングの立CD（3/8）</a> ／ <a href="https://x.com/mot_csb/status/1369073692207063049">ジョンの遠D・遠A（3/8）</a> ／ <a href="https://x.com/mot_csb/status/1653750794808598528">残り体力で性能が変化（2023/5/3）</a> ／ <a href="https://x.com/mot_csb/status/1391236738660519937">赤点滅時（2021/5/9）</a> ／ <a href="https://x.com/mot_csb/status/1391237054785224714">ムックの誤植（5/9）</a> ／ <a href="https://x.com/mot_csb/status/1804005885217509861">STクラーク（2024/6/21）</a> ／ <a href="https://x.com/mot_csb/status/1804006162964111801">ジョンは無効化できる</a></li>
-<li>JC：<a href="https://x.com/mot_csb/status/234512135735095297">2012/8/12</a> ／ <a href="https://x.com/mot_csb/status/658154566538559489">2015/10/25</a> ／ <a href="https://x.com/mot_csb/status/1807011782541611077">2024/6/29</a></li>
+<li>JC：<a href="https://x.com/mot_csb/status/234512135735095297">2012/8/12</a> ／ <a href="https://x.com/mot_csb/status/658154566538559489">2015/10/25</a> ／ <a href="https://x.com/mot_csb/status/1807011782541611077">2024/6/29</a> ／ KOF'98との攻撃判定の比較・打点と猶予（2026/12/4追記）</li>
 <li>技：<a href="https://x.com/mot_csb/status/1369070764498898944">飛翔空裂斬（2021/3/8）</a> ／ <a href="https://x.com/mot_csb/status/1367490175077658626">ウキー（3/4）</a> ／ <a href="https://x.com/mot_csb/status/1370188508673970178">弱鳳凰脚（3/12）</a> ／ <a href="https://x.com/mot_csb/status/1369922025024671746">低JD（3/11）</a> ／ <a href="https://x.com/mot_csb/status/1369921071781093381">真！超絶輪回転突刃（3/11）</a> ／ <a href="https://x.com/mot_csb/status/1395392862775222272">GCCD（5/20）</a> ／ <a href="https://x.com/mot_csb/status/1365294055014289409">STチョイ（2/26）</a> ／ <a href="https://x.com/mot_csb/status/1365295078961418244">16ヒットの流れ（2/26）</a> ／ <a href="https://x.com/mot_csb/status/1659839307904094209">STクラーク後の追い打ち（2023/5/20）</a> ／ <a href="https://x.com/mot_csb/status/1369241430015668224">taketoyo_ytkさんの投稿のリポスト（2021/3/9）</a></li>
 <li>関連：<a href="/research/kof99/maxima-quake-time-stop-2012-2024.html">マキシマ</a> ／ <a href="/kof-kininaru.html#kof99">気になること</a> ／ <a href="/research/kof99/index.html">KOF'99研究アーカイブ</a></li>
 <li>会話での補足：<a href="https://x.com/mot_csb/status/1368102419486281729">配信で気になった点（2021/3/6）</a> ／ <a href="https://x.com/mot_csb/status/1369076333821665286">カウンターモードとかわし移動攻撃（2021/3/9）</a></li>
