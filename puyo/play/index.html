@@ -95,7 +95,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 </section>
 <section class="section" id="dtai"><h2>デスタワーAI</h2>
 <p>「AIに組ませる」を押すとあなたの盤面を、CPUの強さで「デスタワーAI」を選ぶとCPU側を、デスタワーで組むAIが操作します。2〜3連鎖で致死量（既定は4200点＝おじゃま60個）を送れる形を作り、届いたら撃ちます。</p>
-<p>とこぷよで配ぷよ1〜100を組ませると、100局すべてで致死を撃ち、撃った手は平均17.0手、2連鎖で撃ったのは77局でした（2026年12月時点）。</p>
+<p>とこぷよで配ぷよ1〜100を組ませると、100局すべてで致死を撃ち、撃った手は平均17.0手、2連鎖で撃ったのは78局でした（2026年12月時点）。</p>
 <details class="more"><summary>組み方の決め方</summary>
 <ul>
 <li>起爆部分は、3列目2段目・4列目1〜2段目の逆L字で、発火点は2列目2段目です。起爆で3列目は1段、4列目は2段落ちるので、落ちたあとの盤面で2連鎖目に何色まとめて消えるかを見て置き場所を選びます。</li>
@@ -107,6 +107,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <li>4列目と5列目でつながる同じ色は、3列目にも置いて、起爆で落ちたあとに3〜5列目で横に大きくつながる形を高く見ます（<a href="/puyo/death-tower/hasami-tasuki/">はさみうち</a>）。</li>
 <li>3列目1段目と同じ色は、左の2列目1段目（ゾロなら1〜2列目に寝かせる）に伸ばしてよい形として扱います（<a href="/puyo/death-tower/sanshiki/">3式</a>の置き方のコツ）。</li>
 <li>1列目は、2連鎖目までに消えるぷよなら使ってよい場所として扱います。3列目1段目の色を1〜3列目の1段目につなげ、1列目2段目に起爆色、3段目に3列目1段目と同じ色を置く<a href="/puyo/death-tower/hanare/">離れ</a>の形も組みます。</li>
+<li>1列目に積んだいらないぷよが次の組ぷよで消せるときは、消して捨て場を空け直す手も、ふつうの手と同じく先読みして選びます。</li>
 </ul></details>
 <details class="more"><summary>まだできないこと</summary>
 <ul>
@@ -182,6 +183,12 @@ function moves(f, pair) {
 // ---- デスタワーの形
 // 起爆部分（逆L字）：3列目2段目・4列目1段目・4列目2段目。土台：3列目1段目。発火点：2列目2段目。
 const T_IGN = [idx(2, 2), idx(3, 1), idx(3, 2)], T_BASE = idx(2, 1), T_TRIG = idx(1, 2), T_COL2B = idx(1, 1);
+// [本人 12/4「タテ3タワーとして覚えて」・サイト /tate3-yoko3/] 起爆の型。L：逆L字（3列目2段目・4列目1〜2段目、発火点2列目2段目）。
+//   T3：タテ3タワー（4列目1〜3段目、発火点3列目2段目。3列目は土台の1段目だけにして空ける）。fc＝発火点の列（空けておく列）。
+const TPL_L = { name: 'L', ign: [[2, 2], [3, 1], [3, 2]], base: [2, 1], fc: 1, maxH: 1 };
+const TPL_T3 = { name: 'T3', ign: [[3, 1], [3, 2], [3, 3]], base: [2, 1], fc: 2, maxH: 2 };   // 起爆の高さを選べる：3列目が2段までなら、その上（3段目まで）が発火点
+let TPL = TPL_L;
+const tplIgn = () => TPL.ign.map(([x, r]) => idx(x, r));
 
 const RULES = [
   { id: 'ign', src: 'サイト', page: '/puyo/death-tower/（攻略の要点1）', text: '起爆部分（同じ色3個の逆L字：3列目2段目・4列目1〜2段目）をできるだけ早く作る。下に土台（別の色）。' },
@@ -211,10 +218,10 @@ const RULES = [
 const at = (x, r, b) => idx(x, r + b);
 function ignAt(f, c, b) {
   let n = 0, broken = 0;
-  for (const k of [at(2, 2, b), at(3, 1, b), at(3, 2, b)]) { if (f[k] === c) n++; else if (f[k]) broken++; }
-  const base = f[at(2, 1, b)];
+  for (const [x, r] of TPL.ign) { const k = at(x, r, b); if (f[k] === c) n++; else if (f[k]) broken++; }
+  const base = f[at(TPL.base[0], TPL.base[1], b)];
   const baseOk = base && base !== c && base !== GARB;
-  const baseBad = base === c;
+  let baseBad = base === c; if (TPL.maxH > 1) for (let r = 1; r <= TPL.maxH; r++) if (f[at(TPL.fc, r, b)] === c) baseBad = true;
   return { n, broken, baseOk, baseBad };
 }
 function ignitionInfo(f, useCols, lift) {
@@ -223,14 +230,14 @@ function ignitionInfo(f, useCols, lift) {
     if (b > 0) {   // 下がすべて埋まっていて、その中におじゃまがあるときだけ上げる
       let ok = true, garb = false;
       for (const x of [2, 3]) for (let r = 1; r <= b; r++) { const v = f[idx(x, r)]; if (!v) ok = false; if (v === GARB) garb = true; }
-      for (let r = 1; r <= b; r++) if (f[idx(1, r)] === GARB) garb = true;
-      const h2 = height(f, 1); if (h2 > b + 1) ok = false;
+      for (let r = 1; r <= b; r++) if (f[idx(TPL.fc, r)] === GARB) garb = true;
+      const h2 = height(f, TPL.fc); if (h2 > b + 1) ok = false;
       if (!ok || !garb) continue;
     }
     for (const c of useCols) {
       const a = ignAt(f, c, b);
       let total = 0; for (let i = W; i < N; i++) if (f[i] === c) total++;
-      const blocked = lift && height(f, 1) > 1 + b;   // 発火点がおじゃま等でふさがっている
+      const blocked = lift && height(f, TPL.fc) > 1 + b;   // 発火点がおじゃま等でふさがっている
       const s = a.broken || a.baseBad || blocked ? -1 : a.n * 10 + (a.baseOk ? 3 : 0) + total * 0.1 - b * 0.01;
       if (!best || s > best.s) best = { c, n: a.n, broken: a.broken, baseOk: a.baseOk, s, b };
     }
@@ -255,11 +262,11 @@ function popsIn(f0, k) { const f = f0.slice(); fall(f);
 /** いま起爆色1個を発火点に足したらどうなるか（仮想起爆） */
 function virtualFire(f, c, b) {
   b = b || 0;
-  const h2 = height(f, 1);
-  if (h2 > 1 + b) return null;                     // 発火点がふさがっている
+  const h2 = height(f, TPL.fc);
+  if (h2 > TPL.maxH + b) return null;                     // 発火点がふさがっている
   const g = f.slice();
-  if (h2 === b) g[at(1, 1, b)] = DUMMY;            // 下に何か1個（縦置きの下側）がある前提
-  g[at(1, 2, b)] = c;
+  if (h2 === b) g[at(TPL.fc, 1, b)] = DUMMY;            // 下に何か1個（縦置きの下側）がある前提
+  g[at(TPL.fc, Math.max(2, h2 - b + 1), b)] = c;
   return simChain(g, true);
 }
 /** 一般の「あと1〜2個で撃てる量」：各列の上に同じ色を1個／2個足して連鎖を計算した最大 */
@@ -282,7 +289,7 @@ function fireColors(f, useCols, need, maxCh) {
   return n;
 }
 // 空きマス（呼吸点）。2列目の2段目より上は発火点として空けておく場所なので数えない [サイト: 2列目は空ける]
-function libertiesOf(f, g) { const s = new Set(); let mid = 0; for (const k of g) for (const m of NB[k]) if (m >= W && !f[m] && !(m % W === 1 && m < T_COL2B)) { if (!s.has(m)) { s.add(m); if (m % W === 2 || m % W === 3) mid++; } } return { n: s.size, mid }; }
+function libertiesOf(f, g) { const s = new Set(); let mid = 0; for (const k of g) for (const m of NB[k]) if (m >= W && !f[m] && !(m % W === TPL.fc && m < idx(TPL.fc, 1))) { if (!s.has(m)) { s.add(m); if (m % W === 2 || m % W === 3) mid++; } } return { n: s.size, mid }; }
 
 // ---- 序盤の定石 [サイト]：/puyo/death-tower/two-pair-openings/ の盤面図（2010年12月・2011年6月の旧ブログ記事）
 // 各図：[配色（A・Bは登場した順の色。1手目 2手目 3手目）, 4手目に見えている色の条件, 置き終わった組ぷよの数, 盤面(78マス), 図の名前]
@@ -431,7 +438,7 @@ const DEFAULT = {
   target: 4200,          // [サイト] 10段4200点を致死の目安に（11段4620・12段5040も選べる）
   useNextNext: false,    // true なら pairs の3つ目以降も使う。アプリは、相手の組ぷよ・NEXT欄に見えている分（疑似ネクネクぷよ）だけを渡す [サイト: /next-judgment/・/basics-2009/]
   useBook: true,         // [サイト] 序盤は初手2組の配色別の置き方の図に従う
-  explore: 0, uke: 0, ukeMode: 'low', ukeMargin: 30, exploreNoise: 100,   // 試行錯誤用（0で使わない）
+  explore: 0, clear1Pen: 100, tate3: false, tate3Margin: 0, uke: 0, ukeMode: 'low', ukeMargin: 30, exploreNoise: 100,   // 試行錯誤用（0で使わない）
   fire3Min: 0,          // [本人 12/3] 3連鎖で撃つのは2連鎖目までで この個数以上送れるときだけ（0で制限なし）
   maxFireChain: 3,       // [サイト] 基本は致死2連鎖、サブは3連鎖への移行。[工夫] 4連鎖以上は狙わない
   fireCap: 1.25,
@@ -457,7 +464,9 @@ function makeAI(opts) {
   function mirrorBoard(f) { const g = new Uint8Array(N); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g[y * W + x] = f[y * W + W - 1 - x]; return g; }
   function evaluate(f, useCols, detail) {
     if (f[1 * W + 2]) return { v: -1e9, why: detail ? {} : null, tenpai: 0, ign: null };
-    const a = evalOne(f, useCols, detail);
+    let a = evalOne(f, useCols, detail);
+    // [本人 12/4] タテ3タワーの型でも評価し、良い方を採る（o.tate3、tate3Margin 以上良いときだけ）
+    if (o.tate3) { TPL = TPL_T3; let t; try { t = evalOne(f, useCols, detail); } finally { TPL = TPL_L; } if (t.v > a.v + o.tate3Margin) { t.tpl = 'T3'; a = t; } }
     if (!o.mirror) return a;
     const b = evalOne(mirrorBoard(f), useCols, detail);
     if (b.v > a.v + o.mirrorMargin) { b.mirrored = true; return b; }
@@ -472,7 +481,7 @@ function makeAI(opts) {
     if (ign.s < 0) add('ign', -w.ign * 2);
     else { add('ign', w.ign * ign.n * (ign.n === 3 ? 1.3 : 1)); if (ign.baseOk) add('base', w.base); }
     // [サイト] 2列目は空けておく（発火点）
-    const h2 = height(f, 1); if (h2 > 1 + ib) add('col2', -w.col2 * (h2 - 1 - ib) - 400);
+    const h2 = height(f, TPL.fc); if (h2 > TPL.maxH + ib) add('col2', -w.col2 * (h2 - TPL.maxH - ib) - 400);
     if (w.c21n && !(ign.n === 3 && ign.s >= 0)) { const c21 = f[at(1, 1, ib)];
       if (c21 && c21 !== GARB && c21 !== f[at(0, 1, ib)] && c21 !== f[at(2, 1, ib)] && c21 !== f[at(0, 2, ib)]) add('c21', -w.c21n); }
     // [本人 12/4] 3-1（土台）の色を2-1（左）に伸ばす形は基本的に優秀（3-1の色のゾロを1-1・2-1に横置きする等）。
@@ -483,7 +492,7 @@ function makeAI(opts) {
     if (ign.n === 3 && ign.s >= 0) {
       const r = virtualFire(f, ign.c, ib);
       if (r && r.ch >= 1) {
-        const trig = f.slice(); if (height(f, 1) === ib) trig[at(1, 1, ib)] = DUMMY; trig[at(1, 2, ib)] = ign.c;
+        const trig = f.slice(); if (height(f, TPL.fc) === ib) trig[at(TPL.fc, 1, ib)] = DUMMY; trig[at(TPL.fc, Math.max(2, height(f, TPL.fc) - ib + 1), ib)] = ign.c;
         let gar = Math.floor(r.sc / RATE); tenpai = gar;
         // [本人 12/3「3連鎖回収は基本的には悪手」] 3連鎖目以降で稼ぐ分は割り引いて評価する（w.rest3=1で割引なし）
         if (w.rest3 < 1 && r.ch >= 3) { const g2 = Math.floor((r.steps[0].points + r.steps[1].points) / RATE); gar = Math.floor(g2 + w.rest3 * (gar - g2)); }
@@ -512,7 +521,7 @@ function makeAI(opts) {
         if (w.unused) { const pp = popUpTo2(trig); const cnt = {}; for (let k = W; k < N - W; k++) { const x = k % W; if (x < 2) continue; const c = trig[k]; if (!c || c === GARB || c === DUMMY || pp[k] || !trig[k - W]) continue; cnt[c] = (cnt[c] || 0) + 1; }
           let pen = 0; for (const c in cnt) if (cnt[c] >= 2) pen += (cnt[c] - 1) * (cnt[c] - 1); add('unused', -w.unused * pen); }
         // [本人 12/3] 2列目1段目に、連鎖で消えないぷよを置くと連結が伸びない（最初から企画倒れ）
-        if (w.c21 && !ext) { const k21 = at(1, 1, ib), c21 = trig[k21]; if (c21 && c21 !== DUMMY && c21 !== GARB && !popsIn(trig, k21)) add('c21', -w.c21); }
+        if (w.c21 && !ext && TPL.fc === 1) { const k21 = at(1, 1, ib), c21 = trig[k21]; if (c21 && c21 !== DUMMY && c21 !== GARB && !popsIn(trig, k21)) add('c21', -w.c21); }
         // [本人 12/3] 2連鎖目は、起爆で落ちてきたかたまりと動かないかたまりがくっついて消える。片方が1個だと、もう片方は3個までしか持てない
         //   （4個になるとその場で消える）ので4連結が確定し、連結ボーナスが付かない。片方が2個ならもう片方3個で5連結になる。
         //   4連結にしかできない時は仕方ないが、選べるならなるべく4連結にしない（減点、join4）。両側2個以上でくっつく形は加点（join5）。
@@ -537,7 +546,7 @@ function makeAI(opts) {
         //   [工夫] 起爆後の盤面で、色ごとに一番伸ばせるかたまりの見込み個数（個数＋下が埋まっている隣の空き、真上2段まで、11で頭打ち）を出し、
         //   4色そろう見込みなら 色数ボーナス12＋各色の連結ボーナス、3色なら 6＋上位3色の連結ボーナス、の良い方を足す。
         if (w.plan) { const best = {}; for (const g of groups(b1, 1)) { const c = b1[g[0]]; if (c === DUMMY || c === GARB) continue;
-            const sp = new Set(); for (const k of g) for (const m of NB[k]) { if (m < W || b1[m] || m % W === 1) continue; const below = m + W; if (below >= N || b1[below]) sp.add(m); }
+            const sp = new Set(); for (const k of g) for (const m of NB[k]) { if (m < W || b1[m] || m % W === TPL.fc) continue; const below = m + W; if (below >= N || b1[below]) sp.add(m); }
             for (const k of g) { const up = k - W; if (up >= W && !b1[up] && sp.has(up)) { const up2 = up - W; if (up2 >= W && !b1[up2]) sp.add(up2); } }
             const pot = Math.min(11, g.length + sp.size); if (!best[c] || pot > best[c]) best[c] = pot; }
           const pots = Object.values(best).filter(p => p >= 4).sort((a, b) => b - a);
@@ -557,7 +566,7 @@ function makeAI(opts) {
             // satV 2 [工夫]: 置ける空きを順に足していく（足した空きの上・横も、支えがあれば次に置ける）。13段目と2列目、10段目より上は使わない。5個に届く分だけ数える
             if (w.satV === 2) { const has = new Set(g); const add2 = new Set(); let grew = true;
               while (grew && has.size < 5) { grew = false;
-                for (const k of [...has]) { for (const m of NB[k]) { if (has.has(m) || m < 3 * W || m % W === 1 || b1[m]) continue; const below = m + W; if (below < N && !b1[below] && !has.has(below)) continue; has.add(m); grew = true; if (has.size >= 5) break; } if (has.size >= 5) break; } }
+                for (const k of [...has]) { for (const m of NB[k]) { if (has.has(m) || m < 3 * W || m % W === TPL.fc || b1[m]) continue; const below = m + W; if (below < N && !b1[below] && !has.has(below)) continue; has.add(m); grew = true; if (has.size >= 5) break; } if (has.size >= 5) break; } }
               pot = has.size; }
             // [本人 12/3] 4連結は連結ボーナスがなく評価が低い。5連結（ボーナス2）の評価を高める（11連結は常に狙うものではない）
             sv += w.sat5 ? (g.length >= 2 && pot >= 5 ? 1 : 0) : Math.min(6, pot) - g.length; }
@@ -578,7 +587,7 @@ function makeAI(opts) {
     //   この落ちた後の盤面で同じ色のかたまりを評価すると、4〜5列目の2段差・3〜4列目の1段差（/memos-2010-extra/、X 2009〜2011）、
     //   スプリット（/split/）、蓋と伸ばし（/shelf-cap-extension/）がまとめて点数に表れる。起爆部分が揃う前から使う。
     if (w.shape) {
-      const g = f.slice(); for (const k of T_IGN) g[k] = 0; fall(g);
+      const g = f.slice(); for (const k of tplIgn()) g[k] = 0; fall(g);
       let sv = 0;
       for (const grp of groups(g, 1)) { const c = g[grp[0]]; if (c === GARB || c === DUMMY) continue; const n = grp.length;
         const lib = libertiesOf(g, grp).n;
@@ -587,7 +596,7 @@ function makeAI(opts) {
       add('shape', w.shape * sv);
     }
     // [工夫・本人の手順から] 1列目を使わない（12/3 配ぷよ34459の本人手順は1列目が最後まで空）
-    if (w.col1 && !(w.col1Wait && tenpai >= targetGar)) add('col1', -w.col1 * (height(f, 0) - Math.max(col1Used, ext && f[at(0, 1, ib)] === baseC ? 1 : 0)));   // col1Wait: 致死量に届いて起爆色を待つ間は1列目を捨て場にしてよい
+    if (w.col1 && TPL.fc === 1 && !(w.col1Wait && tenpai >= targetGar)) add('col1', -w.col1 * (height(f, 0) - Math.max(col1Used, ext && f[at(0, 1, ib)] === baseC ? 1 : 0)));   // col1Wait: 致死量に届いて起爆色を待つ間は1列目を捨て場にしてよい
     // [本人 12/3] 起爆色が来るまでの捨て方は「間違って消えるような捨て方はいけない」がほぼ全て。
     //   1列目（捨て場）を含む3個のかたまりで、まだ空きに面しているものは、次の組ぷよで消えてしまうので減点する。
     if (w.discard) { let n = 0; for (const g of groups(f, 3)) { const c = f[g[0]]; if (c === GARB || c === DUMMY || g.length >= 4) continue; if (ext && g.includes(at(2, 1, ib))) continue; if (g.some(k => k % W === 0) && libertiesOf(f, g).n > 0) n++; } add('discard', -w.discard * n); }
@@ -620,7 +629,7 @@ function makeAI(opts) {
     //   3列目が4・5列目の低い方より2段以上低い分を減点（low3）
     if (w.low3) { const p3 = hs[2] - 1, p4 = hs[3] - 2, p5 = hs[4]; const d = Math.min(p4, p5) - p3; if (hs[3] >= 3 && d >= 2) add('low3', -w.low3 * (d - 1)); }
     // [本人 12/4] 4列目と5列目でつながる同じ色を3列目にも置くと連結数がかなり増える（はさみの形）。起爆後に落ちた盤面で、3・4・5列目にまたがるかたまりを加点（span3、個数あたり）
-    if (w.span3) { const g = f.slice(); for (const k of T_IGN) g[k] = 0; fall(g); let n = 0;
+    if (w.span3) { const g = f.slice(); for (const k of tplIgn()) g[k] = 0; fall(g); let n = 0;
       for (const grp of groups(g, 3)) { const c = g[grp[0]]; if (c === GARB || c === DUMMY) continue; const xs = new Set(grp.map(k => k % W)); if (xs.has(2) && xs.has(3) && xs.has(4)) n += grp.length; }
       add('span3', w.span3 * n); }
     // [試行錯誤 12/3] 2連鎖で届いた組み方は、分かれた手で3列目でなく4〜6列目に置いていることが多い（元14回→4回）
@@ -681,6 +690,9 @@ function makeAI(opts) {
         if (r.ch >= 2 && (r.ch <= o.maxFireChain || danger) && gar >= need && ok3) { consider(m, 1e7 + gar - (m.chigiri ? 0.5 : 0) - (r.ch >= 4 ? 50 : 0), { fire: true, lethal: true, gar, ch: r.ch, steps: r.steps }); continue; }   // [サイト] 致死なら迷わず発火
         if (danger && (gar >= 6 || r.ch >= 2)) { consider(m, 5e6 + gar, { fire: true, lethal: false, gar, ch: r.ch, emergency: true, steps: r.steps }); continue; }       // [サイト] 危ないなら完成前でも撃つ
         // 致死でない暴発は、撃った後の盤面で評価して大きく減点
+        // [本人 12/4 配ぷよ54072「一回消してしまうことになったけど判断はいいはず」] 1列目だけで消える1連鎖（1列目に積んだいらないぷよを消して捨て場を空け直す）は、大きな減点にしない（o.clear1Pen）
+        //   消した後の盤面を、ふつうの手と同じく先読みにかける
+        if (o.clear1Pen < 400 && r.ch === 1) { const gs = groups(m.g, 4).filter(g => m.g[g[0]] !== DUMMY); if (gs.length && gs.every(g => g.every(k => k % W === 0))) { pool.push(Object.assign({}, m, { g: r.after, clear1: true })); continue; } }
         const e = evaluate(r.after, useCols); consider(m, e.v - 400 + gar, { fire: true, lethal: false, gar, ch: r.ch, steps: r.steps });
         continue;
       }
@@ -721,6 +733,7 @@ function makeAI(opts) {
       if (o.w.multi) v += o.w.multi * fireColors(m.g, useCols, need, o.maxFireChain);
       // [サイト] 致死量テンパイ後はちぎらない
       if (m.chigiri) v -= (m.here.tenpai >= need ? o.w.chigiriTenpai : o.w.chigiri);
+      if (m.clear1) v -= o.clear1Pen;
       consider(m, v, { fire: false, tenpai: m.here.tenpai, book: m.book || null });
     }
     function beamValue(f0, fu) {
