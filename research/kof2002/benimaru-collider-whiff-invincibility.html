@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOF2002 紅丸：紅丸コレダー空振り中の無敵｜Come sono bravo?</title><link rel="stylesheet" href="/assets/research.css">
+<style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.6em;vertical-align:top}.article th{background:var(--soft,#eff3f0)}.note{background:var(--soft,#eff3f0);padding:12px 16px;border-left:4px solid var(--accent,#416958)}.scroll{overflow-x:auto}.src{font-size:.9em}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h3{font-size:1.05em}.ok{color:#2a6b3a;font-weight:700}.ng{color:#a33;font-weight:700}</style></head>
+<body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/#works">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof02-top.html">KOF2002</a> / <a href="/research/kof2002/index.html">研究アーカイブ</a> / <b>紅丸：紅丸コレダー空振り中の無敵</b></div></div>
+<main class="main"><div class="wrap article"><!-- chara-nav:start --><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof02-top.html#c-benimaru">KOF2002 キャラ選択</a><span>›</span><b>紅丸</b></p><p class="cn-links"><a href="/research/kof2002/frame/benimaru.html">フレームデータ</a></p><details open><summary>攻略・研究ページ 7件</summary><ul><li><a href="/research/kof2002/x-frame-notes-2016-2024.html#c-benimaru">強クロウバイツ受け身後の反撃の訂正（2024年）</a></li><li><a href="/02benimaru-rennzokuwaza.htm">連続技</a></li><li><a href="/02benimaru-seinouhyouka.htm">性能評価</a></li><li><a href="/02benimaru-crush.htm">クラッシュ攻略</a></li><li><a href="/research/kof2002/benimaru-2005-2009.html">紅丸の立ち回りと入力のコツ、対紅丸：居合い蹴り～反動三段蹴り・幻影ハリケーン・GCCD無効化（2005～2009年）</a></li><li><b>紅丸コレダー空振り中の無敵</b></li><li><a href="/02benimaru-kakuwaza-koutyokusa.html">旧サイトの表（2008年）</a></li></ul></details></nav><!-- chara-nav:end --><h1>紅丸：紅丸コレダー空振り中の無敵</h1>
+
+<p class="lead">KOF2002（無印）の紅丸コレダーを空振りすると、空振り動作の<strong>12～20F目（9F間）は打撃も飛び道具も当たりません</strong>。ところが<strong>投げ無敵はまったくなく</strong>、この9F間を含めて空振り動作のどこでも通常投げ・コマンド投げで投げられます。</p>
+
+<h2>原則：空振り動作30Fの無敵の内訳</h2>
+<p>紅丸コレダー（近距離で632146+A／C）は、投げ間合いに相手がいなければ空振りの動作に移ります。空振りの動作はA・Cとも同じで、全体30Fです。フレームは空振り動作の1フレーム目を1Fとして数えています。</p>
+<div class="scroll"><table><thead><tr><th>空振り動作</th><th>打撃</th><th>飛び道具</th><th>通常投げ・コマンド投げ</th></tr></thead><tbody>
+<tr><td>1～11F</td><td>当たる（<b>カウンター</b>になる）</td><td>当たる（<b>カウンター</b>になる）</td><td>投げられる</td></tr>
+<tr><td>12～20F</td><td class="ok">無敵</td><td class="ok">無敵</td><td class="ng">投げられる</td></tr>
+<tr><td>21～30F</td><td>当たる（カウンターにならない）</td><td>当たる（カウンターにならない）</td><td>投げられる</td></tr>
+</tbody></table></div>
+<p><b>打撃無敵と投げ無敵が別々の理由：</b>KOF2002では、打撃や飛び道具が当たるかどうかは「攻撃判定」と「食らい判定」の重なりで決まりますが、投げが成立するかどうかは食らい判定を見ません。そのため「食らい判定はないのに投げられる」状態が作れます。紅丸コレダーの空振りの12～20Fがまさにこの状態です。</p>
+
+<h2>仕組み</h2>
+<ol class="flow">
+<li>技を出した最初に相手が投げ間合いにいればつかみ、いなければ空振りの動作に入ります。空振りの動作に入ったあとで相手が近づいても、つかみには移りません。</li>
+<li>空振り動作の1～11Fは、紅丸の頭と胴に食らい判定があります。この食らい判定は「当たるとカウンターになる種類」なので、打撃・飛び道具のどちらでもカウンターヒットになります。8F目からは頭の食らい判定の位置が変わります。</li>
+<li>12～20Fの9F間は、食らい判定がひとつもありません。打撃も飛び道具も重なる相手がいないので、空振りします。</li>
+<li>21F目に食らい判定が戻ります。ここからは普通の種類の食らい判定なので、当たってもカウンターになりません。</li>
+<li>投げは別の判断で、投げる側と投げられる側の体の位置どうしの重なりと、技の動作のコマごとに付いている「投げ無敵の設定」だけを見ます。紅丸コレダーの空振り動作は、30F全部が「投げられる」設定です。そのため、打撃・飛び道具が当たらない12～20Fでも、通常投げ・コマンド投げとも成立します。</li>
+</ol>
+<p>コマごとの投げ無敵の設定については<a href="./knockback-normal-throw-2026.html">ノックバックと通常投げの関係</a>で説明しています（同じ設定が、通常投げだけ無効・すべての投げが無効などを区別しています）。</p>
+
+<h2>確認した例</h2>
+<ul>
+<li><b>打撃（京の遠D）</b>：攻撃判定が出ている間がちょうど12～20Fに重なると、紅丸に当たらず空振りします。攻撃判定が21F目まで残っていれば、21F目に当たります（カウンターにならない）。11F目に当たった場合はカウンターヒットになります。</li>
+<li><b>飛び道具（リョウの虎煌拳）</b>：11F目に当たるとカウンターヒット。12～20Fに紅丸と重なった弾は当たらず、21F目以降に重なっている弾は21F目に当たります。</li>
+<li><b>投げ（京の通常投げ）</b>：空振り動作の3F目から30F目まで、どのフレームで投げても成立します（12～20Fも含む）。1～2F目は、投げる側の入力の都合で重ねられませんでした。動作のコマの設定では1F目から投げられる状態です。</li>
+</ul>
+
+<h2>似ているが別の話</h2>
+<ul>
+<li><b>幻影ハリケーンの出始め</b>：同じ紅丸の幻影ハリケーンは、出始めに全身無敵があり、2002では珍しく投げに対する無敵も付いています。紅丸コレダーの空振りとは逆に、投げも抜けられる無敵です。→ <a href="./benimaru-2005-2009.html">紅丸の立ち回りと入力のコツ</a>（疑似端と端からの脱出）</li>
+<li><b>ノックバックのない攻撃と通常投げ</b>：技のコマに「通常投げだけ無効」の設定が付いていて、リバーサルの通常投げが通常技に化ける話です。紅丸コレダーの空振りはこの逆で、打撃は当たらないのに投げ無敵の設定がない例です。→ <a href="./knockback-normal-throw-2026.html">ノックバックと通常投げの関係</a></li>
+<li><b>超必殺技の発生と無敵</b>：雷光拳・幻影ハリケーンなど紅丸の超必殺技の無敵は<a href="./super-startup-invincibility.html">超必殺技の発生と無敵</a>にあります。</li>
+</ul>
+
+<h2>気になること</h2>
+<ul>
+<li>ほかのキャラクターのコマンド投げの空振りにも、同じように「食らい判定がないのに投げられる」区間があるかは、まだ比べていません。</li>
+<li>KOF2002UMで同じかどうかは未確認です。</li>
+</ul>
+
+<p><a href="/research/kof2002/index.html">KOF2002研究アーカイブへ戻る</a> ／ <a href="/research/kof2002/frame/benimaru.html">紅丸の技データ</a> ／ <a href="/kof02-top.html">KOF2002作品トップ</a></p>
+</div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
