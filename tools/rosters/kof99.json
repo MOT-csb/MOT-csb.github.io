@@ -15,6 +15,9 @@
        "research/kof99/leona-frame-combos-oki-2021-2024.html",
        "ハートアタックのフレームと連続技（2021～2024年）"
       ]
+     ],
+     "research": [
+      "research/kof99/mid-move-invincibility.html"
      ]
     },
     {
@@ -48,7 +51,8 @@
       [
        "99jhun-data.htm",
        "旧サイトのページ"
-      ]
+      ],
+      "research/kof99/mid-move-invincibility.html"
      ]
     }
    ]
@@ -60,7 +64,8 @@
      "id": "kdash",
      "name": "K'",
      "research": [
-      "research/kof99/kdash-ain-trigger-crow-bites-2021-2023.html"
+      "research/kof99/kdash-ain-trigger-crow-bites-2021-2023.html",
+      "research/kof99/mid-move-invincibility.html"
      ]
     },
     {
@@ -117,14 +122,16 @@
      "name": "リョウ",
      "research": [
       "research/kof99/other-characters-notes-2021-2024.html#ryo",
-      "research/kof99/armor-mode-evasion-loop-2024.html"
+      "research/kof99/armor-mode-evasion-loop-2024.html",
+      "research/kof99/mid-move-invincibility.html"
      ]
     },
     {
      "id": "robert",
      "name": "ロバート",
      "research": [
-      "research/kof99/robert-crouching-matchups-combos-2021.html"
+      "research/kof99/robert-crouching-matchups-combos-2021.html",
+      "research/kof99/mid-move-invincibility.html"
      ]
     },
     {
@@ -148,7 +155,8 @@
      "research": [
       "research/kof99/other-characters-notes-2021-2024.html#clark",
       "research/kof99/striker-clark-gauge-management-2024.html",
-      "research/kof99/striker-clark-unblockable-2024.html"
+      "research/kof99/striker-clark-unblockable-2024.html",
+      "research/kof99/mid-move-invincibility.html"
      ]
     },
     {
@@ -162,7 +170,8 @@
      "id": "athena",
      "name": "アテナ",
      "research": [
-      "research/kof99/athena-special-phoenix-st-2015-2024.html"
+      "research/kof99/athena-special-phoenix-st-2015-2024.html",
+      "research/kof99/mid-move-invincibility.html"
      ]
     },
     {
@@ -173,14 +182,16 @@
        "99kensou-ryurenda.html",
        "J強攻撃・JCDからの龍連打（2024年）"
       ],
-      "research/kof99/kensou-anti-air-st-damage-2021-2025.html"
+      "research/kof99/kensou-anti-air-st-damage-2021-2025.html",
+      "research/kof99/mid-move-invincibility.html"
      ]
     },
     {
      "id": "bao",
      "name": "包",
      "research": [
-      "research/kof99/other-characters-notes-2021-2024.html#bao"
+      "research/kof99/other-characters-notes-2021-2024.html#bao",
+      "research/kof99/mid-move-invincibility.html"
      ]
     },
     {
@@ -229,7 +240,8 @@
      "id": "xiangfei",
      "name": "シャンフェイ",
      "research": [
-      "research/kof99/other-characters-notes-2021-2024.html#xiangfei"
+      "research/kof99/other-characters-notes-2021-2024.html#xiangfei",
+      "research/kof99/mid-move-invincibility.html"
      ]
     },
     {
