@@ -108,6 +108,10 @@
       [
        "hitbox-gallery-2011.html",
        "技の判定画像37点"
+      ],
+      [
+       "mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
       ]
      ]
     }
@@ -832,6 +836,10 @@
       [
        "new-crouch-guardbreak-2024.html",
        "特殊技を投げられた後の屈ガード不能"
+      ],
+      [
+       "mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
       ]
      ]
     },
