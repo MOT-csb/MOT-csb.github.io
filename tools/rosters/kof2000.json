@@ -132,6 +132,10 @@
       [
        "research/kof2000/robert-jc-hitbox-comparisons-2015-2016.html",
        "ロバート：低JC・高JCの判定と、作品ごとの判定の傾向"
+      ],
+      [
+       "research/kof2000/mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
       ]
      ]
     },
@@ -143,7 +147,11 @@
        "research/kof2000/crouch-guard-invulnerability-whip-ralf-2015-2021.html",
        "着地屈ガード無敵：ウィップ・ラルフ・アンディ"
       ],
-      "research/kof2000/armor-mode-guard-crush-timer-2015-2024.html"
+      "research/kof2000/armor-mode-guard-crush-timer-2015-2024.html",
+      [
+       "research/kof2000/mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
+      ]
      ]
     },
     {
@@ -154,7 +162,11 @@
        "research/kof2000/clark-st-joe-timing-2020.html",
        "クラーク：フラッシングエルボー→STジョーのタイミング"
       ],
-      "research/kof2000/choi-matchups-striker-seth-2020.html"
+      "research/kof2000/choi-matchups-striker-seth-2020.html",
+      [
+       "research/kof2000/mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
+      ]
      ]
     },
     {
@@ -164,6 +176,10 @@
       [
        "research/kof2000/mode-activation-athena-armor-2011-2015.html",
        "モード発動の発生1Fとアテナのアーマー連続技"
+      ],
+      [
+       "research/kof2000/mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
       ]
      ]
     },
@@ -245,6 +261,10 @@
       [
        "research/kof2000/crouch-guard-invulnerability-whip-ralf-2015-2021.html",
        "着地屈ガード無敵：ウィップ・ラルフ・アンディ"
+      ],
+      [
+       "research/kof2000/mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
       ]
      ]
     },
@@ -256,7 +276,11 @@
        "research/kof2000/k-st-video-combos-ground-pull-2020.html",
        "K'：対戦動画で見たSTを絡めた連続技"
       ],
-      "research/kof2000/mode-activation-athena-armor-2011-2015.html"
+      "research/kof2000/mode-activation-athena-armor-2011-2015.html",
+      [
+       "research/kof2000/mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
+      ]
      ]
     },
     {
@@ -271,7 +295,11 @@
        "research/kof2000/bao-ikuyo-whiff-cancel-2015-2025.html",
        "包の「いくよキャン」と特殊技の空振りキャンセル"
       ],
-      "research/kof2000/ground-pull-hurtbox-timing-cross-study-2011-2024.html"
+      "research/kof2000/ground-pull-hurtbox-timing-cross-study-2011-2024.html",
+      [
+       "research/kof2000/mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
+      ]
      ]
     },
     {
@@ -300,7 +328,11 @@
        "research/kof2000/striker-seth-hitboxes-2009-2021.html",
        "STセスの食らい判定"
       ],
-      "research/kof2000/striker-three-way-matchup-notes-2020.html"
+      "research/kof2000/striker-three-way-matchup-notes-2020.html",
+      [
+       "research/kof2000/mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
+      ]
      ]
     },
     {
@@ -310,6 +342,10 @@
       [
        "research/kof2000/hinako-hurtboxes-six-images-2009.html",
        "雛子の食らい判定"
+      ],
+      [
+       "research/kof2000/mid-move-invincibility.html",
+       "技の途中だけ無敵になる行動"
       ]
      ]
     }
