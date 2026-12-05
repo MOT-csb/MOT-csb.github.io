@@ -9,7 +9,13 @@
    "chars": [
     {
      "id": "kdash",
-     "name": "K′"
+     "name": "K′",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "ブラックアウトの途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "maxima",
@@ -22,6 +28,10 @@
       [
        "research/kof2001/hitbox-transition-2015-2016.html",
        "低ジャンプC：2001では屈ガードでかわせない"
+      ],
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "アサシンストライクの途中だけ無敵"
       ]
      ]
     },
@@ -33,6 +43,12 @@
        "research/kof2001/lin-crouch-b-1f-2f-2015.html",
        "屈Bの発生（2000の1F→2001の2F）"
       ]
+     ],
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "飛天脚・無影紅砂手の途中だけ無敵"
+      ]
      ]
     }
    ]
@@ -42,7 +58,13 @@
    "chars": [
     {
      "id": "kyo",
-     "name": "京"
+     "name": "京",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "百式・鬼焼き［弱］の途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "benimaru",
@@ -51,6 +73,10 @@
       [
        "/kof-gizigamennhasi.htm",
        "幻影ハリケーンの擬似画面端（2004年）"
+      ],
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "反動三段蹴りの途中だけ無敵"
       ]
      ]
     },
@@ -79,7 +105,13 @@
     },
     {
      "id": "vanessa",
-     "name": "ヴァネッサ"
+     "name": "ヴァネッサ",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "パリングパンチャーの途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "seth",
@@ -96,15 +128,33 @@
    "chars": [
     {
      "id": "leona",
-     "name": "レオナ"
+     "name": "レオナ",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "近立ちC・しゃがみCの途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "ralf",
-     "name": "ラルフ"
+     "name": "ラルフ",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "ラルフキックの途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "clark",
-     "name": "クラーク"
+     "name": "クラーク",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "立ちC＋Dの途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "heidern",
@@ -150,7 +200,13 @@
    "chars": [
     {
      "id": "ryo",
-     "name": "リョウ"
+     "name": "リョウ",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "猛虎雷神刹・虎咆疾風拳の途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "robert",
@@ -159,12 +215,22 @@
       [
        "research/kof2001/hitbox-transition-2015-2016.html",
        "攻撃判定と食らい判定（2000・2001・2002）"
+      ],
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "6A・ジャンプCD・龍牙の途中だけ無敵"
       ]
      ]
     },
     {
      "id": "yuri",
-     "name": "ユリ"
+     "name": "ユリ",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "飛燕疾風拳の途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "takuma",
@@ -191,11 +257,23 @@
     },
     {
      "id": "hinako",
-     "name": "雛子"
+     "name": "雛子",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "寄り切りの途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "xiangfei",
-     "name": "香緋"
+     "name": "香緋",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "天崩山の途中だけ無敵"
+      ]
+     ]
     }
    ]
   },
@@ -208,7 +286,13 @@
     },
     {
      "id": "foxy",
-     "name": "フォクシー"
+     "name": "フォクシー",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "6A・ジャンプC・必殺技の途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "k9999",
@@ -236,16 +320,32 @@
       [
        "/kof-gizigamennhasi.htm",
        "弱テレポートの擬似画面端（2004年）"
+      ],
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "テレポートの途中だけ無敵"
       ]
      ]
     },
     {
      "id": "kensou",
-     "name": "拳崇"
+     "name": "拳崇",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "龍顎砕の途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "chin",
-     "name": "鎮"
+     "name": "鎮",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "酔杯靠の途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "bao",
@@ -266,7 +366,13 @@
     },
     {
      "id": "choi",
-     "name": "チョイ"
+     "name": "チョイ",
+     "research": [
+      [
+       "research/kof2001/mid-move-invincibility.html",
+       "ジャンプAの途中だけ無敵"
+      ]
+     ]
     },
     {
      "id": "maylee",
