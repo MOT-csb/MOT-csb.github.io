@@ -43,7 +43,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <section class="section app" id="game">
 <div class="bar">
 <label>モード <select id="mode"><option value="vs">CPU対戦</option><option value="toko">とこぷよ（ひとり練習）</option></select></label>
-<label id="lvl-wrap">CPUの強さ <select id="level"><option value="0">やさしい</option><option value="1" selected>ふつう</option><option value="2">つよい</option><option value="3">デスタワーAI</option></select></label>
+<label id="lvl-wrap">CPUの強さ <select id="level"><option value="0">やさしい</option><option value="1" selected>ふつう</option><option value="2">つよい</option><option value="3">AI（下の「AIの種類」）</option></select></label>
 <label>配ぷよ番号 <input id="seed" type="number" min="1" max="99999999"></label>
 <label><input type="checkbox" id="newseed"> スタートごとに配ぷよを変える</label>
 <label>最初の組ぷよ <input id="open4" type="text" placeholder="例 AA BB AB CD" style="width:9.5em" autocomplete="off"></label>
@@ -55,7 +55,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <button id="aiplay" type="button">AIに組ませる</button>
 <label id="grav-wrap" hidden><input id="grav" type="checkbox" checked> 自動で落ちる</label>
 </div>
-<div class="aibar"><b>デスタワーAI</b><label>致死の目安 <select id="dtTarget"><option value="4200" selected>4200点（10段・60個）</option><option value="4620">4620点（11段・66個）</option><option value="5040">5040点（12段・72個）</option></select></label><span class="hint">ネクネクは表示しません。相手の組ぷよ・NEXT欄に自分の先の組ぷよが見えているときだけ、AIもそれ（疑似ネクネクぷよ）を使います。</span></div>
+<div class="aibar"><label>AIの種類 <select id="aikind"><option value="dt" selected>デスタワーAI</option><option value="phoeni">フェニさんAI（暫定）</option></select></label><label>致死の目安 <select id="dtTarget"><option value="4200" selected>4200点（10段・60個）</option><option value="4620">4620点（11段・66個）</option><option value="5040">5040点（12段・72個）</option></select></label><span class="hint">ネクネクは表示しません。相手の組ぷよ・NEXT欄に自分の先の組ぷよが見えているときだけ、AIもそれ（疑似ネクネクぷよ）を使います。</span></div>
 <div class="arena" id="arena">
 <div class="side"><h3>あなた</h3><div class="warn" id="w0"></div><canvas class="board" id="b0"></canvas><div class="pstat"><span id="s0"></span></div></div>
 <div class="nexts" id="nx"><span>NEXT</span><canvas id="n0a"></canvas></div>
@@ -118,6 +118,15 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <li>飽和連結数（その色があと何個までつながれるか）や5連結の連結ボーナスを見越した置き方は、まだ十分に扱えていません。</li>
 <li>CPU「つよい」との対戦では、多連鎖を先に撃たれて負けることが多いです。</li>
 </ul></details>
+</section>
+<section class="section" id="phoeni"><h2>フェニさんAI（暫定版）</h2>
+<p>「AIの種類」で「フェニさんAI（暫定）」を選ぶと、フェニさん（Phoernian）の対戦録画から置き方を学んだAIが組みます。録画1,161局のうち、フェニさん側（1P）の手だけを使っています。</p>
+<ul>
+<li>置ける場所ごとに、撃ったときに送れる量・あと1〜2個で出る連鎖・各列の高さ・孤立したぷよの数などを数え、フェニさんが実際に選んだ手が一番高くなるように重みを決めています。1〜4手目は、録画でフェニさんがよく使う序盤の置き方に従います。</li>
+<li>撃つのは致死量に届いたときと、3列目が9段以上になったときです。NEXTまでは先読みします。</li>
+<li>学習に使っていない局で比べると、フェニさんと同じ手を選ぶのは27.8%です（デスタワーAIは18.6%）。</li>
+<li>とこぷよで配ぷよ1〜100を組ませると、99局で致死を撃ち、撃った手は平均18.8手、4〜5連鎖が中心でした。録画のフェニさんは60個以上を平均15.5手、2〜4連鎖で送っているので、撃つタイミングはまだ真似できていません（2026年12月時点）。</li>
+</ul>
 </section>
 <section class="section"><h2>関連ページ</h2><p><a href="/puyo/death-tower/">デスタワー</a> ／ <a href="/puyo/death-tower/matchups/">デスタワーの相手別の有利不利</a> ／ <a href="/puyo/death-tower/lethal-amount/">致死量と起爆判断</a> ／ <a href="/puyo/simulator/">研究用シミュレーター</a> ／ <a href="/puyo/strategy/">初代ぷよぷよの攻略メモ</a></p></section>
 </div></main>
@@ -769,6 +778,100 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<script id="phoeni-src">
+// フェニさんAI（暫定版、2026/12/6）。フェニさんがBぷよの録画で実際に選んだ手を、盤面の特徴の重みとして学ぶ。
+// 置き方・連鎖の計算は dt-ai.js と同じ（アプリと同じ初代ルール）。
+// 学習: node train.js、とこぷよで組ませる: node play.js
+(function (root) {
+const D = (typeof module !== 'undefined' && module.exports) ? require('../dt-ai/dt-ai.js') : root.DTAI;
+const { W, H, simChain, placeSim, moves, height } = D;
+const GARB = 6;
+
+// 1個・2個（縦）同じ色を足したときに出る連鎖の最大（連鎖の芽）
+function potential(f, cols) {
+  let best1 = 0, best2 = 0, bestCh = 0, breadth = 0;
+  for (let x = 0; x < W; x++) {
+    const hgt = height(f, x); if (hgt >= 12) continue;
+    for (const c of cols) {
+      for (const k of [1, 2]) {
+        if (hgt + k > 12) continue;
+        const g = f.slice(); for (let i = 0; i < k; i++) g[(H - 1 - hgt - i) * W + x] = c;
+        const r = simChain(g, false);
+        if (r.ch >= 2) { if (k === 1) { best1 = Math.max(best1, r.sc); breadth++; } else best2 = Math.max(best2, r.sc); bestCh = Math.max(bestCh, r.ch); }
+      }
+    }
+  }
+  return { best1, best2, bestCh, breadth };
+}
+function groupsInfo(f) {
+  const seen = new Uint8Array(W * H); let g2 = 0, g3 = 0, iso = 0;
+  for (let i = W; i < W * H; i++) { const c = f[i]; if (!c || c === GARB || seen[i]) continue;
+    const st = [i], g = []; seen[i] = 1; while (st.length) { const k = st.pop(); g.push(k); for (const m of D.NB[k]) if (m >= W && !seen[m] && f[m] === c) { seen[m] = 1; st.push(m); } }
+    if (g.length === 1) iso++; else if (g.length === 2) g2++; else g3++; }
+  return { g2, g3, iso };
+}
+const FEAT = ['fire', 'fireCh', 'fireGar', 'lethal', 'smallFire', 'pot1', 'pot2', 'potCh', 'breadth', 'g2', 'g3', 'iso',
+  'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'bump', 'maxH', 'chigiri', 'x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'vert', 'ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6'];
+function features(f, mv, cols, moveNo, target) {
+  const r = simChain(mv.g, true); const after = r.after; const gar = Math.floor(r.sc / 70);
+  const p = potential(after, cols); const gi = groupsInfo(after);
+  const hs = []; for (let x = 0; x < W; x++) hs.push(height(after, x));
+  let bump = 0; for (let x = 0; x < W - 1; x++) bump += Math.abs(hs[x] - hs[x + 1]);
+  const v = {
+    fire: r.ch > 0 ? 1 : 0, fireCh: r.ch / 4, fireGar: Math.min(gar, 90) / 60, lethal: gar >= target ? 1 : 0, smallFire: r.ch > 0 && gar < target ? 1 : 0,
+    pot1: Math.min(p.best1, 8000) / 4200, pot2: Math.min(p.best2, 8000) / 4200, potCh: p.bestCh / 4, breadth: p.breadth / 10,
+    g2: gi.g2 / 5, g3: gi.g3 / 5, iso: gi.iso / 5, bump: bump / 10, maxH: Math.max(...hs) / 12, chigiri: mv.chigiri ? 1 : 0, vert: (mv.r === 0 || mv.r === 2) ? 1 : 0,
+  };
+  for (let x = 0; x < W; x++) { v['h' + (x + 1)] = hs[x] / 12; v['x' + (x + 1)] = mv.x === x ? 1 : 0; v['ex' + (x + 1)] = (mv.x === x && moveNo <= 4) ? 1 : 0; }
+  return { vec: FEAT.map(k => v[k]), chain: r, gar };
+}
+function makeAI(weights, opts = {}) {
+  const target = opts.target || 60;
+  const wv = FEAT.map(k => weights[k] || 0);
+  const score = vec => vec.reduce((s, x, i) => s + x * wv[i], 0);
+  function decide(f, pair, cols, moveNo) {
+    const ms = moves(f, pair); if (!ms.length) return null;
+    let best = null;
+    for (const m of ms) { const ft = features(f, m, cols, moveNo, target); const s = score(ft.vec);
+      if (!best || s > best.s) best = { x: m.x, r: m.r, s, gar: ft.gar, ch: ft.chain.ch }; }
+    return best;
+  }
+  return { decide, score };
+}
+// 序盤の定石（book.json）の鍵: 見えている組ぷよの色を出てきた順に A,B,C,D と置き換えたもの＋それまでの手
+function canon(pairs) { const map = {}; let k = 0; return pairs.map(p => p.map(c => map[c] || (map[c] = 'ABCDE'[k++])).join('')).join(' '); }
+function norm(a, b, x, r) { if (a === b) { if (r === 2) return [x, 0]; if (r === 3) return [x - 1, 1]; } return [x, r]; }
+// 1手を決める（アプリ・play.js 共通）。ctx: {seq: これまでとNEXTまでの組ぷよ, prev: これまでの手 ['3-1',...], moveNo, target}
+// 1) 致死量を撃てるなら撃つ。3列目が9段以上なら送れる量が一番多い手（AIの工夫）
+// 2) 1〜4手目は録画の定石（同じ配色・同じ手順で半分以上の局で選んだ手、3局以上）
+// 3) それ以外は、学んだ重みでの点数＋NEXTを置いたあとの最善の点数（NEXTで致死が撃てれば +LB）
+function makePlayer(weights, book, opts = {}) {
+  const ai = makeAI(weights), target = opts.target || 60, LB = opts.LB ?? 3, LAM = opts.LAM ?? 1;
+  return function decide(f, pairs, cols, ctx) {
+    const pair = pairs[0], next = pairs[1]; const ms = moves(f, pair); if (!ms.length) return null;
+    let fire = null; for (const m of ms) { const r = simChain(m.g, false); const g = Math.floor(r.sc / 70); if (r.ch > 0 && (!fire || g > fire.gar)) fire = { x: m.x, r: m.r, gar: g, ch: r.ch, why: 'fire' }; }
+    if (fire && (fire.gar >= target || height(f, 2) >= 9)) return fire;
+    const n = ctx.moveNo || 1;
+    if (book && n <= 4 && ctx.seq && ctx.prev) {
+      const key = canon(ctx.seq.slice(0, n + 1)) + ' | ' + ctx.prev.slice(0, n - 1).map((t, j) => { const [x, r] = t.split('-').map(Number); const q = norm(ctx.seq[j][0], ctx.seq[j][1], x - 1, r); return (q[0] + 1) + '-' + q[1]; }).join(',');
+      const bk = book[key]; if (bk) { const [x, r] = bk.move.split('-').map(Number); if (placeSim(f, pair, x - 1, r)) return { x: x - 1, r, why: 'book', n: bk.n, of: bk.of }; }
+    }
+    let best = null;
+    for (const m of ms) { const ft = features(f, m, cols, n, target); let s = ai.score(ft.vec);
+      if (next && ft.gar < target) { const after = simChain(m.g, false).after; let b2 = -1e9; for (const m2 of moves(after, next)) { const f2 = features(after, m2, cols, n + 1, target); b2 = Math.max(b2, ai.score(f2.vec) + (f2.gar >= target ? LB : 0)); } if (b2 > -1e9) s += LAM * b2; }
+      if (!best || s > best.s) best = { x: m.x, r: m.r, s, gar: ft.gar, ch: ft.chain.ch, why: 'eval' }; }
+    return best;
+  };
+}
+const api = { FEAT, features, potential, makeAI, canon, norm, makePlayer };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PHOENI = api;
+})(typeof self !== 'undefined' ? self : typeof window !== 'undefined' ? window : globalThis);
+
+;(function(R){const play=R.PHOENI.makePlayer({"fire":-0.601,"fireCh":0.003,"fireGar":0.834,"lethal":0.713,"smallFire":-1.314,"pot1":0.758,"pot2":0.761,"potCh":0.575,"breadth":0.221,"g2":-0.244,"g3":0.29,"iso":-2.079,"h1":-0.187,"h2":-0.185,"h3":-0.107,"h4":0.058,"h5":-0.225,"h6":-0.206,"bump":-0.543,"maxH":-0.161,"chigiri":-0.575,"x1":-0.247,"x2":-0.121,"x3":0.142,"x4":0.33,"x5":0.081,"x6":-0.185,"vert":0.134,"ex1":-0.395,"ex2":-0.248,"ex3":0.902,"ex4":0.492,"ex5":-0.226,"ex6":-0.525},{"AB AC | ":{"move":"3-1","n":105,"of":120},"AB AC BC | 3-1":{"move":"3-1","n":5,"of":5},"AA BC | ":{"move":"4-0","n":105,"of":106},"AA BC CC | 4-0":{"move":"3-0","n":7,"of":7},"AB AC AA | 3-1":{"move":"4-0","n":6,"of":8},"AB CB | ":{"move":"3-1","n":96,"of":102},"AB CB CC | 3-1":{"move":"3-1","n":6,"of":6},"AB CD | ":{"move":"3-2","n":89,"of":104},"AB CD CA | 3-2":{"move":"4-0","n":2,"of":3},"AB CC | ":{"move":"3-2","n":72,"of":80},"AB CC DA | 3-2":{"move":"4-0","n":6,"of":6},"AB BC | ":{"move":"3-1","n":95,"of":105},"AB BC CA | 3-1":{"move":"4-3","n":9,"of":9},"AB AA | ":{"move":"3-0","n":59,"of":65},"AB AA AC | 3-0":{"move":"4-0","n":11,"of":11},"AA BC CB | 4-0":{"move":"3-0","n":6,"of":6},"AB CB AA | 3-1":{"move":"3-1","n":6,"of":6},"AB BC AB | 3-1":{"move":"4-3","n":3,"of":3},"AA BA | ":{"move":"4-0","n":62,"of":62},"AA BA CA | 4-0":{"move":"3-2","n":8,"of":8},"AB AA BB | 3-0":{"move":"4-0","n":4,"of":4},"AB CB AD | 3-1":{"move":"3-1","n":7,"of":7},"AA BC AA | 4-0":{"move":"3-0","n":9,"of":10},"AA BC AA AD | 4-0,3-0":{"move":"3-0","n":3,"of":3},"AB CA | ":{"move":"3-1","n":108,"of":118},"AB CA CB | 3-1":{"move":"4-3","n":8,"of":8},"AA BB | ":{"move":"4-0","n":52,"of":53},"AA BB CB | 4-0":{"move":"2-1","n":10,"of":10},"AA AB | ":{"move":"4-0","n":64,"of":64},"AA AB BC | 4-0":{"move":"3-0","n":10,"of":10},"AA AB BC AC | 4-0,3-0":{"move":"4-3","n":3,"of":3},"AB CD AD | 3-2":{"move":"4-2","n":5,"of":5},"AB CA AB | 3-1":{"move":"4-3","n":10,"of":10},"AA BC DB | 4-0":{"move":"3-0","n":6,"of":6},"AB BC DB | 3-1":{"move":"4-3","n":5,"of":5},"AB CA BD | 3-1":{"move":"4-3","n":4,"of":4},"AA BA AC | 4-0":{"move":"3-2","n":12,"of":12},"AA BA AC DD | 4-0,3-2":{"move":"3-2","n":3,"of":3},"AB AC DA | 3-1":{"move":"3-1","n":10,"of":10},"AB CD DB | 3-2":{"move":"4-0","n":6,"of":6},"AB CD CC | 3-2":{"move":"4-0","n":9,"of":9},"AB AB | ":{"move":"4-1","n":49,"of":56},"AB AB CC | 4-1":{"move":"4-0","n":6,"of":6},"AA AA | ":{"move":"4-0","n":13,"of":13},"AA AA BB | 4-0":{"move":"1-0","n":5,"of":5},"AB AC CD | 3-1":{"move":"3-1","n":11,"of":11},"AB CA CA | 3-1":{"move":"4-3","n":8,"of":8},"AA BA AA | 4-0":{"move":"3-2","n":5,"of":5},"AA BC CA | 4-0":{"move":"3-0","n":9,"of":9},"AB BC BD | 3-1":{"move":"4-3","n":6,"of":6},"AB AB AC | 4-1":{"move":"4-0","n":4,"of":4},"AA BB CC | 4-0":{"move":"2-1","n":5,"of":5},"AB CA AD | 3-1":{"move":"4-3","n":10,"of":10},"AB BC AC | 3-1":{"move":"4-3","n":6,"of":6},"AB BA | ":{"move":"4-1","n":40,"of":61},"AB AA CA | 3-0":{"move":"4-0","n":7,"of":7},"AB CD BA | 3-2":{"move":"4-2","n":5,"of":5},"AA AB AB | 4-0":{"move":"3-0","n":5,"of":5},"AA AB AB CD | 4-0,3-0":{"move":"3-1","n":3,"of":3},"AB BA CA | 4-1":{"move":"4-2","n":6,"of":6},"AB CB DA | 3-1":{"move":"3-1","n":7,"of":7},"AA BA CB | 4-0":{"move":"3-2","n":7,"of":7},"AB BB | ":{"move":"3-2","n":46,"of":51},"AB BA BC | 4-1":{"move":"4-2","n":9,"of":9},"AB CA CC | 3-1":{"move":"4-3","n":8,"of":8},"AB AC CA | 3-1":{"move":"3-1","n":11,"of":11},"AB AC BA | 3-1":{"move":"3-1","n":8,"of":8},"AA BB AC | 4-0":{"move":"2-1","n":4,"of":4},"AB AC CB | 3-1":{"move":"3-1","n":6,"of":6},"AB CD BB | 3-2":{"move":"4-2","n":7,"of":7},"AA BA CC | 4-0":{"move":"3-2","n":13,"of":13},"AB AC DD | 3-1":{"move":"3-1","n":6,"of":6},"AB BB CC | 3-2":{"move":"4-0","n":7,"of":7},"AB CB BC | 3-1":{"move":"3-1","n":7,"of":7},"AA BC AC | 4-0":{"move":"3-0","n":10,"of":10},"AA BC AC DD | 4-0,3-0":{"move":"3-2","n":4,"of":4},"AB CA DB | 3-1":{"move":"4-3","n":4,"of":4},"AB AC AD | 3-1":{"move":"3-1","n":6,"of":6},"AB BC DA | 3-1":{"move":"4-3","n":7,"of":7},"AB CA DA | 3-1":{"move":"4-3","n":12,"of":12},"AA BC BD | 4-0":{"move":"3-0","n":4,"of":4},"AA BC CD | 4-0":{"move":"3-0","n":11,"of":11},"AB AC DA DC | 3-1,3-1":{"move":"4-3","n":3,"of":3},"AB AC CC | 3-1":{"move":"3-1","n":6,"of":6},"AB CB AB | 3-1":{"move":"3-1","n":5,"of":5},"AA AB BA | 4-0":{"move":"3-0","n":5,"of":5},"AB CA BA | 3-1":{"move":"4-3","n":7,"of":7},"AA BC AD | 4-0":{"move":"3-0","n":6,"of":6},"AA BC AB | 4-0":{"move":"3-0","n":7,"of":7},"AB BB AC | 3-2":{"move":"4-0","n":6,"of":6},"AB CC DC | 3-2":{"move":"4-0","n":5,"of":5},"AB CD AA | 3-2":{"move":"5-2","n":5,"of":7},"AB BC CB | 3-1":{"move":"4-3","n":8,"of":8},"AB CC AA | 3-2":{"move":"4-0","n":3,"of":3},"AA BC BB | 4-0":{"move":"3-0","n":3,"of":3},"AB CD CB | 3-2":{"move":"4-2","n":3,"of":3},"AB AA CD | 3-0":{"move":"4-0","n":9,"of":9},"AB CB AC | 3-1":{"move":"3-1","n":6,"of":6},"AB CB AC BC | 3-1,3-1":{"move":"2-0","n":4,"of":4},"AA AB BB | 4-0":{"move":"3-0","n":4,"of":4},"AB CA AD CB | 3-1,4-3":{"move":"3-1","n":3,"of":3},"AB AB AA | 4-1":{"move":"4-0","n":5,"of":5},"AB BB BC | 3-2":{"move":"4-0","n":6,"of":6},"AB CC BA | 3-2":{"move":"4-0","n":7,"of":7},"AA AB CC | 4-0":{"move":"3-0","n":9,"of":9},"AB AC AC | 3-1":{"move":"3-1","n":3,"of":3},"AB CD BC | 3-2":{"move":"4-2","n":8,"of":8},"AB AC DC | 3-1":{"move":"3-1","n":5,"of":5},"AA AB AC | 4-0":{"move":"3-0","n":12,"of":12},"AB CB CD | 3-1":{"move":"3-1","n":5,"of":5},"AB BB BA | 3-2":{"move":"4-0","n":5,"of":5},"AB CA BB | 3-1":{"move":"4-3","n":6,"of":6},"AB AC BB | 3-1":{"move":"3-1","n":6,"of":6},"AB CD DC | 3-2":{"move":"4-2","n":5,"of":5},"AB AB CA | 4-1":{"move":"4-0","n":3,"of":3},"AB CD AB | 3-2":{"move":"4-2","n":4,"of":4},"AA BB CD | 4-0":{"move":"2-1","n":7,"of":7},"AA AB CD | 4-0":{"move":"3-0","n":5,"of":5},"AB CB BA | 3-1":{"move":"3-1","n":6,"of":6},"AB BA CD | 4-1":{"move":"4-2","n":6,"of":6},"AA BB CA | 4-0":{"move":"2-1","n":7,"of":7},"AB AB CB | 4-1":{"move":"4-0","n":7,"of":7},"AB AA BC | 3-0":{"move":"4-0","n":12,"of":12},"AA BA BC | 4-0":{"move":"3-2","n":5,"of":5},"AB CC CC | 3-2":{"move":"4-0","n":6,"of":6},"AB BB CB | 3-2":{"move":"4-0","n":8,"of":8},"AB CA DA DB | 3-1,4-3":{"move":"4-3","n":3,"of":3},"AB CA AB BD | 3-1,4-3":{"move":"3-0","n":4,"of":4},"AB CD CD | 3-2":{"move":"4-2","n":8,"of":8},"AB CD CD CC | 3-2,4-2":{"move":"5-2","n":3,"of":3},"AA AB AC DC | 4-0,3-0":{"move":"3-2","n":3,"of":3},"AB BC CD | 3-1":{"move":"4-3","n":10,"of":10},"AB BC CD CD | 3-1,4-3":{"move":"3-0","n":4,"of":4},"AB BC DD | 3-1":{"move":"4-3","n":9,"of":9},"AB AC DB | 3-1":{"move":"3-1","n":9,"of":9},"AB CC BB | 3-2":{"move":"4-0","n":7,"of":7},"AB CA DD | 3-1":{"move":"4-3","n":8,"of":8},"AB CA DD CB | 3-1,4-3":{"move":"4-0","n":3,"of":3},"AA BB AB | 4-0":{"move":"2-1","n":7,"of":7},"AA BB AB CC | 4-0,2-1":{"move":"3-1","n":3,"of":3},"AB BC CC | 3-1":{"move":"4-3","n":5,"of":5},"AB AB BC | 4-1":{"move":"4-0","n":9,"of":9},"AA AB CA | 4-0":{"move":"3-0","n":9,"of":9},"AB CB DC | 3-1":{"move":"3-1","n":6,"of":6},"AB BC BC | 3-1":{"move":"4-3","n":6,"of":6},"AB CC AD | 3-2":{"move":"4-0","n":3,"of":3},"AB AA CB | 3-0":{"move":"4-0","n":6,"of":6},"AB BC BA | 3-1":{"move":"4-3","n":4,"of":4},"AB CB DD | 3-1":{"move":"3-1","n":6,"of":6},"AB CC AB | 3-2":{"move":"4-0","n":6,"of":6},"AB BC BB | 3-1":{"move":"4-3","n":2,"of":4},"AB CC BD | 3-2":{"move":"4-0","n":9,"of":9},"AA BA AC CB | 4-0,3-2":{"move":"3-2","n":3,"of":3},"AB AB BA | 4-1":{"move":"4-0","n":8,"of":8},"AB CA DC | 3-1":{"move":"4-3","n":4,"of":4},"AB AB CD | 4-1":{"move":"4-0","n":4,"of":4},"AB AA BA | 3-0":{"move":"4-0","n":3,"of":3},"AB CA AA | 3-1":{"move":"4-3","n":3,"of":5},"AB CB BB | 3-1":{"move":"3-2","n":8,"of":9},"AA BC DC | 4-0":{"move":"3-0","n":9,"of":9},"AA BB BA | 4-0":{"move":"2-1","n":3,"of":3},"AB CB DB | 3-1":{"move":"3-1","n":4,"of":4},"AB CA BC | 3-1":{"move":"4-3","n":6,"of":6},"AB CA AC | 3-1":{"move":"4-3","n":4,"of":4},"AB CC DD | 3-2":{"move":"4-0","n":3,"of":3},"AB BC DC | 3-1":{"move":"4-3","n":9,"of":9},"AB BA AC | 4-1":{"move":"4-2","n":3,"of":3},"AB BA BA | 4-1":{"move":"4-2","n":3,"of":3},"AB CC CA | 3-2":{"move":"4-0","n":5,"of":5},"AB BB CD | 3-2":{"move":"4-0","n":4,"of":4},"AA BC DD | 4-0":{"move":"3-0","n":3,"of":3},"AB CD BD | 3-2":{"move":"4-2","n":2,"of":4},"AA BC BC | 4-0":{"move":"3-0","n":4,"of":4},"AA BB AA | 4-0":{"move":"2-1","n":3,"of":3},"AA BC BA | 4-0":{"move":"3-0","n":7,"of":7},"AB CD DA | 3-2":{"move":"4-2","n":4,"of":5},"AB BA CC | 4-1":{"move":"4-2","n":4,"of":4},"AB CC BC | 3-2":{"move":"4-0","n":5,"of":5},"AB CC BC AD | 3-2,4-0":{"move":"4-2","n":3,"of":3},"AA AA BC | 4-0":{"move":"1-0","n":3,"of":3},"AA BA CD | 4-0":{"move":"3-2","n":5,"of":5},"AB CB BD | 3-1":{"move":"3-1","n":4,"of":4},"AB CA CD | 3-1":{"move":"4-3","n":4,"of":4},"AA AB AC CD | 4-0,3-0":{"move":"3-2","n":3,"of":3},"AB CD AC | 3-2":{"move":"4-0","n":4,"of":7},"AB CB CA | 3-1":{"move":"3-1","n":7,"of":7},"AB CD DD | 3-2":{"move":"4-2","n":3,"of":3},"AB AC BD | 3-1":{"move":"3-1","n":4,"of":4},"AB CB CB | 3-1":{"move":"3-1","n":5,"of":5},"AB BC BC AA | 3-1,4-3":{"move":"3-2","n":3,"of":3},"AA AA BA | 4-0":{"move":"1-0","n":4,"of":4},"AB CC CB | 3-2":{"move":"4-0","n":3,"of":3},"AA BC DA | 4-0":{"move":"3-0","n":3,"of":3},"AA BB BC | 4-0":{"move":"2-1","n":4,"of":4},"AA BA BB | 4-0":{"move":"3-2","n":6,"of":6},"AB BC AD | 3-1":{"move":"4-3","n":3,"of":3},"AA AB AA | 4-0":{"move":"3-0","n":3,"of":3},"AB BB AA | 3-2":{"move":"4-0","n":3,"of":3},"AB AA AA | 3-0":{"move":"4-0","n":3,"of":3},"AB BA CB | 4-1":{"move":"4-2","n":4,"of":4},"AB BB CA | 3-2":{"move":"4-0","n":3,"of":3},"AB BA BC CB | 4-1,4-2":{"move":"5-0","n":3,"of":3}},{target:60});
+R.phoeniDecide=function(f,pairs,use,ctx){const t=ctx.target||60;const d=play(f,pairs,use,ctx)||{x:2,r:0};
+ const g=R.DTAI.placeSim(f,pairs[0],d.x,d.r);const c=g?R.DTAI.simChain(g,false):{ch:0,sc:0};const gar=Math.floor(c.sc/70);
+ return {x:d.x,r:d.r,fire:c.ch>0,lethal:gar>=t,gar,ch:c.ch,tenpai:0,emergency:c.ch>0&&gar<t,why:d.why}}})(typeof self!=='undefined'?self:window);
+</script>
 <script>
 (()=>{'use strict';
 const W=6,H=13,N=W*H,GARB=6,RATE=70,MAXDROP=30;
@@ -810,7 +913,7 @@ function rotate0(p,d){if(p.phase!=='move')return false;const c=p.cur,nr=(c.r+d+4
  if(nr===1||nr===3){const sx=c.x-DX[nr];if(fits(p.f,sx,c.y,nr)){c.x=sx;c.r=nr;return true}}
  if(nr===2){if(fits(p.f,c.x,c.y-1,nr)){c.y--;c.r=nr;return true}}
  return false}
-function place(p){if(p.i===0&&mode==='toko'&&p.rec)p.rec[p.idx-1]=(p.cur.x+1)+'-'+p.cur.r;for(const[x,y,col]of cells(p.cur,p.cur.x,p.cur.y,p.cur.r))if(y>=0)p.f[y*W+x]=col;p.cur=null;const d=fall(p.f);p.phase='fall';p.timer=d*T.fallCell+4;p.chain=0;p.chainScore=0}
+function place(p){if(p.idx===1||!p.mv)p.mv=[];p.mv[p.idx-1]=(p.cur.x+1)+'-'+p.cur.r;if(p.i===0&&mode==='toko'&&p.rec)p.rec[p.idx-1]=(p.cur.x+1)+'-'+p.cur.r;for(const[x,y,col]of cells(p.cur,p.cur.x,p.cur.y,p.cur.r))if(y>=0)p.f[y*W+x]=col;p.cur=null;const d=fall(p.f);p.phase='fall';p.timer=d*T.fallCell+4;p.chain=0;p.chainScore=0}
 function step(p){
  if(p.dead||p.phase==='dead')return;
  if(p.msgT>0)p.msgT--;
@@ -865,8 +968,8 @@ function* think(p){const cfg=LV[level],opp=players.find(q=>q!==p);
  return best}
 function useDT(p){return (p.cpu&&level===3)||(!p.cpu&&autoAI)}
 let autoAI=false,dtWorker=null,dtReq=0;const CN2=['','赤','青','黄','緑','紫'];
-function dtWorkerGet(){if(dtWorker!==null)return dtWorker;try{const src=$('dtai-src').textContent+"\n;self.onmessage=e=>{const d=e.data;const ai=self.DTAI.makeAI(d.opts);const r=ai.decide(Uint8Array.from(d.f),d.pairs,d.use,d.ctx);postMessage({id:d.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency})}";dtWorker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));dtWorker.onmessage=e=>dtReply(e.data)}catch(err){dtWorker=false}return dtWorker}
-function dtReply(d){const p=players.find(q=>q.ai&&q.ai.id===d.id);if(!p)return;p.ai.plan=[d.x,d.r];
+function dtWorkerGet(){if(dtWorker!==null)return dtWorker;try{const src=$('dtai-src').textContent+$('phoeni-src').textContent+"\n;self.onmessage=e=>{const d=e.data;const ai=d.kind==='phoeni'?{decide:self.phoeniDecide}:self.DTAI.makeAI(d.opts);const r=ai.decide(Uint8Array.from(d.f),d.pairs,d.use,d.ctx);postMessage({id:d.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency})}";dtWorker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));dtWorker.onmessage=e=>dtReply(e.data)}catch(err){dtWorker=false}return dtWorker}
+function dtReply(d){const p=players.find(q=>q.ai&&q.ai.id===d.id);if(!p)return;p.ai.plan=[d.x,d.r];if($('aikind').value==='phoeni'){$('aiinfo').textContent=(p.cpu?'CPU（フェニさんAI・暫定）：':'フェニさんAI（暫定）：')+p.idx+'手目　'+(d.fire?(d.lethal?'致死の':'')+d.ch+'連鎖を撃ちます（おじゃま'+d.gar+'個）':d.why==='book'?'フェニさんの序盤の型どおりに置きます':'フェニさんが選びそうな手を選びます');return}
  const ig=window.DTAI.ignitionInfo(p.f,useCols);const tgt=Math.floor(+$('dtTarget').value/70);
  let t=(p.cpu?'CPU（デスタワーAI）：':'AI：')+p.idx+'手目　起爆色 '+(ig&&ig.s>=0?CN2[ig.c]+'（起爆部分'+ig.n+'/3）':'未定')+'　';
  if(d.fire)t+=d.lethal?'致死の'+d.ch+'連鎖を撃ちます（おじゃま'+d.gar+'個）':(d.emergency?'危ないので完成前に撃ちます（'+d.ch+'連鎖・おじゃま'+d.gar+'個）':d.ch+'連鎖が出ます（おじゃま'+d.gar+'個）');
@@ -879,8 +982,8 @@ function dtPairs(p){const r=[p.cur.colors,pairAt(p,0)];const opp=players.find(q=
  for(let k=1;k<4&&vis.has(p.idx+k);k++)r.push(pairAt(p,k));return r}
 function startAI(p){p.aiAct=0;if(useDT(p)){p.ai={plan:null,id:++dtReq};const opp=players.find(q=>q!==p);
   const ctx={incoming:p.pending,carry:p.carry,moveNo:p.idx,hist:p.idx<=5?seq.slice(0,p.idx-1):null};if(mode==='vs'&&opp&&!opp.dead)ctx.oppH3=H-topY(opp.f,2);
-  const msg={id:p.ai.id,f:Array.from(p.f),pairs:dtPairs(p),use:useCols,ctx,opts:{target:+$('dtTarget').value,useNextNext:true}};p.ai.nn=msg.pairs.length-2;
-  const w=ffMul()>1?null:dtWorkerGet();if(w)w.postMessage(msg);else{const ai=window.DTAI.makeAI(msg.opts);const r=ai.decide(p.f,msg.pairs,useCols,ctx);dtReply({id:msg.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency})}
+  const msg={id:p.ai.id,f:Array.from(p.f),pairs:dtPairs(p),use:useCols,ctx,opts:{target:+$('dtTarget').value,useNextNext:true},kind:$('aikind').value};if(msg.kind==='phoeni'){ctx.seq=[];for(let k=0;k<=p.idx;k++)ctx.seq.push(seq[k%seq.length]);ctx.prev=(p.mv||[]).slice(0,p.idx-1);ctx.target=Math.floor(+$('dtTarget').value/70)}p.ai.nn=msg.pairs.length-2;
+  const w=ffMul()>1?null:dtWorkerGet();if(w)w.postMessage(msg);else{const ai=msg.kind==='phoeni'?{decide:window.phoeniDecide}:window.DTAI.makeAI(msg.opts);const r=ai.decide(p.f,msg.pairs,useCols,ctx);dtReply({id:msg.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency})}
   return}
  p.ai={gen:think(p),plan:null}}
 function aiFrame(p){if(!p.cur||p.phase!=='move'||!p.ai)return;const a=p.ai;
