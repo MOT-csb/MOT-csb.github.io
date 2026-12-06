@@ -20,8 +20,9 @@ canvas.board{background:#14212f;border:4px solid #283f57;border-radius:8px;displ
 .nexts span{font-size:11px;color:var(--muted)}
 .pad{display:none;justify-content:space-between;align-items:center;gap:12px;margin:4px auto 0;max-width:460px;user-select:none;-webkit-user-select:none}
 .pad.on{display:flex}
-.padstart{display:none;margin-left:12px;font-size:13px;padding:3px 12px;border-radius:8px}
-@media (pointer:coarse){.padstart{display:inline-block}}
+.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 0}
+.quick button{font-size:13px;padding:3px 10px;border-radius:8px}
+@media (max-width:520px){.quick{gap:4px}.quick button{font-size:12px;padding:3px 7px}}
 .pad button{font-size:20px;border-radius:12px;touch-action:none;width:58px;height:58px;padding:0}
 .dpad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:4px}
 .dpad [data-k="L"]{grid-column:1;grid-row:1/3;height:auto}.dpad [data-k="R"]{grid-column:3;grid-row:1/3;height:auto}.dpad [data-k="D"]{grid-column:2;grid-row:2}
@@ -56,11 +57,12 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 </div>
 <div class="aibar"><b>デスタワーAI</b><label>致死の目安 <select id="dtTarget"><option value="4200" selected>4200点（10段・60個）</option><option value="4620">4620点（11段・66個）</option><option value="5040">5040点（12段・72個）</option></select></label><span class="hint">ネクネクは表示しません。相手の組ぷよ・NEXT欄に自分の先の組ぷよが見えているときだけ、AIもそれ（疑似ネクネクぷよ）を使います。</span></div>
 <div class="arena" id="arena">
-<div class="side"><h3>あなた</h3><div class="warn" id="w0"></div><canvas class="board" id="b0"></canvas><div class="pstat"><span id="s0"></span><button type="button" id="start2" class="padstart">はじめる</button></div></div>
+<div class="side"><h3>あなた</h3><div class="warn" id="w0"></div><canvas class="board" id="b0"></canvas><div class="pstat"><span id="s0"></span></div></div>
 <div class="nexts" id="nx"><span>NEXT</span><canvas id="n0a"></canvas></div>
 <div class="side" id="cpu-side"><h3>CPU</h3><div class="warn" id="w1"></div><canvas class="board" id="b1"></canvas><div class="pstat" id="s1"></div></div>
 <div class="nexts" id="nx1"><span>NEXT</span><canvas id="n1a"></canvas></div>
 </div>
+<div class="quick" id="quick"><button type="button" id="qundo" hidden>1手戻す</button><button type="button" id="start2">はじめる</button><button type="button" id="qpause">一時停止</button><button type="button" id="qai">AIに組ませる</button><button type="button" id="qrec" hidden>手順をコピー</button></div>
 <div class="pad" id="pad">
 <div class="dpad"><button type="button" data-k="L" aria-label="左へ">◀</button><button type="button" data-k="D" aria-label="下へ">▼</button><button type="button" data-k="R" aria-label="右へ">▶</button></div><div class="rot"><button type="button" data-k="RL" aria-label="左回転">↺</button><button type="button" data-k="RR" aria-label="右回転">↻</button></div>
 </div>
@@ -68,7 +70,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <div class="aiinfo" id="aiinfo">「AIに組ませる」を押すと、あなたの盤面をデスタワーAIが操作します。CPUの強さで「デスタワーAI」を選ぶと、CPUがデスタワーを組みます。</div>
 <div id="recwrap" hidden><p class="hint">組んだ手順です（列-向き。向きは0子が上・1子が右・2子が下・3子が左）。この1行で、同じ配ぷよでの手順を残したり人に見せたりできます。</p><textarea id="recout" rows="3" style="width:100%;font:13px monospace" readonly></textarea></div>
 <div class="log" id="log"><b>連鎖の記録</b><div id="logbody">まだ連鎖していません</div></div>
-<p class="hint">操作：<kbd>←</kbd><kbd>→</kbd>移動、<kbd>↓</kbd>落とす、<kbd>Z</kbd>左回転、<kbd>X</kbd>・<kbd>↑</kbd>右回転、<kbd>P</kbd>一時停止、<kbd>B</kbd>1手戻す（とこぷよ）、<kbd>R</kbd>配ぷよを変えてはじめから。スマホでは盤面の下のボタンで操作します（左が移動・落下、右が回転）。手数は、いま操作している組ぷよが何手目かを表します。同じ配ぷよ番号なら、同じ組ぷよの順番で遊べます。</p>
+<p class="hint">操作：<kbd>←</kbd><kbd>→</kbd>移動、<kbd>↓</kbd>落とす、<kbd>Z</kbd>左回転、<kbd>X</kbd>・<kbd>↑</kbd>右回転、<kbd>P</kbd>一時停止、<kbd>B</kbd>1手戻す（とこぷよ）、<kbd>R</kbd>配ぷよを変えてはじめから。盤面のすぐ下にも「1手戻す」「はじめる」「一時停止」「AIに組ませる」「手順をコピー」のボタンがあります。スマホでは盤面の下のボタンで操作します（左が移動・落下、右が回転）。手数は、いま操作している組ぷよが何手目かを表します。同じ配ぷよ番号なら、同じ組ぷよの順番で遊べます。</p>
 </section>
 
 <section class="section" id="rules"><h2>このアプリの初代ルール</h2>
@@ -938,7 +940,7 @@ function togglePause(){if(!running)return;paused=!paused;$('pause').textContent=
 function undo(){const p=players[0];if(mode!=='toko'||p.hist.length<2)return;p.hist.pop();const h=p.hist.pop();p.f=h.f.slice();p.idx=h.idx;if(p.rec)p.rec.length=h.idx;p.score=h.score;p.carry=h.carry;logRows.length=h.logs;$('logbody').innerHTML=logRows.length?'<ol>'+logRows.slice(-30).map(s=>'<li>'+s+'</li>').join('')+'</ol>':'まだ連鎖していません';p.dead=false;p.popCells=null;p.chain=0;p.msgT=0;p.phase='spawn';over=false;running=true;$('result').textContent=''}
 $('aiplay').onclick=()=>{autoAI=!autoAI;$('aiplay').textContent=autoAI?'AIを止める':'AIに組ませる';const p=players[0];if(autoAI&&p&&p.cur&&p.phase==='move')startAI(p);if(!autoAI&&p)p.ai=null;document.activeElement&&document.activeElement.blur()};
 $('reccopy').onclick=()=>{const p=players[0];if(!p)return;const t='DTREC seed='+seed+' moves='+(p.rec||[]).join(',');$('recout').value=t;$('recwrap').hidden=false;try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$('recout').select()};
-$('start2').onclick=()=>$('start').onclick();$('start').onclick=()=>{start();if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>$('arena').scrollIntoView({block:'start',behavior:'smooth'}),50)};$('pause').onclick=togglePause;$('undo').onclick=undo;
+$('start2').onclick=()=>$('start').onclick();const narrow=matchMedia('(max-width:520px)'),SHORT={'1手戻す':'戻す','一時停止':'停止','AIに組ませる':'AI','AIを止める':'AI停止','手順をコピー':'コピー'};[['qundo','undo'],['qpause','pause'],['qai','aiplay'],['qrec','reccopy']].forEach(([q,o])=>{const a=$(q),b=$(o);a.onclick=()=>b.click();a.addEventListener('mousedown',e=>e.preventDefault());const sync=()=>{a.hidden=b.hidden;const t=b.textContent;a.textContent=narrow.matches?(SHORT[t]||t):t};narrow.addEventListener('change',sync);new MutationObserver(sync).observe(b,{attributes:true,childList:true,characterData:true,subtree:true});sync()});$('start').onclick=()=>{start();if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>$('arena').scrollIntoView({block:'start',behavior:'smooth'}),50)};$('pause').onclick=togglePause;$('undo').onclick=undo;
 $('mode').onchange=()=>{const m=$('mode').value;$('lvl-wrap').hidden=m!=='vs';$('undo').hidden=m!=='toko';$('reccopy').hidden=m!=='toko';$('grav-wrap').hidden=m!=='toko';$('ff-wrap').hidden=m!=='vs'};
 addEventListener('resize',()=>sizeAll());
 $('cpu-side').hidden=false;sizeAll();players=[newPlayer(0,false),newPlayer(1,true)];render();
