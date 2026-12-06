@@ -33,6 +33,7 @@ canvas.board{background:#14212f;border:4px solid #283f57;border-radius:8px;displ
 .result{font-size:18px;font-weight:800;text-align:center;min-height:1.6em;margin:8px 0 0}
 .tblw{overflow-x:auto}
 .hint{font-size:13px;color:var(--muted)}
+.bestinfo{font-size:13px;margin:6px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:7px;font-variant-numeric:tabular-nums}
 .aiinfo{font-size:13px;margin:8px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:7px;font-variant-numeric:tabular-nums;min-height:1.5em}
 .aibar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px}
 kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
@@ -68,6 +69,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 </div>
 <p class="result" id="result" role="status" aria-live="polite"></p>
 <div class="aiinfo" id="aiinfo">「AIに組ませる」を押すと、あなたの盤面をデスタワーAIが操作します。CPUの強さで「デスタワーAI」を選ぶと、CPUがデスタワーを組みます。</div>
+<div class="bestinfo" id="bestinfo"></div>
 <div id="recwrap" hidden><p class="hint">組んだ手順です（列-向き。向きは0子が上・1子が右・2子が下・3子が左）。この1行で、同じ配ぷよでの手順を残したり人に見せたりできます。</p><textarea id="recout" rows="3" style="width:100%;font:13px monospace" readonly></textarea></div>
 <div class="log" id="log"><b>連鎖の記録</b><div id="logbody">まだ連鎖していません</div></div>
 <p class="hint">操作：<kbd>←</kbd><kbd>→</kbd>移動、<kbd>↓</kbd>落とす、<kbd>Z</kbd>左回転、<kbd>X</kbd>・<kbd>↑</kbd>右回転、<kbd>P</kbd>一時停止、<kbd>B</kbd>1手戻す（とこぷよ）、<kbd>R</kbd>配ぷよを変えてはじめから。盤面のすぐ下にも「1手戻す」「はじめる」「一時停止」「AIに組ませる」「手順をコピー」のボタンがあります。スマホでは盤面の下のボタンで操作します（左が移動・落下、右が回転）。手数は、いま操作している組ぷよが何手目かを表します。同じ配ぷよ番号なら、同じ組ぷよの順番で遊べます。</p>
@@ -902,8 +904,8 @@ function newPlayer(i,cpu){return{i,cpu,f:new Uint8Array(N),idx:0,cur:null,phase:
 function pairAt(p,k){return seq[(p.idx+k)%seq.length]}
 function cells(c,x,y,r){return[[x,y,c.colors[0]],[x+DX[r],y+DY[r],c.colors[1]]]}
 function fits(f,x,y,r){for(const[cx,cy]of[[x,y],[x+DX[r],y+DY[r]]]){if(cx<0||cx>=W||cy<0||cy>=H||f[cy*W+cx])return false}return true}
-function spawn(p){if(p.f[1*W+2]){p.dead=true;p.phase='dead';finish(p);return}
- if(mode==='toko')p.hist.push({f:p.f.slice(),idx:p.idx,score:p.score,carry:p.carry,logs:logRows.length});
+function spawn(p){if(p.idx===0)showBest();if(p.f[1*W+2]){p.dead=true;p.phase='dead';finish(p);return}
+ if(mode==='toko')p.hist.push({f:p.f.slice(),idx:p.idx,score:p.score,carry:p.carry,logs:logRows.length,best:p.best});
  p.cur={x:2,y:1,r:0,colors:pairAt(p,0)};p.idx++;p.phase='move';p.g=0;p.lock=0;p.rr=0;p.soft=false;
  if(p.cpu||(autoAI&&p.i===0))startAI(p)}
 function move(p,dx){if(p.phase!=='move')return false;const c=p.cur;if(fits(p.f,c.x+dx,c.y,c.r)){c.x+=dx;p.lock=0;return true}return false}
@@ -928,8 +930,9 @@ function step(p){
  case'pop':if(--p.timer<=0){for(const k of p.popCells)p.f[k]=0;p.popCells=null;const d=fall(p.f);if(d>0){p.phase='fall';p.timer=d*T.fallCell+2}else p.phase='check'}break;
  case'gfall':if(--p.timer<=0)p.phase='spawn';break;
  }}
+function showBest(){const el=$('bestinfo');if(!el)return;el.innerHTML='<b>この局でいちばん点数が高い連鎖</b>　'+players.map(p=>(mode==='vs'?(p.cpu?'CPU':'あなた')+'：':'')+(p.best?p.best.ch+'連鎖 '+p.best.sc+'点（おじゃま'+Math.floor(p.best.sc/RATE)+'個）・'+p.best.idx+'手目で起爆':'まだ連鎖していません')).join('　／　')}
 function endChain(p){
- if(p.chain>0){const tot=p.carry+p.chainScore,g=Math.floor(tot/RATE);p.carry=tot%RATE;
+ if(p.chain>0){if(!p.best||p.chainScore>p.best.sc)p.best={ch:p.chain,sc:p.chainScore,idx:p.idx};showBest();const tot=p.carry+p.chainScore,g=Math.floor(tot/RATE);p.carry=tot%RATE;
   const opp=players.find(q=>q!==p);if(opp&&!opp.dead)opp.pending+=g;
   p.lastMsg=p.idx+'手目 '+p.chain+'連鎖 '+p.chainScore+'点'+(mode==='vs'?' → おじゃま'+g+'個':'（おじゃま'+g+'個ぶん）');p.msgT=120;
   if(!p.cpu||mode==='vs')addLog(p,g)}
@@ -1040,7 +1043,7 @@ function start(){if($('newseed').checked)$('seed').value='';mode=$('mode').value
  $('cpu-side').hidden=mode!=='vs';$('nx1').hidden=mode!=='vs';$('lvl-wrap').hidden=mode!=='vs';$('undo').hidden=mode!=='toko';$('reccopy').hidden=mode!=='toko';$('grav-wrap').hidden=mode!=='toko';$('ff-wrap').hidden=mode!=='vs';
  sizeAll();$('arena').scrollIntoView({block:'start'});document.activeElement&&document.activeElement.blur()}
 function togglePause(){if(!running)return;paused=!paused;$('pause').textContent=paused?'再開':'一時停止';$('result').textContent=paused?'一時停止中':''}
-function undo(){const p=players[0];if(mode!=='toko'||p.hist.length<2)return;p.hist.pop();const h=p.hist.pop();p.f=h.f.slice();p.idx=h.idx;if(p.rec)p.rec.length=h.idx;p.score=h.score;p.carry=h.carry;logRows.length=h.logs;$('logbody').innerHTML=logRows.length?'<ol>'+logRows.slice(-30).map(s=>'<li>'+s+'</li>').join('')+'</ol>':'まだ連鎖していません';p.dead=false;p.popCells=null;p.chain=0;p.msgT=0;p.phase='spawn';over=false;running=true;$('result').textContent=''}
+function undo(){const p=players[0];if(mode!=='toko'||p.hist.length<2)return;p.hist.pop();const h=p.hist.pop();p.f=h.f.slice();p.idx=h.idx;if(p.rec)p.rec.length=h.idx;p.score=h.score;p.carry=h.carry;p.best=h.best;showBest();logRows.length=h.logs;$('logbody').innerHTML=logRows.length?'<ol>'+logRows.slice(-30).map(s=>'<li>'+s+'</li>').join('')+'</ol>':'まだ連鎖していません';p.dead=false;p.popCells=null;p.chain=0;p.msgT=0;p.phase='spawn';over=false;running=true;$('result').textContent=''}
 $('aiplay').onclick=()=>{autoAI=!autoAI;$('aiplay').textContent=autoAI?'AIを止める':'AIに組ませる';const p=players[0];if(autoAI&&p&&p.cur&&p.phase==='move')startAI(p);if(!autoAI&&p)p.ai=null;document.activeElement&&document.activeElement.blur()};
 $('reccopy').onclick=()=>{const p=players[0];if(!p)return;const t='DTREC seed='+seed+' moves='+(p.rec||[]).join(',');$('recout').value=t;$('recwrap').hidden=false;try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$('recout').select()};
 $('start2').onclick=()=>$('start').onclick();const narrow=matchMedia('(max-width:520px)'),SHORT={'1手戻す':'戻す','一時停止':'停止','AIに組ませる':'AI','AIを止める':'AI停止','手順をコピー':'コピー'};[['qundo','undo'],['qpause','pause'],['qai','aiplay'],['qrec','reccopy']].forEach(([q,o])=>{const a=$(q),b=$(o);a.onclick=()=>b.click();a.addEventListener('mousedown',e=>e.preventDefault());const sync=()=>{a.hidden=b.hidden;const t=b.textContent;a.textContent=narrow.matches?(SHORT[t]||t):t};narrow.addEventListener('change',sync);new MutationObserver(sync).observe(b,{attributes:true,childList:true,characterData:true,subtree:true});sync()});$('start').onclick=()=>{start();if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>$('arena').scrollIntoView({block:'start',behavior:'smooth'}),50)};$('pause').onclick=togglePause;$('undo').onclick=undo;
