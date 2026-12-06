@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>KOF'99 ウィップ：ガード不能JC・ジャンプ攻撃の判定・屈D｜Come sono bravo?</title>
-<meta name="description" content="KOF&#x27;99ウィップの斜めJCのガード不能（猶予・追撃）、小中JCのガード硬直、ジャンプ攻撃の判定、屈DでGCCDを空振りさせる相手。">
+<meta name="description" content="KOF&#x27;99ウィップの斜めJCのガード不能（猶予・追撃）、小中JCのガード硬直、ジャンプ攻撃をGCCDされても着地屈ガードが間に合う性質、ジャンプ攻撃の判定、屈DでGCCDを空振りさせる相手。">
 <link rel="stylesheet" href="/assets/research.css">
 <style>.article{max-width:960px}.article table{width:100%;border-collapse:collapse}.article th,.article td{border:1px solid var(--line,#ccd);padding:6px 8px;overflow-wrap:anywhere;vertical-align:top;text-align:left}.article thead th{background:var(--soft,#eaf0ed)}.article td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}.article h2{margin-top:2rem}.article h3{margin-top:1.4rem}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}.lead{font-size:1.05em}.vt{display:inline-block;font-size:.85em;line-height:1.45;padding:0 6px;margin-left:4px;border:1px solid var(--line,#ccd);border-radius:4px;font-weight:600;white-space:nowrap}.legend{font-size:.92em;color:var(--sub,#555)}.src li{font-size:.92em}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h2{font-size:1.15em;margin-top:1.2rem}details.more h3{font-size:1.05em}figure{margin:14px 0}figure img{max-width:100%;height:auto;border:1px solid var(--line,#ccd)}figcaption{font-size:.9em;color:var(--sub,#555)}@media(max-width:700px){.article table{display:block;overflow-x:auto;font-size:13px;min-width:0;max-width:100%}.article th,.article td{min-width:72px}}</style>
 </head><body>
@@ -9,7 +9,7 @@
 <div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof99-top.html">KOF'99</a> / <a href="/research/kof99/index.html">研究アーカイブ</a> / <b>ウィップ</b></div></div>
 <main class="main"><div class="wrap article"><!-- chara-nav:start --><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof99-top.html#c-whip">KOF&#x27;99 キャラ選択</a><span>›</span><b>ウィップ</b></p><p class="cn-links"></p><details open><summary>攻略・研究ページ 1件</summary><ul><li><b>ガード不能JC・ジャンプ攻撃の判定・屈D</b></li></ul></details></nav><!-- chara-nav:end -->
 <h1>KOF'99 ウィップ：ガード不能JC・ジャンプ攻撃の判定・屈D</h1>
-<p class="lead">ウィップの斜めJCは、低い打点で当てるとガード不能になります。打点が低すぎて、立ちガードのガード判定がない部分を攻撃するためです。猶予は3Fくらいあり、慣れれば毎回ガード不能にできるレベルです。起き上がりに重ねれば詐欺飛びにもなります。ガード不能JCからは屈Dで追撃するのが安定です。</p>
+<p class="lead">ウィップの斜めJCは、低い打点で当てるとガード不能になります。打点が低すぎて、立ちガードのガード判定がない部分を攻撃するためです。猶予は3Fくらいあり、慣れれば毎回ガード不能にできるレベルです。起き上がりに重ねれば詐欺飛びにもなります。ガード不能JCからは屈Dで追撃するのが安定です。さらに、小ジャンプ攻撃のほとんどは、ガードさせた後にGCCDされても着地の屈ガードが間に合います（<a href="#gccd-landing">GCCDされても着地ガードが間に合う</a>）。</p>
 
 <h2>ガード不能JC</h2>
 <p>低JCはヒットストップがウィップ側5F・相手側13Fで、差し引き8Fです。ガード不能の打点にする猶予は、2015年には2F、2024年には「猶予3Fくらい」と書いています。</p>
@@ -37,6 +37,24 @@
 <p>補足：KOF'99のチョイの斜めJCも同じ仕組みですが、攻撃判定の上端が足元の20ドット上まであるので、小ジャンプでも通常ジャンプでも猶予は1Fです（<a href="/research/kof99/choi-guard-crush-unblockable-2021-2024.html#jc">チョイのガード不能JC</a>）。</p>
 <p>ほかの作品も含めた一覧は<a href="/research/kof-series/unblockable-jump-attacks.html">ガード不能ジャンプ攻撃（KOF'94〜2002）</a>にあります。KOF2000のウィップの斜めJCは攻撃判定の上端が足元の40ドット上まであり、ガード不能になりません。</p>
 
+
+<h2 id="gccd-landing">GCCDされても着地ガードが間に合う</h2>
+<p>ウィップは小ジャンプのJA・JB・JC・JD2段目・JCDをヒットかガードさせた後、着地に屈ガードを入れておくと、着地後の屈ガードポーズ中が無敵になります。ジャンプ攻撃をガードさせてGCCDされても、GCCDは空振りします。例えば小JCを真吾にガードさせてGCCDされても、着地屈ガードでGCCDが空振りします。</p>
+<table><thead><tr><th>ウィップの小ジャンプ攻撃</th><th>JA</th><th>JB</th><th>JC</th><th>JD</th><th>JCD</th></tr></thead><tbody>
+<tr><th scope="row">GCCDを着地屈ガードで空振り</th><td>〇</td><td>〇</td><td>〇</td><td>1段目✕<br>2段目〇</td><td>〇</td></tr>
+</tbody></table>
+<p class="legend">ジョンのGCCDに対して調べた結果です。</p>
+<ol class="flow">
+<li>小ジャンプ攻撃をガードさせる。</li>
+<li>着地前から屈ガード（1）を入力しておく。</li>
+<li>相手がGCCDを出しても、着地後の屈ガードポーズ中は無敵なので空振りする。</li>
+<li>空振りの隙に反撃する。</li>
+</ol>
+<p>着地硬直に確定するタイミングで出されたGCCDは避けられません。</p>
+<p>この無敵が5種類すべて（ウィップのJDは2段目）で起きるのは、KOF'99ではウィップ・香澄・香緋の3人だけです。K'・マキシマ・アンディ・ラルフは一部の技だけで、ほかの25キャラは5種類ともできません（<a href="/research/kof99/landing-crouch-guard-invincible-2015-2025.html">着地屈ガード無敵</a>）。</p>
+<h3>ガード不能JCと組み合わせる</h3>
+<p>低JCは、遅めに出して低い打点で当てればガード不能、それより早く当たってガードされても、GCCDは着地屈ガードで空振りさせられます。2015年の投稿では、低Jの上昇中にJCを出しても、GCCDを安定して屈ガードですかせそうだとしています。JAやJBでも起こせるので、中JBを早出しで突っ込み、着地に合わせてきた技を屈ガード無敵でかわす攻め方も考えられます（下の「2015年の立ち回り案」）。</p>
+<p>この性質について、本人は「相当強いと思うんですよね」と話しています。</p>
 
 <h2>小・中ジャンプJCのガード硬直</h2>
 <table><thead><tr><th>項目</th><th>フレーム</th></tr></thead><tbody>
@@ -71,7 +89,7 @@
 <li><b>かわし移動攻撃→屈B</b>：かわし移動攻撃はヒット時+9Fですが、屈B（発生8F）でつなぐ猶予は1Fです（<a href="/research/kof99/evasion-attacks-hitbox-recovery-2021-2025.html">かわし移動攻撃</a>）。</li>
 <li><b>GCかわし移動攻撃から</b>：2ゲージ必要なのが△です。</li>
 <li><b>JCDのカウンターヒット→ソニックスローター</b>（弱強、通常版・MAX版を問わない）：画面中央でも狙えますが、近くでJCDを当てないとソニックスローターが届きません（2003年のメモ）。</li>
-<li>ジャンプ攻撃の後の着地屈ガード無敵は、前小JのJA・JB・JC・JD2段目・JCDでできます（<a href="/research/kof99/landing-crouch-guard-invincible-2015-2025.html">着地屈ガード無敵</a>）。GCCDのガード時硬直差は−17Fです（<a href="/research/kof99/gccd-recovery-advantage-2021.html">GCCD硬直差</a>）。</li>
+<li>ウィップ自身のGCCDのガード時硬直差は−17Fです（<a href="/research/kof99/gccd-recovery-advantage-2021.html">GCCD硬直差</a>）。</li>
 </ul>
 </details>
 
@@ -98,6 +116,7 @@
 <ul class="src">
 <li>ガード不能JC：<a href="https://x.com/mot_csb/status/658161341148979200">低JC（2015/10/25）</a> ／ <a href="https://x.com/mot_csb/status/1356950464185556993">連続技（2021/2/3）</a> ／ <a href="https://x.com/mot_csb/status/1806866350708801601">猶予3Fくらい（2024/6/29）</a> ／ 打点と猶予・攻撃判定の形（2026/12/4追記） ／ <a href="https://comesonobravo.hatenadiary.org/entry/503851339.html">KOFシリーズ：ガード不能ジャンプ攻撃関係（2024/7/3）</a> ／ <a href="https://x.com/mot_csb/status/1055734697546772480">対戦動画での例（2018/10/26）</a></li>
 <li>判定：<a href="https://x.com/mot_csb/status/1357354389996904453">ガード硬直（2021/2/4）</a> ／ <a href="https://x.com/mot_csb/status/1356951513877241858">垂直JA・JC（2021/2/3）</a> ／ <a href="https://x.com/mot_csb/status/658931614521495553">99と2002の比較（2015/10/27）</a> ／ <a href="https://x.com/mot_csb/status/659128208156045312">低JCの判定画像（10/27）</a></li>
+<li>GCCDされても着地ガード：<a href="https://x.com/mot_csb/status/658156269316935680">小JC対真吾（2015/10/25）</a> ／ <a href="https://x.com/mot_csb/status/658580027563376640">前小Jで調査（2015/10/26）</a> ／ <a href="https://docs.google.com/spreadsheets/d/13k5d7ih9eUvwycxFk1j1wkckZ33KO5Dly_RuA4WvIpQ/edit">KOF99：GCCDされた場合の着地屈G無敵（Googleスプレッドシート）</a></li>
 <li>屈D：<a href="https://x.com/mot_csb/status/658186129099722756">京・キング（2015/10/25）</a> ／ <a href="https://x.com/mot_csb/status/1356951736993214466">紅丸・ラルフ（2021/2/3）</a> ／ <a href="https://x.com/mot_csb/status/1357353786566529025">リョウのGC前かわし（2021/2/4）</a></li>
 <li>そのほか：<a href="https://x.com/mot_csb/status/1396263428101066757">C投げ→屈A（2021/5/23）</a> ／ <a href="https://x.com/mot_csb/status/1683391851989204992">GCかわし移動始動（2023/7/24）</a> ／ <a href="https://x.com/mot_csb/status/1404449572747845633">低JD（2021/6/14）</a> ／ <a href="https://x.com/mot_csb/status/1394256360657678338">酒ストック（2021/5/17）</a> ／ <a href="/99memo.html">KOF'99についてのメモ（2003年）</a></li>
 <li>2015年の立ち回り案：<a href="https://x.com/mot_csb/status/658178892042113024">ムックを読む（2015/10/25）</a> ／ <a href="https://x.com/mot_csb/status/658180321771261952">キャラ性能評価</a> ／ <a href="https://x.com/mot_csb/status/658180729948409857">強い部分を押し付ける</a> ／ <a href="https://x.com/mot_csb/status/658593142413783040">端の対空ストライカー（10/26）</a> ／ <a href="https://x.com/mot_csb/status/658594823461449729">低JC早出しと守り（10/26）</a> ／ <a href="https://x.com/mot_csb/status/658596184651468800">高いJCでもガード不能（10/26）</a> ／ <a href="https://x.com/mot_csb/status/658627484322127872">中JB早出しのトラップ（10/26）</a> ／ <a href="https://x.com/mot_csb/status/658627735607050241">JBの後に投げ（10/26）</a> ／ <a href="https://x.com/mot_csb/status/659128782297497600">高JC・中JCD（10/27）</a></li>
