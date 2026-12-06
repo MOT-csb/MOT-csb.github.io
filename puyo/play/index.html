@@ -1020,7 +1020,7 @@ function draw(p,c){const ctx=c.getContext('2d');const w=W*cs,h=H*cs;ctx.fillStyl
  if(p.msgT>0&&p.lastMsg){ctx.font='bold '+Math.max(11,Math.round(cs*.5))+'px sans-serif';ctx.textAlign='center';const tw=ctx.measureText(p.lastMsg).width+12;ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(w/2-tw/2,h*.38,tw,cs*.9);ctx.fillStyle='#fff';ctx.fillText(p.lastMsg,w/2,h*.38+cs*.65)}
  if(p.dead){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#fff';ctx.font='bold '+Math.round(cs*.7)+'px sans-serif';ctx.textAlign='center';ctx.fillText('窒息',w/2,h/2)}}
 function drawNext(){for(let k=0;k<2;k++){const p=players[k];const c=nx[k],s=c._s,ctx=c.getContext('2d');ctx.clearRect(0,0,s,s*2);if(!p||!seq)continue;const pr=pairAt(p,0);blob(ctx,0,s,s,pr[0]);blob(ctx,0,0,s,pr[1])}}
-function hud(){players.forEach((p,i)=>{$('s'+i).innerHTML='<span class="moves">'+Math.max(p.idx,1)+'手目</span>　'+p.score+'点'+'<span class="best">'+(p.best?'最高 '+p.best.ch+'連鎖 '+p.best.sc+'点（'+p.best.idx+'手目で起爆）':'最高 まだ連鎖していません')+'</span>';$('w'+i).textContent=p.pending>0?'おじゃま予告 '+p.pending+'個':''});if(mode==='toko')$('w0').textContent=''}
+function hud(){players.forEach((p,i)=>{$('s'+i).innerHTML='<span class="moves">'+Math.max(p.idx,1)+'手目</span>　'+p.score+'点'+'<span class="best">'+(p.best?'最高 '+p.best.ch+'連鎖 '+p.best.sc+'点<br>（'+p.best.idx+'手目で起爆）':'最高 まだ連鎖していません')+'</span>';$('w'+i).textContent=p.pending>0?'おじゃま予告 '+p.pending+'個':''});if(mode==='toko')$('w0').textContent=''}
 function render(){draw(players[0],boards[0]);if(mode==='vs')draw(players[1],boards[1]);drawNext();hud()}
 
 // ---- loop
