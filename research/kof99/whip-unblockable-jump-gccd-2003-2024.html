@@ -12,7 +12,7 @@
 <p class="lead">ウィップの斜めJCは、低い打点で当てるとガード不能になります。打点が低すぎて、立ちガードのガード判定がない部分を攻撃するためです。猶予は3Fくらいあり、慣れれば毎回ガード不能にできるレベルです。起き上がりに重ねれば詐欺飛びにもなります。ガード不能JCからは屈Dで追撃するのが安定です。さらに、小ジャンプ攻撃のほとんどは、ガードさせた後にGCCDされても着地の屈ガードが間に合います（<a href="#gccd-landing">GCCDされても着地ガードが間に合う</a>）。</p>
 
 <h2>ガード不能JC</h2>
-<p>低JCはヒットストップがウィップ側5F・相手側13Fで、差し引き8Fです。ガード不能の打点にする猶予は、2015年には2F、2024年には「猶予3Fくらい」と書いています。</p>
+<p>低JCはヒットストップがウィップ側5F・相手側13Fで、差し引き8Fです（<a href="#hitstop">ジャンプ攻撃のヒットストップ</a>）。ガード不能の打点にする猶予は、2015年には2F、2024年には「猶予3Fくらい」と書いています。</p>
 <p>ガード不能JCからの連続技は次のとおりです。ガード不能をミスすることもあるので、おそらく屈Dが安定です。</p>
 <ul>
 <li>屈C</li>
@@ -56,14 +56,29 @@
 <p>低JCは、遅めに出して低い打点で当てればガード不能、それより早く当たってガードされても、GCCDは着地屈ガードで空振りさせられます。2015年の投稿では、低Jの上昇中にJCを出しても、GCCDを安定して屈ガードですかせそうだとしています。JAやJBでも起こせるので、中JBを早出しで突っ込み、着地に合わせてきた技を屈ガード無敵でかわす攻め方も考えられます（下の「2015年の立ち回り案」）。</p>
 <p>この性質について、本人は「相当強いと思うんですよね」と話しています。</p>
 
-<h2>小・中ジャンプJCのガード硬直</h2>
+<h2 id="hitstop">ジャンプ攻撃のヒットストップ：JCだけウィップ側が8F短い</h2>
+<p>ウィップのJCは、当たったときにウィップが5Fしか止まらず、相手は13F止まります。ウィップだけが8F先に動き出せるので、ガードさせたあとの有利が大きくなります。ほかのジャンプ攻撃は、JDの1段目を除いて両者11Fずつの普通の止まり方です。</p>
+<p>ヒットストップ（攻撃が当たったときに両者が止まる時間）は、技の動作のコマごとに決まっています（<a href="/research/kof2002/hitstop-frame-meter.html">KOF2002のヒットストップの種類</a>と同じ作りです）。下の表は、ヒットでもガードでも同じ値です。ヒットのときだけ、相手側が1F遅れて動き出します（JCなら14F）。</p>
+<table><thead><tr><th>ジャンプ攻撃</th><th>ウィップ側</th><th>相手側</th><th>ウィップが先に動ける</th></tr></thead><tbody>
+<tr><th scope="row">JA</th><td class="num">11F</td><td class="num">11F</td><td>0F</td></tr>
+<tr><th scope="row">JB</th><td class="num">11F</td><td class="num">11F</td><td>0F</td></tr>
+<tr><th scope="row">斜めJC、垂直小JC</th><td class="num">5F</td><td class="num">13F</td><td>8F</td></tr>
+<tr><th scope="row">垂直通常JC</th><td>攻撃判定の最初の3F：5F<br>最後の2F：11F</td><td>13F<br>11F</td><td>8F<br>0F</td></tr>
+<tr><th scope="row">JD（小ジャンプ・斜め通常ジャンプ）</th><td>1段目：8F<br>2段目：11F</td><td>11F<br>11F</td><td>3F<br>0F</td></tr>
+<tr><th scope="row">垂直通常JD</th><td class="num">11F</td><td class="num">11F</td><td>0F</td></tr>
+<tr><th scope="row">JCD</th><td class="num">11F</td><td class="num">11F</td><td>0F</td></tr>
+</tbody></table>
+<p class="legend">小ジャンプは垂直・斜めとも同じ技で、中ジャンプは小ジャンプ、大ジャンプは通常ジャンプと同じ技が出ます（斜めJCは、小・中・通常・大のどれでも5F・13F）。垂直通常JCは、出始めの3Fに当てると5F・13F、持続の終わり際の2Fに当てると11F・11Fです。</p>
+<h3>ほかのキャラとの比較</h3>
+<p>KOF'99のほかのキャラ（テリー・真吾は未計測）のジャンプ攻撃（小ジャンプ・通常ジャンプ、垂直・斜めのA・B・C・D・CD）は、すべて両者11Fです。例外は舞の小ジャンプJC・斜めJCの出始めの3Fが両者7Fになるだけで、攻撃側だけ短く止まるジャンプ攻撃はウィップのJCとJD1段目しかありません。KOF2002では、ウィップの近距離立ちD・遠距離立ちA・しゃがみAが同じ5F・13Fです（<a href="/research/kof2002/hitstop-frame-meter.html">ヒットストップの長さ</a>）。</p>
+<h3>小・中ジャンプJCのガード硬直</h3>
 <table><thead><tr><th>項目</th><th>フレーム</th></tr></thead><tbody>
 <tr><th scope="row">ウィップ側のヒットストップ</th><td class="num">5F</td></tr>
 <tr><th scope="row">相手側のヒットストップ</th><td class="num">13F</td></tr>
 <tr><th scope="row">相手側のガード硬直</th><td class="num">17F</td></tr>
 <tr><th scope="row">相手側の実質のガード硬直</th><td class="num">25F</td></tr>
 </tbody></table>
-<p class="legend">参考：KOF'98の小・中ジャンプ強攻撃のガード硬直は9F、KOF2002は17Fです。</p>
+<p class="legend">実質のガード硬直は、ウィップが動き出してから相手が動けるまで（ヒットストップの差8F＋ガード硬直17F）。参考：KOF'98の小・中ジャンプ強攻撃のガード硬直は9F、KOF2002は17Fです。</p>
 
 <h2>ジャンプ攻撃の判定</h2>
 <ul>
@@ -115,6 +130,7 @@
 <h2>出典</h2>
 <ul class="src">
 <li>ガード不能JC：<a href="https://x.com/mot_csb/status/658161341148979200">低JC（2015/10/25）</a> ／ <a href="https://x.com/mot_csb/status/1356950464185556993">連続技（2021/2/3）</a> ／ <a href="https://x.com/mot_csb/status/1806866350708801601">猶予3Fくらい（2024/6/29）</a> ／ 打点と猶予・攻撃判定の形（2026/12/4追記） ／ <a href="https://comesonobravo.hatenadiary.org/entry/503851339.html">KOFシリーズ：ガード不能ジャンプ攻撃関係（2024/7/3）</a> ／ <a href="https://x.com/mot_csb/status/1055734697546772480">対戦動画での例（2018/10/26）</a></li>
+<li>ジャンプ攻撃のヒットストップ：全キャラのジャンプ攻撃を計測（2026/12/6追記）</li>
 <li>判定：<a href="https://x.com/mot_csb/status/1357354389996904453">ガード硬直（2021/2/4）</a> ／ <a href="https://x.com/mot_csb/status/1356951513877241858">垂直JA・JC（2021/2/3）</a> ／ <a href="https://x.com/mot_csb/status/658931614521495553">99と2002の比較（2015/10/27）</a> ／ <a href="https://x.com/mot_csb/status/659128208156045312">低JCの判定画像（10/27）</a></li>
 <li>GCCDされても着地ガード：<a href="https://x.com/mot_csb/status/658156269316935680">小JC対真吾（2015/10/25）</a> ／ <a href="https://x.com/mot_csb/status/658580027563376640">前小Jで調査（2015/10/26）</a> ／ <a href="https://docs.google.com/spreadsheets/d/13k5d7ih9eUvwycxFk1j1wkckZ33KO5Dly_RuA4WvIpQ/edit">KOF99：GCCDされた場合の着地屈G無敵（Googleスプレッドシート）</a></li>
 <li>屈D：<a href="https://x.com/mot_csb/status/658186129099722756">京・キング（2015/10/25）</a> ／ <a href="https://x.com/mot_csb/status/1356951736993214466">紅丸・ラルフ（2021/2/3）</a> ／ <a href="https://x.com/mot_csb/status/1357353786566529025">リョウのGC前かわし（2021/2/4）</a></li>
