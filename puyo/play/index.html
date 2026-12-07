@@ -22,6 +22,7 @@ canvas.board{background:#14212f;border:4px solid #283f57;border-radius:8px;displ
 .pad.on{display:flex}
 .quick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 0}
 .quick button{font-size:13px;padding:3px 10px;border-radius:8px}
+#markbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:8px 0 0;font-size:13px}#markbar label{white-space:nowrap}#markbar .mc{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px}#markbar button[aria-pressed="true"]{outline:3px solid #6da9f0}#b0.marking{cursor:crosshair}
 @media (max-width:520px){.quick{gap:4px}.quick button{font-size:12px;padding:3px 7px}}
 .pad button{font-size:20px;border-radius:12px;touch-action:none;width:58px;height:58px;padding:0}
 .dpad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:4px}
@@ -64,6 +65,8 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <div class="nexts" id="nx1"><span>NEXT</span><canvas id="n1a"></canvas></div>
 </div>
 <div class="quick" id="quick"><button type="button" id="qundo" hidden>1手戻す</button><button type="button" id="start2">はじめる</button><button type="button" id="qpause">一時停止</button><button type="button" id="qai">AIに組ませる</button><button type="button" id="qrec" hidden>手順をコピー</button></div>
+<div id="markbar"><button type="button" id="markon" aria-pressed="false">書き込み</button><span id="markcols"></span><label><input type="checkbox" id="marktent"> 仮置き（半透明）</label><button type="button" id="markany">どの色でも</button><button type="button" id="markerase" aria-pressed="false">消しゴム</button><button type="button" id="markclear">書き込みを全部消す</button></div>
+<p class="hint" id="markhint" hidden>書き込み中：あなたの盤面のマスをクリックすると、選んだ色のぷよを書き込みます。2色以上を選ぶと「どれかの色が入る」ぷよ（色を分けて表示）、「仮置き」で半透明になります。書き込みはゲームには影響せず、「手順をコピー」に marks= として付きます。</p>
 <div class="pad" id="pad">
 <div class="dpad"><button type="button" data-k="L" aria-label="左へ">◀</button><button type="button" data-k="D" aria-label="下へ">▼</button><button type="button" data-k="R" aria-label="右へ">▶</button></div><div class="rot"><button type="button" data-k="RL" aria-label="左回転">↺</button><button type="button" data-k="RR" aria-label="右回転">↻</button></div>
 </div>
@@ -1018,11 +1021,32 @@ function draw(p,c){const ctx=c.getContext('2d');const w=W*cs,h=H*cs;ctx.fillStyl
  if(!p)return;const pop=p.popCells?new Set(p.popCells):null;
  for(let i=0;i<N;i++){const v=p.f[i];if(!v)continue;const x=i%W,y=(i/W)|0;blob(ctx,x*cs,y*cs,cs,v,pop&&pop.has(i)?((frame>>2)&1?.25:1):(y===0?.6:1))}
  if(p.cur&&p.phase==='move')for(const[x,y,v]of cells(p.cur,p.cur.x,p.cur.y,p.cur.r))if(y>=0)blob(ctx,x*cs,y*cs,cs,v);
+ if(c===boards[0])drawMarks(ctx);
  if(p.msgT>0&&p.lastMsg){ctx.font='bold '+Math.max(11,Math.round(cs*.5))+'px sans-serif';ctx.textAlign='center';const tw=ctx.measureText(p.lastMsg).width+12;ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(w/2-tw/2,h*.38,tw,cs*.9);ctx.fillStyle='#fff';ctx.fillText(p.lastMsg,w/2,h*.38+cs*.65)}
  if(p.dead){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#fff';ctx.font='bold '+Math.round(cs*.7)+'px sans-serif';ctx.textAlign='center';ctx.fillText('窒息',w/2,h/2)}}
 function drawNext(){for(let k=0;k<2;k++){const p=players[k];const c=nx[k],s=c._s,ctx=c.getContext('2d');ctx.clearRect(0,0,s,s*2);if(!p||!seq)continue;const pr=pairAt(p,0);blob(ctx,0,s,s,pr[0]);blob(ctx,0,0,s,pr[1])}}
 function hud(){players.forEach((p,i)=>{$('s'+i).innerHTML='<span class="moves">'+Math.max(p.idx,1)+'手目</span>　'+p.score+'点'+'<span class="best">'+(p.best?'最高 '+p.best.ch+'連鎖 '+p.best.sc+'点<br>（'+p.best.idx+'手目で起爆）':'最高 まだ連鎖していません')+'</span>';$('w'+i).textContent=p.pending>0?'おじゃま予告 '+p.pending+'個':''});if(mode==='toko')$('w0').textContent=''}
 function render(){draw(players[0],boards[0]);if(mode==='vs')draw(players[1],boards[1]);drawNext();hud()}
+
+// ---- 書き込み（12/7 MOT依頼）：盤面に「どれかの色が入る」ぷよ・仮置きの半透明ぷよを書き込む。ゲームには影響しない
+const marks=new Map();let marking=false,erasing=false,markAny=false;const MLET='?bcdef';
+function markTok(m){return (m.tent?'~':'')+(m.any?'*':m.cols.map(v=>MLET[v]).join(''))}
+function drawMarks(ctx){for(const[i,m]of marks){const x=(i%W)*cs,y=((i/W)|0)*cs,r=cs*.44,cx=x+cs/2,cy=y+cs/2;ctx.globalAlpha=m.tent?.45:1;
+ if(m.any){ctx.fillStyle='#eef3f8';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.fillStyle='#334';ctx.font='bold '+Math.round(cs*.55)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',cx,cy+1);ctx.textBaseline='alphabetic'}
+ else{const n=m.cols.length;m.cols.forEach((v,k)=>{ctx.fillStyle=COL[v];ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,-Math.PI/2+k*2*Math.PI/n,-Math.PI/2+(k+1)*2*Math.PI/n);ctx.closePath();ctx.fill()});if(n>1){ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke()}}
+ if(m.tent){ctx.globalAlpha=1;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.setLineDash([3,2]);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.setLineDash([])}ctx.globalAlpha=1}}
+function markSel(){const cols=[...document.querySelectorAll('#markcols input:checked')].map(x=>+x.value);return {cols,tent:$('marktent').checked||markAny,any:markAny}}
+$('markcols').innerHTML=[1,2,3,4,5].map(v=>'<label><input type="checkbox" value="'+v+'"'+(v===1?' checked':'')+'> <span class="mc" style="background:'+COL[v]+'"></span> '+'赤青黄緑紫'[v-1]+'</label>').join(' ');
+function markUI(){$('markon').setAttribute('aria-pressed',marking);$('markerase').setAttribute('aria-pressed',erasing);$('markany').setAttribute('aria-pressed',markAny);$('markhint').hidden=!marking;boards[0].classList.toggle('marking',marking)}
+$('markon').onclick=()=>{marking=!marking;if(!marking){erasing=false}markUI()};
+$('markerase').onclick=()=>{erasing=!erasing;if(erasing){marking=true;markAny=false}markUI()};
+$('markany').onclick=()=>{markAny=!markAny;if(markAny){marking=true;erasing=false}markUI()};
+document.querySelectorAll('#markcols input').forEach(b=>b.addEventListener('change',()=>{markAny=false;erasing=false;marking=true;markUI()}));
+$('markclear').onclick=()=>{marks.clear();render()};
+boards[0].addEventListener('click',e=>{if(!marking)return;const rc=boards[0].getBoundingClientRect();const x=Math.floor((e.clientX-rc.left)/cs),y=Math.floor((e.clientY-rc.top)/cs);if(x<0||x>=W||y<0||y>=H)return;const i=y*W+x;
+ if(erasing){marks.delete(i);render();return}const m=markSel();if(!m.any&&!m.cols.length)return;if(!m.any&&m.cols.length===1&&!m.tent&&false)return;
+ const old=marks.get(i);if(old&&markTok(old)===markTok(m))marks.delete(i);else marks.set(i,m);render()});
+function marksText(){return [...marks].sort((a,b)=>a[0]-b[0]).map(([i,m])=>((i%W)+1)+'-'+(H-((i/W)|0))+':'+markTok(m)).join(',')}
 
 // ---- loop
 let acc=0,last=0;
@@ -1044,7 +1068,7 @@ function start(){if($('newseed').checked)$('seed').value='';mode=$('mode').value
 function togglePause(){if(!running)return;paused=!paused;$('pause').textContent=paused?'再開':'一時停止';$('result').textContent=paused?'一時停止中':''}
 function undo(){const p=players[0];if(mode!=='toko'||p.hist.length<2)return;p.hist.pop();const h=p.hist.pop();p.f=h.f.slice();p.idx=h.idx;if(p.rec)p.rec.length=h.idx;p.score=h.score;p.carry=h.carry;p.best=h.best;logRows.length=h.logs;$('logbody').innerHTML=logRows.length?'<ol>'+logRows.slice(-30).map(s=>'<li>'+s+'</li>').join('')+'</ol>':'まだ連鎖していません';p.dead=false;p.popCells=null;p.chain=0;p.msgT=0;p.phase='spawn';over=false;running=true;$('result').textContent=''}
 $('aiplay').onclick=()=>{autoAI=!autoAI;$('aiplay').textContent=autoAI?'AIを止める':'AIに組ませる';const p=players[0];if(autoAI&&p&&p.cur&&p.phase==='move')startAI(p);if(!autoAI&&p)p.ai=null;document.activeElement&&document.activeElement.blur()};
-$('reccopy').onclick=()=>{const p=players[0];if(!p)return;const t='DTREC seed='+seed+' moves='+(p.rec||[]).join(',');$('recout').value=t;$('recwrap').hidden=false;try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$('recout').select()};
+$('reccopy').onclick=()=>{const p=players[0];if(!p)return;const t='DTREC seed='+seed+' moves='+(p.rec||[]).join(',')+(marks.size?' marks='+marksText():'');$('recout').value=t;$('recwrap').hidden=false;try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}$('recout').select()};
 $('start2').onclick=()=>$('start').onclick();const narrow=matchMedia('(max-width:520px)'),SHORT={'1手戻す':'戻す','一時停止':'停止','AIに組ませる':'AI','AIを止める':'AI停止','手順をコピー':'コピー'};[['qundo','undo'],['qpause','pause'],['qai','aiplay'],['qrec','reccopy']].forEach(([q,o])=>{const a=$(q),b=$(o);a.onclick=()=>b.click();a.addEventListener('mousedown',e=>e.preventDefault());const sync=()=>{a.hidden=b.hidden;const t=b.textContent;a.textContent=narrow.matches?(SHORT[t]||t):t};narrow.addEventListener('change',sync);new MutationObserver(sync).observe(b,{attributes:true,childList:true,characterData:true,subtree:true});sync()});$('start').onclick=()=>{start();if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>$('arena').scrollIntoView({block:'start',behavior:'smooth'}),50)};$('pause').onclick=togglePause;$('undo').onclick=undo;
 $('mode').onchange=()=>{const m=$('mode').value;$('lvl-wrap').hidden=m!=='vs';$('undo').hidden=m!=='toko';$('reccopy').hidden=m!=='toko';$('grav-wrap').hidden=m!=='toko';$('ff-wrap').hidden=m!=='vs'};
 addEventListener('resize',()=>sizeAll());
