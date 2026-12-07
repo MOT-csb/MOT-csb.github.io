@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KOF'98 GCCDされた時だけ出るキャンセル仕込み（入力タイミング）｜Come sono bravo?</title><meta name="description" content="KOF'98で通常技にGCCDされた時だけキャンセルで必殺技・特殊技を出す仕込みの入力タイミングをフレームメーターで説明します。GCCDの光で攻撃側は10F止まり、その間はコマンドの読み取りも止まります。表クリスの屈A→ディレクションチェンジで38キャラのGCCDとの相性も調べました。">
+<title>KOF'98 GCCDされた時だけ出るキャンセル仕込み（入力タイミング）｜Come sono bravo?</title><meta name="description" content="KOF'98で通常技にGCCDされた時だけキャンセルで必殺技・特殊技を出す仕込みの入力タイミングをフレームメーターで説明します。GCCDの光で攻撃側は10F止まり、その間はコマンドの読み取りも止まります。表クリスの屈A→ディレクションチェンジで38キャラのGCCDとの相性も調べました。GC緊急回避された時も同じように技が出ます。">
 <link rel="stylesheet" href="/assets/research.css">
 <style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.5em;vertical-align:top}.article th{background:var(--soft,#eff3f0)}.scroll{overflow-x:auto}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--accent,#245e47);background:var(--soft,#f4f7f5)}.fm-title{margin:18px 0 2px}.fm{margin:4px 0}.fm-row{display:grid;grid-template-columns:8em repeat(var(--n),1fr);gap:1px;align-items:center;margin:2px 0}.fm-row>span:first-child{font-size:.85em;padding-right:6px;white-space:nowrap}.fm-c{height:20px;border-radius:2px;font-size:.62em;line-height:20px;text-align:center;overflow:hidden;white-space:nowrap}.fm-n{font-size:.68em;text-align:center;color:#666;overflow:visible;white-space:nowrap}.c-go{background:#cfd4da}.c-atk{background:#d9534f}.c-stop{background:#e0913a}.c-frz{background:#8e44ad}.c-cx{background:#5cb85c}.c-ok{background:#1e7e34}.c-inv{background:#5bc0de}.c-free{background:#f4f5f7;box-shadow:inset 0 0 0 1px #d0d4da}.c-grd{background:#a9b3bf}.c-gcc{background:#e8c3a8}.c-in{background:#fff;box-shadow:inset 0 0 0 1px #d8dce2;color:#333;font-weight:700}.fm-legend{font-size:.85em;margin:6px 0 14px;line-height:1.9}.fm-legend i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin:0 4px 0 10px}@media(max-width:600px){.fm-row{grid-template-columns:4.6em repeat(var(--n),1fr);gap:0}.fm-row>span:first-child{white-space:normal;font-size:.68em;line-height:1.2}.fm-c{height:18px;border-radius:0;box-shadow:inset -1px 0 0 rgba(255,255,255,.35);font-size:.5em}.fm-n.opt{visibility:hidden}}</style></head>
 <body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/#works">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
 <div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof98-top.html">KOF'98</a> / <a href="/research/kof98/index.html">研究アーカイブ</a> / <b>GCCDされた時だけ出るキャンセル仕込み</b></div></div>
 <main class="main"><div class="wrap article">
 <h1>KOF'98 GCCDされた時だけ出るキャンセル仕込み（入力タイミング）</h1>
-<p class="lead">KOF'98では、通常技をGCCDされると攻撃側が<strong>10F止まり、その間はコマンドの読み取りも止まります</strong>。止まる前にコマンドのレバー部分を入れ終え、ボタンを止まっている間に押して最後のFまで押し続けると、<strong>GCCDされた時だけキャンセルで必殺技が出ます</strong>。表クリスの屈A→ディレクションチェンジ（623＋C）なら、ボタンを17F目か18F目に押して押しっぱなしにすると、GCCDされなければ何も出ず、GCCDされた時だけディレクションチェンジが出て、京や庵のGCCDをつかみます。</p>
+<p class="lead">KOF'98では、通常技をGCCDされると攻撃側が<strong>10F止まり、その間はコマンドの読み取りも止まります</strong>。止まる前にコマンドのレバー部分を入れ終え、ボタンを止まっている間に押して最後のFまで押し続けると、<strong>GCCDされた時だけキャンセルで必殺技が出ます</strong>。表クリスの屈A→ディレクションチェンジ（623＋C）なら、ボタンを17F目か18F目に押して押しっぱなしにすると、GCCDされなければ何も出ず、GCCDされた時だけディレクションチェンジが出て、京や庵のGCCDをつかみます。ただし、GC緊急回避（ガード中にA＋Bの前転・後転）でも攻撃側は同じように止まるので、<strong>GC緊急回避された時も同じFに技が出て、空振りします</strong>。</p>
 <p class="legend">記号：数字はレバー方向（2＝下、3＝右下、6＝前）。≫＝キャンセルでつなぐ。GCCD＝ガードキャンセルふっとばし攻撃（ガード中にC＋D）。フレームは屈Aの動作の最初のFを1F目として数えます。1P側（右向き）の入力で書いていますが、2P側でも同じ結果です。</p>
 
 <h2>原則：同じ入力でも、GCCDされたかどうかで結果が変わる</h2>
@@ -15,6 +15,7 @@
 <div class="scroll"><table><thead><tr><th>相手の行動</th><th>クリスに起きること</th></tr></thead><tbody>
 <tr><td>GCCDした</td><td>止まっている間に押したCが、止まり終わったFに読まれてキャンセルが成立し、29F目からディレクションチェンジが出ます。ディレクションチェンジは出始めから食らい判定がないのでGCCDをすり抜け、GCCDの動作が終わる前に京をつかみます（53F目）。</td></tr>
 <tr><td>GCCDしなかった</td><td>キャンセル受付は18F目で終わり、その後に読まれたコマンドは捨てられます。ディレクションチェンジも屈Cも出ず、24F目から普通に動けます。</td></tr>
+<tr><td>GC緊急回避した</td><td>GCCDの時と同じく止まり、29F目からディレクションチェンジが出ます。京は転がって離れる（前転ならクリスの後ろへ抜ける）ので空振りします。→ <a href="#gcab">GC緊急回避された場合</a></td></tr>
 </tbody></table></div>
 
 <h2>フレームメーター</h2>
@@ -59,7 +60,7 @@
 <li>3を入れた後にレバーを2や5に戻しても、結果は同じです（5に戻すとGCCDなしの時は屈Cの代わりに立ちCが出ます）。</li>
 </ul>
 
-<h2>実戦での使い道</h2>
+<h2 id="tsukaimichi">実戦での使い道</h2>
 <p>2016年3月、この仕込みでGCCDをつかめることを試した記録があります。</p>
 <blockquote>表京と庵のGCCDをつかめるのを確認<br><br>このネタが実戦でも使えるのか気になる<br>常識すぎて話題になってない感じなのかな</blockquote>
 <p class="small">（<a href="https://x.com/mot_csb/status/714099624693268481">2016/03/27 23:39</a>）</p>
@@ -97,6 +98,20 @@
 <p>特殊技も同じように仕込めますが、ボタンを押せるFが違います。京の近距離立ちC≫3＋D（八拾八式）では、近Cがガードされてヒットストップが明けたF（GCCDが出るF）から数えて<strong>6F目か7F目に3＋Dを押す</strong>と、GCCDされた時だけ、止まり終わったF（7F目に押した場合はその次のF）に八拾八式が出ます。押す長さは3F以上なら同じで、それより前でも後でも出ません。GCCDされなかった時は何も出ません。</p>
 <ul><li>必殺技（コマンド技）は止まっている間ならいつ押し始めてもよく、最後のFまで押し続ければ読まれます。特殊技の受付が2Fだけなのは、特殊技・通常技のボタンが押してから少し遅れて読まれる作りのためと考えられますが、この違いの理由はまだ調べていません。</li></ul>
 
+<h2 id="gcab">GC緊急回避された場合も同じように出る</h2>
+<p>止まるのはGCCDだけではありません。屈Aを京にGC緊急回避されると、クリスはGCCDの時と同じFから止まり、仕込んだディレクションチェンジが同じ29F目に出ます。仕込みは「GCCDされた時だけ」ではなく「ガードキャンセルされた時だけ」出るもので、GCCDとGC緊急回避は区別できません。</p>
+<div class="scroll"><table><thead><tr><th>京の行動（17F目から）</th><th>ディレクションチェンジ</th><th>京が動けるF</th><th>クリスが動けるF</th></tr></thead><tbody>
+<tr><td>GCCD</td><td>29F目から出て、京をつかむ</td><td>—</td><td>—</td></tr>
+<tr><td>GC前転（A＋B）</td><td>29F目から出て、空振り（京はクリスの後ろへ抜ける）</td><td>52F目</td><td>89F目ごろ</td></tr>
+<tr><td>GC後転（後ろ＋A＋B）</td><td>29F目から出て、空振り（京は後ろへ離れる）</td><td>52F目</td><td>89F目ごろ</td></tr>
+<tr><td>何もしない</td><td>出ない</td><td colspan="2">（上のフレームメーターのとおり）</td></tr>
+</tbody></table></div>
+<ul>
+<li>京は転がり終わってから40F近く、空振りしたディレクションチェンジの終わりを待つことになり、反撃が間に合います。2016年に予想されていた「GC後転でディレクを出させて反撃」（<a href="#tsukaimichi">実戦での使い道</a>の引用）は、このとおりに成り立ちます。前転でも同じです。</li>
+<li>特殊技の仕込み（京の近C≫3＋D）でも、表クリスにGC緊急回避されると、GCCDの時と同じFに八拾八式が出て空振りしました。</li>
+<li>仕込みのボタンを19F目以降に押して、GCCDなしでも屈Cが暴発する入力の場合も、GC緊急回避された時はディレクションチェンジが出るはずです（止まり方が同じため。この入力では試していません）。</li>
+</ul>
+
 <h2>似ているが別の話</h2>
 <ul>
 <li><strong>超必殺技の暗転とGCCD：</strong>表リョウの立CD≫弱覇王翔吼拳に大門がGCCDすると、GCCDの暗転・停止が終わってから覇王翔吼拳の暗転が入り、GCCDが空振りします。仕込みではなく暗転の順番の話です。→ <a href="./daimon-gccd-startup-freeze-2015-2021.html">大門：GCCD発生・強制停止と反撃</a></li>
@@ -125,6 +140,7 @@
 <li>表クリス対京（距離40ドット、京はしゃがみガード、GCCDは最速）で、レバーの最後の方向のF（13通り）× Cを押すF × 押す長さ（2・4・8・15F）を総当たりし、GCCDあり・なしで比べました（2,288通り）。京の屈A≫236＋Cも同じ方法で調べました（2,880通り）。</li>
 <li>GCCDの受付と止まる時間は、京の屈Aに対して8キャラ（京・大門・ロバート・ちづる・庵・クリス・レオナ・アテナ）のGCCDで調べ、1P・2Pを入れ替えても同じでした。表クリスの入力タイミングも1P・2Pで同じでした。</li>
 <li>38キャラの表は、上のフレームメーターの入力（3を9F目、Cを17F目から15F押しっぱなし）で調べました。</li>
+<li>GC緊急回避は、表クリス対京（屈A≫仕込みディレクションチェンジ）と京対表クリス（近C≫仕込み3＋D）で、前転・後転の両方を調べました。</li>
 <li>ディレクションチェンジの食らい判定がないのは29〜45F目です。京のGCCDの攻撃判定は31〜34F目に出ます。</li>
 </ul></details>
 
