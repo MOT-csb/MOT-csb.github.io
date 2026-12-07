@@ -65,7 +65,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <div class="nexts" id="nx1"><span>NEXT</span><canvas id="n1a"></canvas></div>
 </div>
 <div class="quick" id="quick"><button type="button" id="qundo" hidden>1手戻す</button><button type="button" id="start2">はじめる</button><button type="button" id="qpause">一時停止</button><button type="button" id="qai">AIに組ませる</button><button type="button" id="qrec" hidden>手順をコピー</button></div>
-<div id="markbar"><button type="button" id="markon" aria-pressed="false">書き込み</button><span id="markcols"></span><label><input type="checkbox" id="marktent"> 仮置き（半透明）</label><button type="button" id="markany">どの色でも</button><button type="button" id="markerase" aria-pressed="false">消しゴム</button><button type="button" id="markclear">書き込みを全部消す</button></div>
+<div id="markbar"><button type="button" id="markon" aria-pressed="false">書き込み</button><span id="markcols"></span><label><input type="checkbox" id="marktent"> 仮置き（半透明）</label><button type="button" id="markany">どの色でも</button><button type="button" id="markerase" aria-pressed="false">消しゴム</button><button type="button" id="markclear">書き込みを全部消す</button><button type="button" id="markpng">ぷよ図を保存（画像）</button></div>
 <p class="hint" id="markhint" hidden>書き込み中：あなたの盤面のマスをクリックすると、選んだ色のぷよを書き込みます。2色以上を選ぶと「どれかの色が入る」ぷよ（色を分けて表示）、「仮置き」で半透明になります。書き込みはゲームには影響せず、「手順をコピー」に marks= として付きます。</p>
 <div class="pad" id="pad">
 <div class="dpad"><button type="button" data-k="L" aria-label="左へ">◀</button><button type="button" data-k="D" aria-label="下へ">▼</button><button type="button" data-k="R" aria-label="右へ">▶</button></div><div class="rot"><button type="button" data-k="RL" aria-label="左回転">↺</button><button type="button" data-k="RR" aria-label="右回転">↻</button></div>
@@ -1020,8 +1020,8 @@ function draw(p,c){const ctx=c.getContext('2d');const w=W*cs,h=H*cs;ctx.fillStyl
  ctx.strokeStyle='rgba(255,90,90,.55)';ctx.lineWidth=2;const xx=2*cs,yy=cs;ctx.beginPath();ctx.moveTo(xx+cs*.25,yy+cs*.25);ctx.lineTo(xx+cs*.75,yy+cs*.75);ctx.moveTo(xx+cs*.75,yy+cs*.25);ctx.lineTo(xx+cs*.25,yy+cs*.75);ctx.stroke();
  if(!p)return;const pop=p.popCells?new Set(p.popCells):null;
  for(let i=0;i<N;i++){const v=p.f[i];if(!v)continue;const x=i%W,y=(i/W)|0;blob(ctx,x*cs,y*cs,cs,v,pop&&pop.has(i)?((frame>>2)&1?.25:1):(y===0?.6:1))}
- if(p.cur&&p.phase==='move')for(const[x,y,v]of cells(p.cur,p.cur.x,p.cur.y,p.cur.r))if(y>=0)blob(ctx,x*cs,y*cs,cs,v);
- if(c===boards[0])drawMarks(ctx);
+ if(p.cur&&p.phase==='move'&&!c._marks)for(const[x,y,v]of cells(p.cur,p.cur.x,p.cur.y,p.cur.r))if(y>=0)blob(ctx,x*cs,y*cs,cs,v);
+ if(c===boards[0]||c._marks)drawMarks(ctx);
  if(p.msgT>0&&p.lastMsg){ctx.font='bold '+Math.max(11,Math.round(cs*.5))+'px sans-serif';ctx.textAlign='center';const tw=ctx.measureText(p.lastMsg).width+12;ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(w/2-tw/2,h*.38,tw,cs*.9);ctx.fillStyle='#fff';ctx.fillText(p.lastMsg,w/2,h*.38+cs*.65)}
  if(p.dead){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#fff';ctx.font='bold '+Math.round(cs*.7)+'px sans-serif';ctx.textAlign='center';ctx.fillText('窒息',w/2,h/2)}}
 function drawNext(){for(let k=0;k<2;k++){const p=players[k];const c=nx[k],s=c._s,ctx=c.getContext('2d');ctx.clearRect(0,0,s,s*2);if(!p||!seq)continue;const pr=pairAt(p,0);blob(ctx,0,s,s,pr[0]);blob(ctx,0,0,s,pr[1])}}
@@ -1046,6 +1046,7 @@ $('markclear').onclick=()=>{marks.clear();render()};
 boards[0].addEventListener('click',e=>{if(!marking)return;const rc=boards[0].getBoundingClientRect();const x=Math.floor((e.clientX-rc.left)/cs),y=Math.floor((e.clientY-rc.top)/cs);if(x<0||x>=W||y<0||y>=H)return;const i=y*W+x;
  if(erasing){marks.delete(i);render();return}const m=markSel();if(!m.any&&!m.cols.length)return;if(!m.any&&m.cols.length===1&&!m.tent&&false)return;
  const old=marks.get(i);if(old&&markTok(old)===markTok(m))marks.delete(i);else marks.set(i,m);render()});
+$('markpng').onclick=()=>{const c=document.createElement('canvas'),k=2,s0=cs;cs=40;c.width=W*cs*k;c.height=H*cs*k;c._marks=1;c.getContext('2d').setTransform(k,0,0,k,0,0);draw(players[0],c);cs=s0;const a=document.createElement('a');a.download='puyo-'+(seed||'board')+'-'+Math.max(players[0]?players[0].idx:1,1)+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()};
 function marksText(){return [...marks].sort((a,b)=>a[0]-b[0]).map(([i,m])=>((i%W)+1)+'-'+(H-((i/W)|0))+':'+markTok(m)).join(',')}
 
 // ---- loop
