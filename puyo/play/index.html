@@ -1031,10 +1031,10 @@ function render(){draw(players[0],boards[0]);if(mode==='vs')draw(players[1],boar
 // ---- 書き込み（12/7 MOT依頼）：盤面に「どれかの色が入る」ぷよ・仮置きの半透明ぷよを書き込む。ゲームには影響しない
 const marks=new Map();let marking=false,erasing=false,markAny=false;const MLET='?bcdef';
 function markTok(m){return (m.tent?'~':'')+(m.any?'*':m.cols.map(v=>MLET[v]).join(''))}
-function drawMarks(ctx){for(const[i,m]of marks){const x=(i%W)*cs,y=((i/W)|0)*cs,r=cs*.44,cx=x+cs/2,cy=y+cs/2;ctx.globalAlpha=m.tent?.45:1;
+function drawMarks(ctx){for(const[i,m]of marks){const x=(i%W)*cs,y=((i/W)|0)*cs,r=cs*.44,cx=x+cs/2,cy=y+cs/2;ctx.globalAlpha=1;
  if(m.any){ctx.fillStyle='#eef3f8';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.fillStyle='#334';ctx.font='bold '+Math.round(cs*.55)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',cx,cy+1);ctx.textBaseline='alphabetic'}
  else{const n=m.cols.length;m.cols.forEach((v,k)=>{ctx.fillStyle=COL[v];ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,-Math.PI/2+k*2*Math.PI/n,-Math.PI/2+(k+1)*2*Math.PI/n);ctx.closePath();ctx.fill()});if(n>1){ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke()}}
- if(m.tent){ctx.globalAlpha=1;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.setLineDash([3,2]);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.setLineDash([])}ctx.globalAlpha=1}}
+ if(m.tent){if(!m.any){ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill()}ctx.globalAlpha=1;ctx.strokeStyle='#fff';ctx.setLineDash([3,2]);ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.setLineDash([])}ctx.globalAlpha=1}}
 function markSel(){const cols=[...document.querySelectorAll('#markcols input:checked')].map(x=>+x.value);return {cols,tent:$('marktent').checked||markAny,any:markAny}}
 $('markcols').innerHTML=[1,2,3,4,5].map(v=>'<label><input type="checkbox" value="'+v+'"'+(v===1?' checked':'')+'> <span class="mc" style="background:'+COL[v]+'"></span> '+'赤青黄緑紫'[v-1]+'</label>').join(' ');
 function markUI(){$('markon').setAttribute('aria-pressed',marking);$('markerase').setAttribute('aria-pressed',erasing);$('markany').setAttribute('aria-pressed',markAny);$('markhint').hidden=!marking;boards[0].classList.toggle('marking',marking)}
