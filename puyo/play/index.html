@@ -106,7 +106,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <li>見える組ぷよは、いまの組ぷよとNEXTだけです。ネクネクは表示しません。CPU対戦で相手の組ぷよやNEXT欄に自分の先の組ぷよが見えているときは、それも使います（疑似ネクネクぷよ）。見えない先の組ぷよは仮に引いて数手先まで読みます。</li>
 <li>2列目は発火点として空けておき、右端に同じ色を縦3つ重ねない、右2列の下2段を2色平行にしない、致死量を超えたらちぎらない、など<a href="/puyo/death-tower/">デスタワー攻略</a>の原則を点数にしています。</li>
 <li>1列目は致死量に届くまでは使わず、届いたあとは起爆色が来るまでの捨て場にします。捨てたぷよが次の組ぷよで間違って消えないように置きます（<a href="/puyo/death-tower/discard-before-ignition/">起爆部分の前にゴミぷよを捨てる</a>）。</li>
-<li>組んでいる間は、2連鎖目までで送れる量だけを数えます。3連鎖目で稼ぐ分は当てにせず、3連鎖で撃つのは2連鎖では届かない最後の場面だけです。4連鎖以上の道は追いません。</li>
+<li>組んでいる間は、2連鎖目までで送れる量だけを数えます。3連鎖目で稼ぐ分は当てにせず、数手先を読むときも致死の道として数えるのは2連鎖だけです。3連鎖で撃つのは、手元で3連鎖なら致死に届くときだけです。4連鎖以上の道は追いません。</li>
 <li>4列目と5列目でつながる同じ色は、3列目にも置いて、起爆で落ちたあとに3〜5列目で横に大きくつながる形を高く見ます（<a href="/puyo/death-tower/hasami-tasuki/">はさみうち</a>）。</li>
 <li>3列目1段目と同じ色は、左の2列目1段目（ゾロなら1〜2列目に寝かせる）に伸ばしてよい形として扱います（<a href="/puyo/death-tower/sanshiki/">3式</a>の置き方のコツ）。</li>
 <li>1列目は、2連鎖目までに消えるぷよなら使ってよい場所として扱います。3列目1段目の色を1〜3列目の1段目につなげ、1列目2段目に起爆色、3段目に3列目1段目と同じ色を置く<a href="/puyo/death-tower/hanare/">離れ</a>の形も組みます。</li>
@@ -115,7 +115,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <details class="more"><summary>まだできないこと</summary>
 <ul>
 <li>起爆部分の型は逆L字の1つだけです。左右逆の形、<a href="/puyo/death-tower/tate3-yoko3/">タテ3タワー</a>、<a href="/puyo/death-tower/goshiki/">5式</a>は組みません。組む途中で起爆色を乗り換えることもしません。</li>
-<li>人が組むと2連鎖目で4色20個以上をまとめて消して100個前後を送ることが多いのに比べ、AIは60個を少し超えたところで撃ち、3連鎖になる局も3割ほどあります。</li>
+<li>人が組むと2連鎖目で4色20個以上をまとめて消して100個前後を送ることが多いのに比べ、AIは60個を少し超えたところで撃ち、3連鎖で撃つ局も2割ほどあります。</li>
 <li>飽和連結数（その色があと何個までつながれるか）や5連結の連結ボーナスを見越した置き方は、まだ十分に扱えていません。</li>
 <li>CPU「つよい」との対戦では、多連鎖を先に撃たれて負けることが多いです。</li>
 </ul></details>
@@ -452,6 +452,7 @@ const DEFAULT = {
   useBook: true,         // [サイト] 序盤は初手2組の配色別の置き方の図に従う
   explore: 0, clear1Pen: 100, tate3: false, tate3Margin: 0, uke: 0, ukeMode: 'low', ukeMargin: 30, exploreNoise: 100,   // 試行錯誤用（0で使わない）
   fire3Min: 0,          // [本人 12/3] 3連鎖で撃つのは2連鎖目までで この個数以上送れるときだけ（0で制限なし）
+  lookMaxChain: 2,      // [本人 12/7] 先読みで致死の道として数えるのは2連鎖だけ（3連鎖に逃げない）
   maxFireChain: 3,       // [サイト] 基本は致死2連鎖、サブは3連鎖への移行。[工夫] 4連鎖以上は狙わない
   fireCap: 1.25,
   lift: false,          // [工夫] おじゃまぷよの上に起爆部分を作り直す（12/3）
@@ -757,7 +758,7 @@ function makeAI(opts) {
           if (r2.ch >= 1) {
             const gar = Math.floor(r2.sc / RATE);
             const ok3 = r2.ch < 3 || !o.fire3Min || (() => { const t = simChain(m2.g, true); return Math.floor((t.steps[0].points + t.steps[1].points) / RATE) >= o.fire3Min; })();
-            if (r2.ch >= 2 && r2.ch <= o.maxFireChain && gar >= need && ok3) { terminal = Math.max(terminal, 3000 + gar - d * 150 - (r2.ch - 2) * o.w.ch3); continue; }  // この先で致死を撃てる
+            if (r2.ch >= 2 && r2.ch <= Math.min(o.maxFireChain, o.lookMaxChain || 9) && gar >= need && ok3) { terminal = Math.max(terminal, 3000 + gar - d * 150 - (r2.ch - 2) * o.w.ch3); continue; }  // この先で致死を撃てる
             const e = evaluate(r2.after, useCols); next.push({ f: r2.after, v: e.v - 400 }); continue;
           }
           const e = evaluate(m2.g, useCols); next.push({ f: m2.g, v: e.v - (m2.chigiri ? o.w.chigiri : 0) });
