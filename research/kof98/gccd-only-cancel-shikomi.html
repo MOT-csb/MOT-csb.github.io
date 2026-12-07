@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KOF'98 GCCDされた時だけ出るキャンセル仕込み（入力タイミング）｜Come sono bravo?</title><meta name="description" content="KOF'98で通常技にGCCDされた時だけキャンセルで必殺技・特殊技を出す仕込みの入力タイミングをフレームメーターで説明します。GCCDの光で攻撃側は10F止まり、その間はコマンドの読み取りも止まります。表クリスの屈A→ディレクションチェンジで38キャラのGCCDとの相性も調べました。GC緊急回避された時も同じように技が出ます。">
 <link rel="stylesheet" href="/assets/research.css">
-<style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.5em;vertical-align:top}.article th{background:var(--soft,#eff3f0)}.scroll{overflow-x:auto}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--accent,#245e47);background:var(--soft,#f4f7f5)}.fm-title{margin:18px 0 2px}.fm{margin:4px 0}.fm-row{display:grid;grid-template-columns:8em repeat(var(--n),1fr);gap:1px;align-items:center;margin:2px 0}.fm-row>span:first-child{font-size:.85em;padding-right:6px;white-space:nowrap}.fm-c{height:20px;border-radius:2px;font-size:.62em;line-height:20px;text-align:center;overflow:hidden;white-space:nowrap}.fm-n{font-size:.68em;text-align:center;color:#666;overflow:visible;white-space:nowrap}.c-go{background:#cfd4da}.c-atk{background:#d9534f}.c-stop{background:#e0913a}.c-frz{background:#8e44ad}.c-cx{background:#5cb85c}.c-ok{background:#1e7e34}.c-inv{background:#5bc0de}.c-free{background:#f4f5f7;box-shadow:inset 0 0 0 1px #d0d4da}.c-grd{background:#a9b3bf}.c-gcc{background:#e8c3a8}.c-in{background:#fff;box-shadow:inset 0 0 0 1px #d8dce2;color:#333;font-weight:700}.fm-legend{font-size:.85em;margin:6px 0 14px;line-height:1.9}.fm-legend i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin:0 4px 0 10px}@media(max-width:600px){.fm-row{grid-template-columns:4.6em repeat(var(--n),1fr);gap:0}.fm-row>span:first-child{white-space:normal;font-size:.68em;line-height:1.2}.fm-c{height:18px;border-radius:0;box-shadow:inset -1px 0 0 rgba(255,255,255,.35);font-size:.5em}.fm-n.opt{visibility:hidden}}</style></head>
+<style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.5em;vertical-align:top}.article th{background:var(--soft,#eff3f0)}.scroll{overflow-x:auto}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--accent,#245e47);background:var(--soft,#f4f7f5)}.fm-title{margin:18px 0 2px}.fm{margin:4px 0}.fm-row{display:grid;grid-template-columns:8em repeat(var(--n),1fr);gap:1px;align-items:center;margin:2px 0}.fm-row>span:first-child{font-size:.85em;padding-right:6px;white-space:nowrap}.fm-c{height:20px;border-radius:2px;font-size:.62em;line-height:20px;text-align:center;overflow:hidden;white-space:nowrap}.fm-n{font-size:.68em;text-align:center;color:#666;overflow:visible;white-space:nowrap}.c-go{background:#cfd4da}.c-atk{background:#d9534f}.c-stop{background:#e0913a}.c-frz{background:#8e44ad}.c-cx{background:#5cb85c}.c-ok{background:#1e7e34}.c-inv{background:#5bc0de}.c-free{background:#f4f5f7;box-shadow:inset 0 0 0 1px #d0d4da}.c-grd{background:#a9b3bf}.c-gcc{background:#e8c3a8}.c-in{background:#fff;box-shadow:inset 0 0 0 1px #d8dce2;color:#333;font-weight:700}.rps{margin:16px auto;max-width:640px}.rps svg{width:100%;height:auto}.article td.win{background:#e3f3e6}.article td.lose{background:#fbe1e1}.fm-legend{font-size:.85em;margin:6px 0 14px;line-height:1.9}.fm-legend i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin:0 4px 0 10px}@media(max-width:600px){.fm-row{grid-template-columns:4.6em repeat(var(--n),1fr);gap:0}.fm-row>span:first-child{white-space:normal;font-size:.68em;line-height:1.2}.fm-c{height:18px;border-radius:0;box-shadow:inset -1px 0 0 rgba(255,255,255,.35);font-size:.5em}.fm-n.opt{visibility:hidden}}</style></head>
 <body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/#works">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
 <div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof98-top.html">KOF'98</a> / <a href="/research/kof98/index.html">研究アーカイブ</a> / <b>GCCDされた時だけ出るキャンセル仕込み</b></div></div>
 <main class="main"><div class="wrap article">
@@ -70,7 +70,7 @@
 <blockquote>相手がGCCDを使いたくなる場面で仕込めるとかなり面白そう</blockquote>
 <p class="small">（<a href="https://x.com/mot_csb/status/714242068286050304">2016/03/28 09:05</a>）</p>
 
-<h2>例外その1：GCCDが速いキャラには間に合わない</h2>
+<h2 id="reigai1">例外その1：GCCDが速いキャラには間に合わない</h2>
 <p>仕込んだ技が出るのは、GCCDが出たFを1F目として13F目が最速です。GCCDの攻撃がそのFまでに当たるキャラには、技が出る前にGCCDを食らいます。表クリスの仕込みディレクションチェンジ（上の入力）を38キャラのGCCDに試した結果です。</p>
 <div class="scroll"><table><thead><tr><th>結果</th><th>GCCDしたキャラ</th></tr></thead><tbody>
 <tr><td>つかめる（21人）</td><td>京、紅丸、テリー、アンディ、リョウ、レオナ、ラルフ、クラーク、拳崇、キム、チャン、シェルミー、山崎、マリー、ビリー、庵、マチュア、ハイデルン、ヘビィD!、ラッキー、真吾</td></tr>
@@ -110,6 +110,36 @@
 <li>京は転がり終わってから40F近く、空振りしたディレクションチェンジの終わりを待つことになり、反撃が間に合います。2016年に予想されていた「GC後転でディレクを出させて反撃」（<a href="#tsukaimichi">実戦での使い道</a>の引用）は、このとおりに成り立ちます。前転でも同じです。</li>
 <li>特殊技の仕込み（京の近C≫3＋D）でも、表クリスにGC緊急回避されると、GCCDの時と同じFに八拾八式が出て空振りしました。</li>
 <li>仕込みのボタンを19F目以降に押して、GCCDなしでも屈Cが暴発する入力の場合も、GC緊急回避された時はディレクションチェンジが出るはずです（止まり方が同じため。この入力では試していません）。</li>
+</ul>
+
+<h2 id="yomiai">GCCD・仕込み・GCABの読み合い</h2>
+<p>GCCDもGCABもゲージを1本使います。仕込みが加わると、攻撃側の「普通の攻め／仕込み」と守る側の「GCCD／GCAB」が、ぐるりと回る読み合いになります。表クリスの屈Aと京で測った結果です。表の緑は攻撃側が得、赤は守る側が得をする組み合わせです。</p>
+<figure class="rps"><svg viewBox="0 0 640 470" role="img" aria-label="読み合いの図。普通の攻めはGCCDに負け、GCCDは仕込みに負け、仕込みはGCABに負け、GCABは普通の攻めに負ける">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<g font-size="17" text-anchor="middle">
+<rect x="10" y="10" width="230" height="96" rx="14" fill="#dbe8f7" stroke="#3a6ea5" stroke-width="2"/>
+<text x="125" y="40" font-size="13" fill="#3a6ea5">攻撃側</text><text x="125" y="66" font-weight="700">普通の攻め</text><text x="125" y="90" font-size="13">（仕込みなし）</text>
+<rect x="400" y="10" width="230" height="96" rx="14" fill="#fbe3cf" stroke="#c0661d" stroke-width="2"/>
+<text x="515" y="40" font-size="13" fill="#c0661d">守る側</text><text x="515" y="66" font-weight="700">GCCD</text><text x="515" y="90" font-size="13">ゲージ1本</text>
+<rect x="400" y="364" width="230" height="96" rx="14" fill="#dbe8f7" stroke="#3a6ea5" stroke-width="2"/>
+<text x="515" y="394" font-size="13" fill="#3a6ea5">攻撃側</text><text x="515" y="420" font-weight="700">GCCD仕込み</text><text x="515" y="444" font-size="13">（屈A≫623C を遅らせて押す）</text>
+<rect x="10" y="364" width="230" height="96" rx="14" fill="#fbe3cf" stroke="#c0661d" stroke-width="2"/>
+<text x="125" y="394" font-size="13" fill="#c0661d">守る側</text><text x="125" y="420" font-weight="700">GCAB</text><text x="125" y="444" font-size="13">ゲージ1本（前転・後転）</text>
+<g stroke="#333" stroke-width="3" fill="none" marker-end="url(#ah)">
+<line x1="398" y1="58" x2="246" y2="58"/><line x1="515" y1="362" x2="515" y2="112"/><line x1="242" y1="412" x2="394" y2="412"/><line x1="125" y1="108" x2="125" y2="358"/></g>
+<text x="320" y="46" font-size="15">GCCDが当たる</text>
+<text x="500" y="225" font-size="15" text-anchor="end">ディレクが</text><text x="500" y="247" font-size="15" text-anchor="end">すり抜けてつかむ</text>
+<text x="320" y="400" font-size="15">空振りに反撃</text><text x="320" y="440" font-size="13">京が37F先に動ける</text>
+<text x="140" y="225" font-size="15" text-anchor="start">転がるだけで</text><text x="140" y="247" font-size="15" text-anchor="start">ゲージ1本の損</text><text x="140" y="269" font-size="13" text-anchor="start">クリスが18F先に動ける</text>
+<text x="320" y="320" font-size="14" fill="#555">矢印の元が</text><text x="320" y="340" font-size="14" fill="#555">矢印の先に勝つ</text>
+</g></svg></figure>
+<div class="scroll"><table><thead><tr><th>攻撃側＼守る側</th><th>ガードするだけ</th><th>GCCD（ゲージ1本）</th><th>GCAB（ゲージ1本）</th></tr></thead><tbody>
+<tr><th>普通の攻め（仕込みなし）</th><td>クリス24F目・京26F目から動ける</td><td class="lose">GCCDを食らう</td><td class="win">京は転がるだけ。クリス34F目・京52F目から動ける（クリスが18F先）</td></tr>
+<tr><th>GCCD仕込み</th><td>何も出ない（左と同じ）</td><td class="win">ディレクションチェンジがGCCDをすり抜けてつかむ（53F目）</td><td class="lose">ディレクションチェンジが空振り。京52F目・クリス89F目ごろから動ける（京が37F先）</td></tr>
+</tbody></table></div>
+<ul>
+<li>GCCDが速い17人（<a href="#reigai1">例外その1</a>）には、仕込みがGCCDに間に合わないので、この図の右下から右上への矢印が成り立ちません。</li>
+<li>普通の攻めにGCABした時の18Fは、転がり終わった京にクリスが先に動ける時間です。前転は京がクリスの後ろ、後転は遠くで止まるので、反撃が届くかは技と距離によります。</li>
 </ul>
 
 <h2>似ているが別の話</h2>
