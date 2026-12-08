@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>あぶないみずぎで敵が見とれる確率｜ドラゴンクエストII（MSX版）｜Come sono bravo?</title><meta name="description" content="MSX版『ドラゴンクエストII』のあぶないみずぎ。敵が見とれて攻撃をやめる確率は、攻撃してきたモンスターの番号で決まり、オークキングより後のモンスター（ボスを含む）には必ず効く。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="/assets/research.css"></head><body><header class="header"><div class="wrap topline"><a href="/" class="brand">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/#works">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="hero"><div class="wrap"><div class="breadcrumbs"><a href="/">トップ</a><span aria-hidden="true"> / </span><a href="/msx/">MSX</a><span aria-hidden="true"> / </span><a href="/msx/dragon-quest-2/">ドラゴンクエストII（MSX版）</a><span aria-hidden="true"> / </span><b>あぶないみずぎで敵が見とれる確率</b></div><p class="kicker">BATTLE / ABUNAI MIZUGI</p><h1>あぶないみずぎで敵が見とれる確率</h1><p>あぶないみずぎを着た王女が敵の通常攻撃で狙われると、敵が見とれて攻撃をやめることがあります。その確率は<b>攻撃してきたモンスターの番号</b>で決まり、後半のモンスターほど高くなります。<b>オークキングから後のモンスターには必ず効き</b>、シドーやハーゴンも例外ではありません。</p></div></div><main class="main"><div class="wrap">
+
+<section class="section"><h2>原則：確率は「（モンスターの番号＋1）÷64」</h2>
+<p>モンスターには、ゲームの中で1から順に番号がついています（スライムが1番、シドーが82番）。だいたい後半に出てくるモンスターほど番号が大きくなっています。見とれる確率は次のとおりです。</p>
+<ul class="contents">
+<li>確率＝（攻撃してきたモンスターの番号＋1）÷64</li>
+<li>番号が63以上（オークキング以降）なら、64÷64で<b>必ず</b>見とれます。</li>
+</ul>
+<div class="table-scroll"><table><thead><tr><th>攻撃してきたモンスター</th><th>番号</th><th>見とれる確率</th></tr></thead><tbody>
+<tr><td>スライム</td><td>1</td><td>2/64（約3%）</td></tr>
+<tr><td>ドラキー</td><td>4</td><td>5/64（約8%）</td></tr>
+<tr><td>まじゅつし</td><td>10</td><td>11/64（約17%）</td></tr>
+<tr><td>リビングデッド</td><td>18</td><td>19/64（約30%）</td></tr>
+<tr><td>グレムリン</td><td>30</td><td>31/64（約48%）</td></tr>
+<tr><td>メタルスライム</td><td>48</td><td>49/64（約77%）</td></tr>
+<tr><td>キラータイガー</td><td>58</td><td>59/64（約92%）</td></tr>
+<tr><td>ガーゴイル</td><td>62</td><td>63/64（約98%）</td></tr>
+<tr><td>オークキング</td><td>63</td><td><b>必ず</b></td></tr>
+<tr><td>バーサーカー、はぐれメタル、ハーゴンのきし、キラーマシーン、ドラゴン、あくましんかん、シルバーデビル、ブリザード、ギガンテス、アークデーモン</td><td>65〜77</td><td><b>必ず</b></td></tr>
+<tr><td>アトラス、バズズ、ベリアル、ハーゴン、シドー</td><td>78〜82</td><td><b>必ず</b></td></tr>
+</tbody></table></div>
+<p class="small">確率は乱数の0〜63（64通り、どれも同じ出やすさ）が番号以下になる割合です。</p>
+</section>
+
+<section class="section"><h2>判定の流れ</h2>
+<p>敵が通常攻撃をするとき、次の順に判定されます。</p>
+<ol>
+<li>敵が通常攻撃で狙った味方を決めます。</li>
+<li>狙われた味方が、あぶないみずぎを<b>装備している</b>かを見ます。持っているだけでは効きません。</li>
+<li>装備していれば、0〜63の乱数を1つ引き、攻撃してきたモンスターの番号以下なら、敵は見とれて<b>その攻撃をやめます</b>。</li>
+<li>見とれなかったときは、ふだんどおりの攻撃（みかわしのふくの回避判定など）に進みます。</li>
+</ol>
+<h3>例外その1：狙われたのが王女でないとき</h3>
+<p>判定されるのは、狙われた味方がみずぎを着ているときだけです。王女が着ていても、ローレシアの王子やサマルトリアの王子が狙われた攻撃は、ふつうに当たります。</p>
+<h3>例外その2：通常攻撃でない行動</h3>
+<p>この判定は通常攻撃の処理の中にあります。呪文やブレスなど、通常攻撃でない行動には働きません。</p>
+<h3>例外その3：狙われた味方の状態</h3>
+<p>狙われた味方の状態によっては、みずぎの判定に入らないことがあります。どの状態がそれにあたるのかは、まだ分かっていません。</p>
+</section>
+
+<section class="section"><h2>実戦での意味</h2>
+<p>序盤のモンスターにはほとんど効きません。一方、オークキングから後のモンスターとボスは、王女を狙った通常攻撃が1回も当たりません。守備力は1しかないので、呪文やブレスを受けたときの守りにはなりません。</p>
+</section>
+
+<section class="section"><h2>MSX2版とFC版</h2>
+<ul class="contents">
+<li>MSX2版も、戦闘の処理はMSX1版と同じで、見とれる確率も同じです。</li>
+<li>FC版にはあぶないみずぎがなく、この判定もありません。</li>
+</ul>
+</section>
+
+<section class="section"><h2>似ているが別の話</h2>
+<p>みかわしのふくの回避は別の判定で、みずぎの判定のあとに行われます。</p>
+<p>戦闘で敵が何匹並ぶかは、<a href="enemy-count.html">敵が並ぶ数のしくみ</a>にあります。</p>
+</section>
+
+<section class="section"><h2>気になること</h2>
+<ul>
+<li>MSX版なら、あぶないみずぎとみずのはごろもを重ね着できるのか。できれば、回避率アップと、炎・攻撃呪文への耐性と防御力のいいとこどりができる（2024年7月7日）。</li>
+<li>MSX1版のRTAで、あぶないみずぎは装備されているのか（2025年5月5日）。</li>
+</ul>
+<p class="muted">出典：X <a href="https://x.com/mot_csb/status/1900372587106230658" rel="nofollow">2025/3/14</a> ／ <a href="https://x.com/mot_csb/status/1809773972801876267" rel="nofollow">2024/7/7</a> ／ <a href="https://x.com/mot_csb/status/1919535898162532691" rel="nofollow">2025/5/5</a></p>
+</section>
+<section class="section"><p><a href="/msx/dragon-quest-2/">ドラゴンクエストII（MSX版）のトップへ →</a></p></section></div></main>
+<footer class="footer"><div class="wrap">MOT ゲーム攻略・検証ノート　｜　攻略・観戦・研究メモ<br>ゲームの権利は各権利者に帰属します。</div></footer></body></html>
