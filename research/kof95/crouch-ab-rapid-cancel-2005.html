@@ -10,6 +10,26 @@
 <tr><td>柴舟</td><td>屈B（AB同時押し）≫屈A連打</td></tr>
 </tbody></table>
 <p>連打キャンセルをパワーためで止めて別のボタンの技を出す方法は<a href="./power-charge-cancel-original-2001-2003.html">パワーためキャンセル</a>にあります。</p>
+<h2 id="why">Aでキャンセルできる仕組み</h2>
+<p>通常技は、出たときに押していたボタンを覚えています。連打キャンセルできるコマでは、覚えているボタンしか受け付けません。AB同時押しの屈BはAとBの両方を覚えているので、Aを押すと立Aや屈Aに切り替わります。</p>
+<ol class="flow">
+<li>通常技が出るとき、そのフレームに押したボタンを記録します。どの通常技を出すかはD＞C＞B＞Aの順で決まるので、しゃがんでABを押すと屈Bが出て、記録にはAとBが残ります。立ったままABを押した場合は攻撃避けになります。</li>
+<li>技の途中で連打キャンセルを受け付けるコマに入ると、新しく押したボタンのうち記録にないものは、押されなかったものとして扱われます。</li>
+<li>残ったボタンで通常技を選び直します。普通の屈Bは記録がBだけなので、Aは消えて何も出ません。AB同時押しの屈BはAが残るので、立Aや屈Aが出ます。</li>
+</ol>
+<h2>成立条件</h2>
+<ul>
+<li>AとBは同じフレームに押す必要があります。Aが1F早いと最初から屈Aが出ます。Bが1F早いと記録がBだけの普通の屈Bになり、Aではキャンセルできません。</li>
+<li>屈Bに連打キャンセルを受け付けるコマがないキャラはできません。KOF'95ではハイデルン・大門・チャン・ルガールです。ほかの22キャラはできます。</li>
+<li>強攻撃には連打キャンセルを受け付けるコマがないので、屈AC（屈C）や屈BD（屈D）のように弱ボタンを混ぜて押しても、同じことは起きません。</li>
+</ul>
+<h2>同じ仕組みで起きること</h2>
+<ul>
+<li><strong>屈AB同時押し→立AB：</strong>記録にAとBがあるので、ABがそのまま通って屈Bから攻撃避けに切り替わります。2014年のツイートでは「94でも95でも屈B→攻撃避けはできます」と書いています。</li>
+<li><strong>普通の屈Bの途中でAB：</strong>Aが消えてBだけが残るので、攻撃避けではなく立Bか屈Bになります。</li>
+<li><strong>屈Aの途中でAB：</strong>Bが消えてAだけが残るので、屈Aが続きます。</li>
+</ul>
+<p>KOF'94も同じ作りです。'94で使えないキャラは<a href="../kof94/rapid-cancel-2003-2004-discrepancy.html#crouch-ab">KOF'94の連打キャンセル表のページ</a>にまとめています。</p>
 <h2>出典</h2>
-<ul class="src"><li><a href="https://comesonobravo.hatenadiary.org/entry/28348108">95：システム</a>（ブログ、2005/7/18。コメント欄の補足を含む）</li></ul>
+<ul class="src"><li><a href="https://comesonobravo.hatenadiary.org/entry/28348108">95：システム</a>（ブログ、2005/7/18。コメント欄の補足を含む）</li><li><a href="https://x.com/mot_csb/status/479594747107868672">屈AB同時押し→立ABで屈B→連打キャンセル攻撃避け</a>・<a href="https://x.com/mot_csb/status/479596088014282753">94でも95でもできる</a>（X投稿、2014/6/19）</li></ul>
 <p class="legend"><a href="./index.html">KOF'95 研究アーカイブ</a> ／ <a href="/kof95-top.html">KOF'95トップ</a> ／ <a href="/kof-kininaru.html#kof95">KOF'95の気になること</a></p></div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
