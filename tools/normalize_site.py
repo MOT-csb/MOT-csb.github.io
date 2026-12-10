@@ -35,7 +35,7 @@ GLOBAL_NAV = (
 # GoatCounter はサイトコード（https://○○.goatcounter.com の○○）、Cloudflare はトークンを書く
 # google_site_verification は Search Console の「HTMLタグ」の content="…" の値（トップページだけに入れる）
 ANALYTICS = {
-    "goatcounter": "",
+    "goatcounter": "mot-csb",
     "google_site_verification": "",
     "cloudflare": "",
 }
