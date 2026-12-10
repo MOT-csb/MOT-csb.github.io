@@ -54,6 +54,26 @@
       ],
       "research/kof99/mid-move-invincibility.html"
      ]
+    },
+    {
+     "id": "kensou",
+     "name": "ケンスウ",
+     "research": [
+      "research/kof99/kensou-strategy.html",
+      [
+       "99kensou-ryurenda.html",
+       "J強攻撃・JCDからの龍連打（2024年）"
+      ],
+      "research/kof99/kensou-anti-air-st-damage-2021-2025.html",
+      "research/kof99/mid-move-invincibility.html"
+     ],
+     "button": "技データ",
+     "frame": [
+      [
+       "research/kof99/frame/kensou.html",
+       "発生・硬直差・ダメージ"
+      ]
+     ]
     }
    ]
   },
@@ -171,18 +191,6 @@
      "name": "アテナ",
      "research": [
       "research/kof99/athena-special-phoenix-st-2015-2024.html",
-      "research/kof99/mid-move-invincibility.html"
-     ]
-    },
-    {
-     "id": "kensou",
-     "name": "ケンスウ",
-     "research": [
-      [
-       "99kensou-ryurenda.html",
-       "J強攻撃・JCDからの龍連打（2024年）"
-      ],
-      "research/kof99/kensou-anti-air-st-damage-2021-2025.html",
       "research/kof99/mid-move-invincibility.html"
      ]
     },
