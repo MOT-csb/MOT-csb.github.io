@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOF'95：相打ち後の硬直差が1P・2Pで違う技｜Come sono bravo?</title><meta name="description" content="KOF&#x27;95では庵の葵花やラルフのガトリングアタックが相打ちになると、1P側の方が有利になります。葵花同士で1P側4F有利、ガトリングアタック同士で10F有利、弱葵花と屈Bの相打ちで1P+10F・2P+6F。"><link rel="stylesheet" href="/assets/research.css"><style>.article{max-width:960px}.article table{min-width:0;width:100%}.article th,.article td{overflow-wrap:anywhere;vertical-align:top}.article a{overflow-wrap:anywhere}.article h2{margin-top:2rem}.article h3{margin-top:1.4rem}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}.lead{font-size:1.05em}.vt{display:inline-block;font-size:.85em;line-height:1.45;padding:0 6px;margin-left:4px;border:1px solid var(--line,#ccd);border-radius:4px;font-weight:600;white-space:nowrap}.legend{font-size:.92em;color:var(--sub,#555)}.src li{font-size:.92em}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h2{font-size:1.15em;margin-top:1.2rem}details.more h3{font-size:1.05em}@media(max-width:700px){.article table{display:block;overflow-x:auto;font-size:13px}.article th,.article td{min-width:80px}}</style></head><body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/#works">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header><div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof95-top.html">KOF'95</a> / <a href="./index.html">研究アーカイブ</a></div></div><main class="main"><div class="wrap article"><h1>KOF'95：相打ち後の硬直差が1P・2Pで違う技</h1>
-<p class="lead">連舞拳・連舞脚と同じく、庵の葵花やラルフのガトリングアタックも、相打ちしたときの硬直差が1Pと2Pで違います。どれも1P側が有利です（2023年）。</p>
+<p class="lead">連舞拳・連舞脚と同じく、庵の葵花やラルフのガトリングアタックも、相打ちしたときの硬直差が1Pと2Pで違います。どれも1P側が有利です（2023年）。相打ちのときは2Pの震え（ヒットストップ）がいつも14Fになるので、受けた側の震えが10Fの技なら1Pが4F、5Fの技なら9F有利になります。</p>
 <h2>測った値</h2>
 <table><thead><tr><th>キャラ・相打ちの組み合わせ</th><th>結果</th></tr></thead><tbody>
 <tr><td>庵：葵花同士（1段目）</td><td>1P側が4F有利</td></tr>
@@ -11,6 +11,26 @@
 <ul>
 <li>葵花<span class="vt">弱</span>と屈Bの相打ちでは、1P側のときだけ、相打ちから葵花<span class="vt">弱</span>が連続技になるのを確認しています。2P側が特殊というか弱いだけですね、としています。</li>
 <li>2P側の葵花を潰した場合の専用連続技があるかもしれないと考えましたが、1Pリョウの屈Cで2P庵の葵花<span class="vt">弱</span>を潰してキャンセル龍虎乱舞を出しても、連続ヒットしませんでした。</li>
+</ul>
+<h2 id="why">1Pだけ有利になる仕組み</h2>
+<p>攻撃を受けた側が何F震えるかは、当ててきた相手の今の動作のコマに付いている設定で決まります（14F・10F・5F）。相打ちでは1P→2Pの順に食らい処理が進み、1Pが先に食らい動作へ切り替わります。後から処理される2Pは、食らい動作になった1Pのコマ（14F）を読むので、1Pが何を出していても14F震えます。仕組みの手順は<a href="./renbuken-clash-1p2p-2023.html#why">連舞拳のページ</a>と<a href="/research/kof94/player-side-frame-differences-2011-2023.html#clash-hitstop">KOF'94のページ</a>にあります。</p>
+<div class="scroll"><table><thead><tr><th>技（受けた側の震え）</th><th>相打ち相手が別の技のときの1P・2Pの差</th></tr></thead><tbody>
+<tr><td>葵花（10F）</td><td>4F（弱葵花と屈B：1P葵花+10F、2P葵花+6F）</td></tr>
+<tr><td>ガトリングアタックの前半（5F）</td><td>9F（弱ガトリングと近A：1Pガトリング+10F、2Pガトリング+1F）</td></tr>
+<tr><td>連舞拳・連舞脚の1段目（5F）</td><td>9F（<a href="./renbuken-clash-1p2p-2023.html">連舞拳のページ</a>）</td></tr>
+</tbody></table></div>
+<p>2023年の値の差は、どれもこの計算と合います。2Pが葵花を当てた場合の1Pの震えは、普通にヒットしたときと同じ10Fです。「2P側が特殊というか弱いだけ」とする見方とは逆で、1Pが当てたときだけ2Pが本来より長く止まっています。</p>
+<p>同キャラで同時に出した場合は、ガトリングアタック<span class="vt">強</span>同士（前半で当たる）が+9F、<span class="vt">弱</span>同士（後半で当たる）が+4Fでした。ガトリングアタックは前半のコマが5F、後半のコマが10Fの設定です。</p>
+<details class="more"><summary>受けた側の震えが短い技（KOF'95）</summary>
+<div class="scroll"><table><thead><tr><th>震え</th><th>技</th></tr></thead><tbody>
+<tr><td>10F（1Pが+4F）</td><td>ラルフ：ガトリングアタック（後半）、バルカンパンチ ／ クラーク：ガトリングアタック（後半） ／ アテナ：フェニックスアロー ／ 拳崇：龍爪撃、神龍天舞脚 ／ チン：柳憐蓬莱 ／ 京：七拾五式・改、琴月 陽 ／ 庵：葵花、琴月 陰 ／ 影二：天馬脚 ／ キム：飛翔脚、流星落（前半） ／ アンディ：超裂破弾、撃壁背水掌 ／ ジョー：爆裂拳 ／ タクマ：暫烈拳 ／ 舞：龍炎舞、超必殺忍蜂 ／ キング：サプライズローズ ／ 柴舟：神懸</td></tr>
+<tr><td>5F（1Pが+9F）</td><td>ラルフ・クラーク：ガトリングアタック（前半） ／ クラーク：バルカンパンチ ／ ラルフ：バリバリバルカンパンチ（連打の部分） ／ 京：朧車<span class="vt">強</span>（後半） ／ 紅丸：真空片手駒 ／ キム：流星落（後半） ／ テリー：パワーダンク ／ リョウ：極限流連舞拳 ／ ロバート：極限流連舞脚</td></tr>
+</tbody></table></div>
+<p>技の一部のコマだけが短い技は、相打ちがその部分で起きたときだけ差が出ます。このほか、技名を照合できていない動作にも短い設定のコマがあります。</p>
+</details>
+<h2>気になること</h2>
+<ul>
+<li>2023年の投稿では、ガトリングアタック同士の相打ちは「1P側が10F有利」です。仕組みから出る値は、前半で当たると+9F、後半で当たると+4Fで、1F合いません。投稿に弱強は書かれていないので、どの条件で測ったかはまだ確認していません。</li>
 </ul>
 <h2>関連ページ</h2>
 <ul>

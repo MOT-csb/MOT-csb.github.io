@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOF'94：1Pと2Pで変わること｜Come sono bravo?</title><meta name="description" content="相打ち後の硬直差、同キャラ相打ちのダメージ、投げの優先など、1P・2Pで結果が変わる例です。"><link rel="stylesheet" href="/assets/research.css"><style>.article{max-width:980px}.article p,.article li{line-height:1.85}.article h2{margin-top:1.8em}.srcbox{background:#f1f5f2;border-left:4px solid #52745b;padding:10px 14px}.scroll{max-width:100%;overflow-x:auto}.article table{border-collapse:collapse;min-width:620px;width:100%;font-size:14px}.article th,.article td{border:1px solid #b4c6b9;padding:9px;text-align:left;vertical-align:top}.article th{background:#eaf0ec}.article td{overflow-wrap:anywhere}.article a{overflow-wrap:anywhere}</style></head><body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/#works">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header><div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof94-top.html">KOF'94</a> / <a href="./index.html">研究アーカイブ</a></div></div><main class="main"><div class="wrap article"><!-- chara-nav:start --><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof94-top.html#chara">KOF&#x27;94 キャラ選択</a><span>›</span><a href="/kof94-top.html#c-andy">アンディ</a> ／ <a href="/kof94-top.html#c-joe">ジョー</a> ／ <a href="/kof94-top.html#c-ralf">ラルフ</a> ／ <a href="/kof94-top.html#c-athena">アテナ</a> ／ <a href="/kof94-top.html#c-kensou">ケンスウ</a></p></nav><!-- chara-nav:end --><h1>KOF'94：1Pと2Pで変わること</h1>
-<p class="lead">KOF'94では、1Pと2Pで結果が変わることがあります。ラルフのガトリングアタックやアテナのフェニックスアローは、相打ちになると1P側が4F早く動けます（早くダウンします）。同時に投げると1P側が勝ち、ハイデルン同士のムーンスラッシャーの相打ちでは1P側だけダメージが高くなります。ムーンスラッシャーとキングのトラップショットのダメージ差は、当てた瞬間の威力の書き換えと1P→2Pの処理順で起きます。</p>
+<p class="lead">KOF'94では、1Pと2Pで結果が変わることがあります。ラルフのガトリングアタックやアテナのフェニックスアローは、相打ちになると1P側が4F早く動けます（早くダウンします）。同時に投げると1P側が勝ち、ハイデルン同士のムーンスラッシャーの相打ちでは1P側だけダメージが高くなります。相打ち後の硬直差は、相打ちのときだけ2Pの震え（ヒットストップ）が一番長い14Fになるために起きます。ムーンスラッシャーとキングのトラップショットのダメージ差は、当てた瞬間の威力の書き換えと1P→2Pの処理順で起きます。</p>
 <h2>1P側が4F早く動ける技</h2>
 <div class="scroll"><table><thead><tr><th>キャラクター／技</th><th>確認した状況</th><th>1P側</th><th>出典</th></tr></thead><tbody>
 <tr><td>ラルフ／ガトリングアタック</td><td>相打ち。弱・強どちらも</td><td>1P側+4F</td><td><a href="https://x.com/mot_csb/status/1722174213040284102">2023/11/8</a></td></tr>
@@ -10,6 +10,42 @@
 <tr><td>ケンスウ／超必殺技</td><td>中国チームの追加調査</td><td>1P側+4F（4F早くダウン）</td><td><a href="https://x.com/mot_csb/status/1723532400616218839">2023/11/12</a></td></tr>
 </tbody></table></div>
 <p>アテナのフェニックスアローは2つの投稿に出てくるので2行にしています。どの技でも同じように4F違うのか、相手の硬直が4F短くなっているのかは分かっていません。</p>
+<p>補足：仕組みは<a href="#clash-hitstop">下の節</a>で分かりました。2Pの「震え」が4F長くなっていて、技によっては9F違います。</p>
+
+<h2 id="clash-hitstop">相打ちで1Pが4F・9F有利になる仕組み</h2>
+<p>結論から言うと、相打ちのときは2Pの震え（ヒットストップ：攻撃を受けて体が震えている時間）だけが正しく決まらず、技に関係なく一番長い14Fになります。1Pの震えは技の設定どおりなので、設定が短い技で相打ちすると、その差だけ1Pが先に動けます。普通にヒットしたときは1P・2Pの差はありません。</p>
+<h3>震えの長さの決まり方</h3>
+<p>攻撃を受けた側が何F震えるかは、技ごとではなく、当ててきた相手の今の動作のコマ（絵の1枚1枚）に付いている設定で決まります。設定は次の4種類です。</p>
+<div class="scroll"><table><thead><tr><th>コマの設定</th><th>受けた側の震え</th><th>相打ちしたときの1Pの有利</th></tr></thead><tbody>
+<tr><td>標準（ほとんどの通常技・必殺技）</td><td>14F</td><td>差なし</td></tr>
+<tr><td>短い</td><td>10F</td><td>+4F</td></tr>
+<tr><td>とても短い</td><td>5F</td><td>+9F</td></tr>
+<tr><td>もう1種類（標準と同じ長さ）</td><td>14F</td><td>差なし</td></tr>
+</tbody></table></div>
+<h3>相打ちで2Pだけずれる順番</h3>
+<ol>
+<li>1フレームの中では、1P→2Pの順に処理が進みます。</li>
+<li>相打ちでは、まず1Pの食らい処理が、2Pの技のコマの設定を読んで震えの長さを決めます。ここで1Pの動作が食らい動作に切り替わります。</li>
+<li>続いて2Pの食らい処理が、1Pの今のコマの設定を読みます。ところが1Pはもう食らい動作になっていて、そのコマは標準（14F）です。そのため、1Pがどの技を出していても2Pは14F震えます。</li>
+<li>震えが終わった後のやられ時間は同じなので、震えの差がそのまま硬直差になります。</li>
+</ol>
+<p>ずれているのは2P側です。2Pが短い設定の技を当てた場合、1Pの震えは普通のヒットと同じ長さになります。1Pが当てた場合だけ、2Pが本来より長く震えます。そのため、相打ちの相手が別の技でも、短い設定の技を出した側が1Pなら有利が増えます。</p>
+<h3>確認した例</h3>
+<div class="scroll"><table><thead><tr><th>相打ちの組み合わせ（同キャラ）</th><th>震え（1P／2P）</th><th>1P側</th></tr></thead><tbody>
+<tr><td>ラルフ：ガトリングアタック<span class="ver">弱</span>同士</td><td>10F／14F</td><td>+4F</td></tr>
+<tr><td>ラルフ：バルカンパンチ同士（A連打・C連打）</td><td>10F／14F</td><td>+4F</td></tr>
+<tr><td>紅丸：真空片手駒<span class="ver">弱</span><span class="ver">強</span>同士</td><td>5F／14F</td><td>+9F</td></tr>
+<tr><td>京：朧車（1段目）同士、紅丸：居合い蹴り同士、通常技同士</td><td>14F／14F</td><td>差なし</td></tr>
+</tbody></table></div>
+<p>硬直差は、両者ともレバーを上に入れっぱなしにして、先にジャンプで浮いたフレームの差で比べています。ガトリングアタックの+4Fは2023年の記録と一致します。</p>
+<details class="more"><summary>設定が短いコマを持つ技の一覧（KOF'94）</summary>
+<p>技の一部のコマだけが短い設定になっている技もあります。相打ちがその部分で起きたときだけ差が出ます。</p>
+<div class="scroll"><table><thead><tr><th>設定</th><th>技</th></tr></thead><tbody>
+<tr><td>10F（1Pが+4F）</td><td>ラルフ：ガトリングアタック、バルカンパンチ ／ クラーク：バルカンパンチ ／ アテナ：フェニックスアロー ／ 拳崇：神龍天舞脚 ／ 紅丸：フライングドリル ／ ヘビィ・D!：R・S・D ／ アンディ：超裂破弾 ／ ジョー：爆裂拳 ／ 舞：龍炎舞 ／ キング：トルネードキック（1段目）</td></tr>
+<tr><td>5F（1Pが+9F）</td><td>ラルフ：バリバリバルカンパンチ（連打の部分） ／ 京：朧車<span class="ver">強</span>（後半）、奈落落とし ／ 紅丸：真空片手駒 ／ 舞：大輪風車落とし ／ ラッキー：ダンク落とし ／ ブライアン：バスタートマホーク</td></tr>
+</tbody></table></div>
+<p>2023年に挙がったアンディ・拳崇の超必殺技、ジョーの爆裂拳、アテナのフェニックスアローは、どれも10Fの技です。このほか、技名を照合できていない動作（ジャンプ中の特殊技など）にも短い設定のコマがあります。</p>
+</details>
 <h2>2011年：同キャラ相打ち時のダメージ差</h2>
 <p>ハイデルン同士でムーンスラッシャーを相打ちさせると、1～3段階のすべてで1P側だけダメージが高くなります。硬直の差ではなく、ダメージの差です。<a href="https://x.com/mot_csb/status/42611732044189696">2011年3月1日の投稿</a></p>
 <h3>ムーンスラッシャー：1Pで相打ちのときだけ大ダメージ</h3>

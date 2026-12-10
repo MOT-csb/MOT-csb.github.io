@@ -1,23 +1,32 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOF'95：連舞拳・連舞脚の相打ちと1P・2Pの硬直差｜Come sono bravo?</title><meta name="description" content="KOF&#x27;95で極限流連舞拳・連舞脚が相打ちになると、1P側と2P側で硬直差が大きく違います（1P連舞拳は弱攻撃と相打ちで+10F、2Pは+1F）。同時連舞の相打ちと位置の入れ替わり、1P側の追撃。"><link rel="stylesheet" href="/assets/research.css"><style>.article{max-width:960px}.article table{min-width:0;width:100%}.article th,.article td{overflow-wrap:anywhere;vertical-align:top}.article a{overflow-wrap:anywhere}.article h2{margin-top:2rem}.article h3{margin-top:1.4rem}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}.lead{font-size:1.05em}.vt{display:inline-block;font-size:.85em;line-height:1.45;padding:0 6px;margin-left:4px;border:1px solid var(--line,#ccd);border-radius:4px;font-weight:600;white-space:nowrap}.legend{font-size:.92em;color:var(--sub,#555)}.src li{font-size:.92em}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h2{font-size:1.15em;margin-top:1.2rem}details.more h3{font-size:1.05em}@media(max-width:700px){.article table{display:block;overflow-x:auto;font-size:13px}.article th,.article td{min-width:80px}}</style></head><body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/#works">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header><div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof95-top.html">KOF'95</a> / <a href="./index.html">研究アーカイブ</a></div></div><main class="main"><div class="wrap article"><h1>KOF'95：連舞拳・連舞脚の相打ちと1P・2Pの硬直差</h1>
-<p class="lead">極限流連舞拳（脚）が相打ちになると、1P側と2P側で硬直差が大きく違います。連舞拳1段目のヒット硬直が1Pと2Pで違うようだ、としています（2023年）。</p>
+<p class="lead">極限流連舞拳（脚）が相打ちになると、1P側と2P側で硬直差が9F違います。相打ちのときは2Pの震え（ヒットストップ）がいつも14Fになり、連舞拳の1段目は受けた側の震えが5Fの技なので、1Pが連舞拳を当てたときだけ2Pが9F長く震えるためです。</p>
 <h2>弱攻撃・強攻撃と相打ちしたときの硬直差</h2>
 <table><thead><tr><th>連舞拳を出す側</th><th>弱攻撃と相打ち</th><th>強攻撃と相打ち</th></tr></thead><tbody>
 <tr><td>1P</td><td>+10F</td><td>±0F</td></tr>
 <tr><td>2P</td><td>+1F</td><td>−9F</td></tr>
 </tbody></table>
-<p>値は連舞拳側から見た硬直差です。1P連舞拳が弱攻撃と相打ちした後は、屈Dがつながるのを確認しています。</p>
+<p>値は連舞拳側から見た硬直差です。1P連舞拳が弱攻撃と相打ちした後は、屈Dがつながるのを確認しています。2023年には、連舞拳1段目のヒット硬直が1Pと2Pで違うようだ、と考えていました。</p>
+<p>弱攻撃・強攻撃のどちらとの相打ちでも、1Pと2Pの差は9Fです。この9Fは<a href="#why">下の仕組み</a>で説明できます。</p>
 <h2>連舞同士の相打ち</h2>
 <ul>
 <li>ロバートの同キャラ戦で連舞脚の入力を同時に成立させると、1段目が相打ちになりますが、なぜか1P側が9F先に動き出せるようです（2011年）。</li>
 <li>リョウの連舞拳でも同じ結果になりました。リョウの場合は、条件次第で位置を入れ替えながらの相打ちになり、そこから1P側は連続技もできました（2023年）。</li>
 </ul>
 <p>2023年に動画を見たとき、2011年の研究を「完全に忘れてました。見ても思い出せないレベル。」と書いています。</p>
+<p>リョウの連舞拳同士で同時に相打ちさせると、震えは1Pが5F・2Pが14Fで、1Pが9F早く動けます。2011年の「1P側が9F先に動きだせる」と同じ値です。</p>
+<h2 id="why">1Pだけ有利になる仕組み</h2>
+<ol>
+<li>攻撃を受けた側が何F震えるかは、当ててきた相手の今の動作のコマ（絵の1枚1枚）に付いている設定で決まります。設定は14F・10F・5Fなどで、連舞拳・連舞脚の1段目は5Fです。</li>
+<li>1フレームの中では、1P→2Pの順に処理が進みます。相打ちでは、まず1Pの食らい処理が2Pの技のコマを読んで震えを決め、1Pは食らい動作に切り替わります。</li>
+<li>次に2Pの食らい処理が1Pのコマを読みますが、1Pはもう食らい動作になっていて、そのコマの設定は14Fです。そのため2Pは、1Pが何を出していても14F震えます。</li>
+<li>震えの後のやられ時間は同じなので、1Pが連舞拳なら2Pが本来より9F長く止まり、そのまま硬直差になります。</li>
+</ol>
+<p>2Pが連舞拳を当てた場合の1Pの震えは、普通にヒットしたときと同じ5Fです。ずれているのは1Pが当てた側の結果で、2Pが本来より長く止まっています。仕組みの詳しい説明と、ほかに差が出る技は<a href="/research/kof94/player-side-frame-differences-2011-2023.html#clash-hitstop">KOF'94のページ</a>と<a href="./player-side-clash-recovery-2023.html#why">相打ち後の硬直差が1P・2Pで違う技</a>にまとめています（'94と'95で同じ作りです）。</p>
 <h2>ほかにもありそう</h2>
 <p>'94と'95は1P・2Pで性能の違う技がほかにもいくつかあるので、探してみてもいいかもしれない、としています。多段系の技で、相打ちのときだけ違いが見える感じです。実際に、庵の葵花やラルフのガトリングアタックでも見つかっています。<a href="./player-side-clash-recovery-2023.html">相打ち後の硬直差が1P・2Pで違う技</a>へ。</p>
 <h2>気になること</h2>
 <ul>
 <li>連舞同士の相打ちで位置が入れ替わる条件（距離やタイミング）。</li>
-<li>なぜ1P・2Pでヒット硬直が違うのか。</li>
 </ul>
 <h2>似ているが別の話</h2>
 <ul>
