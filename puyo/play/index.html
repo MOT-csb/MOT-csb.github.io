@@ -49,6 +49,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <label>配ぷよ番号 <input id="seed" type="number" min="1" max="99999999"></label>
 <label><input type="checkbox" id="newseed"> スタートごとに配ぷよを変える</label>
 <label>最初の組ぷよ <input id="open4" type="text" placeholder="例 AA BB AB CD" style="width:9.5em" autocomplete="off"></label>
+<label>NEXTの表示 <select id="nextn"><option value="1" selected>1組（初代と同じ）</option><option value="2">2組</option><option value="3">3組</option><option value="4">4組</option><option value="5">5組</option><option value="6">6組</option><option value="7">7組</option><option value="8">8組</option><option value="9">9組</option><option value="10">10組</option></select></label>
 <button id="start" type="button">はじめる</button>
 <button id="pause" type="button">一時停止</button>
 <label id="ff-wrap"><input type="checkbox" id="ff"> 早回し</label>
@@ -57,7 +58,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <button id="aiplay" type="button">AIに組ませる</button>
 <label id="grav-wrap" hidden><input id="grav" type="checkbox" checked> 自動で落ちる</label>
 </div>
-<div class="aibar"><label>AIの種類 <select id="aikind"><option value="dt" selected>デスタワーAI</option><option value="phoeni">フェニさんAI（暫定）</option></select></label><label>致死の目安 <select id="dtTarget"><option value="4200" selected>4200点（10段・60個）</option><option value="4620">4620点（11段・66個）</option><option value="5040">5040点（12段・72個）</option></select></label><span class="hint">ネクネクは表示しません。相手の組ぷよ・NEXT欄に自分の先の組ぷよが見えているときだけ、AIもそれ（疑似ネクネクぷよ）を使います。</span></div>
+<div class="aibar"><label>AIの種類 <select id="aikind"><option value="dt" selected>デスタワーAI</option><option value="phoeni">フェニさんAI（暫定）</option></select></label><label>致死の目安 <select id="dtTarget"><option value="4200" selected>4200点（10段・60個）</option><option value="4620">4620点（11段・66個）</option><option value="5040">5040点（12段・72個）</option></select></label><span class="hint">ネクネクは表示しません（「NEXTの表示」で増やしても、AIが読む組ぷよは変わりません）。相手の組ぷよ・NEXT欄に自分の先の組ぷよが見えているときだけ、AIもそれ（疑似ネクネクぷよ）を使います。</span></div>
 <div class="arena" id="arena">
 <div class="side"><h3>あなた</h3><div class="warn" id="w0"></div><canvas class="board" id="b0"></canvas><div class="pstat"><span id="s0"></span></div></div>
 <div class="nexts" id="nx"><span>NEXT</span><canvas id="n0a"></canvas></div>
@@ -95,6 +96,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <li>落下の速さ、消えるまでの時間、連鎖の演出時間は、実機の値を測っていない目安です。クイックの起き方（最後に落ちるぷよがあるかどうかで送るタイミングが変わること）は再現していますが、連鎖時間の長さそのものは実機と同じではありません。</li>
 <li>おつりは、端数の点を持ち越す形にしています。<a href="/puyo/strategy/rules/#otsuri">おつりの項</a>にある、おじゃまぷよ1個がなかなか降ってこない現象の細かい条件は再現していません。</li>
 <li>おじゃまぷよが5段に満たないときの降る列の選び方は、ランダムにしています。</li>
+<li>ぷよ図を作りやすいように、「NEXTの表示」であなたのNEXTを10組まで表示できます（実機は1組）。6組以上は5組ずつ横に並びます。「ぷよ図を保存（画像）」にも、いまの組ぷよとNEXTを表示している組数だけ入ります。CPUのNEXTは1組のままで、AIが読む組ぷよも変わりません。</li>
 <li>大きいぷよ・特殊な組ぷよ、ゲーム開始時の組ぷよの決まり方、得点の表示方法は入れていません。</li>
 <li>CPUの「やさしい・ふつう・つよい」は独自の考え方で動き、デスタワー専用の組み方はしません。「デスタワーAI」は、デスタワー攻略ページの原則を評価関数にしたAIです（詳しくは下の「デスタワーAI」の項）。</li>
 </ul></details>
@@ -1012,9 +1014,13 @@ if(matchMedia('(pointer:coarse)').matches)$('pad').classList.add('on');
 
 // ---- drawing
 let cs=28;const boards=[$('b0'),$('b1')],nx=[$('n0a'),$('n1a')];
-function sizeAll(){const aw=Math.min($('game').clientWidth,760);const nboards=mode==='vs'?2:1;cs=Math.max(14,Math.min(32,Math.floor((aw-nboards*60-nboards*18)/(nboards*6))));if(matchMedia('(pointer:coarse)').matches)cs=Math.max(14,Math.min(cs,Math.floor((innerHeight-215)/13)));const dpr=devicePixelRatio||1;
+// 12/10 MOT依頼：ぷよ図を作るため、あなたのNEXTを最大10組まで表示できる（既定は初代と同じ1組）。表示だけで、AIが読む組ぷよは変えない
+const NPC=5;function nextN(){return Math.max(1,Math.min(10,+$('nextn').value||1))}
+function pairsBox(n,s){const cols=Math.ceil(n/NPC),rows=Math.min(n,NPC),g=Math.round(s*.35),lab=n>1?Math.round(s*.55):0;return{cols,rows,g,lab,w:cols*(s+lab)+(cols-1)*g,h:rows*2*s+(rows-1)*g}}
+function drawPairs(ctx,list,s,x0,y0,color){const b=pairsBox(list.length,s);list.forEach((pr,k)=>{const cx=x0+Math.floor(k/NPC)*(s+b.lab+b.g),cy=y0+(k%NPC)*(2*s+b.g);if(b.lab){ctx.fillStyle=color||'#9fb3c8';ctx.font=Math.round(s*.45)+'px sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(String(k+1),cx,cy+s);ctx.textBaseline='alphabetic'}blob(ctx,cx+b.lab,cy+s,s,pr[0]);blob(ctx,cx+b.lab,cy,s,pr[1])})}
+function sizeAll(){const aw=Math.min($('game').clientWidth,760);const nboards=mode==='vs'?2:1;const nxw=60+(Math.ceil(nextN()/NPC)-1)*40+(nextN()>1?14:0);cs=Math.max(14,Math.min(32,Math.floor((aw-nxw-(nboards-1)*60-nboards*18)/(nboards*6))));if(matchMedia('(pointer:coarse)').matches)cs=Math.max(14,Math.min(cs,Math.floor((innerHeight-215)/13)));const dpr=devicePixelRatio||1;
  for(const c of boards){c.width=W*cs*dpr;c.height=H*cs*dpr;c.style.width=W*cs+'px';c.style.height=H*cs+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}
- const ns=Math.max(12,Math.round(cs*.8));for(const c of nx){c.width=ns*dpr;c.height=ns*2*dpr;c.style.width=ns+'px';c.style.height=ns*2+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);c._s=ns}}
+ const ns=Math.max(12,Math.round(cs*.8));nx.forEach((c,k)=>{const b=pairsBox(k===0?nextN():1,ns);c.width=b.w*dpr;c.height=b.h*dpr;c.style.width=b.w+'px';c.style.height=b.h+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);c._s=ns;c._w=b.w;c._h=b.h})}
 function blob(ctx,x,y,s,v,alpha=1){ctx.globalAlpha=alpha;ctx.fillStyle=COL[v];ctx.beginPath();ctx.arc(x+s/2,y+s/2,s*.44,0,7);ctx.fill();if(v!==GARB){ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(x+s*.36,y+s*.36,s*.11,0,7);ctx.fill()}else{ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=1;ctx.stroke()}ctx.globalAlpha=1}
 function draw(p,c){const ctx=c.getContext('2d');const w=W*cs,h=H*cs;ctx.fillStyle='#14212f';ctx.fillRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.05)';ctx.fillRect(0,0,w,cs);
  ctx.strokeStyle='rgba(255,90,90,.55)';ctx.lineWidth=2;const xx=2*cs,yy=cs;ctx.beginPath();ctx.moveTo(xx+cs*.25,yy+cs*.25);ctx.lineTo(xx+cs*.75,yy+cs*.75);ctx.moveTo(xx+cs*.75,yy+cs*.25);ctx.lineTo(xx+cs*.25,yy+cs*.75);ctx.stroke();
@@ -1024,7 +1030,7 @@ function draw(p,c){const ctx=c.getContext('2d');const w=W*cs,h=H*cs;ctx.fillStyl
  if(c===boards[0]||c._marks)drawMarks(ctx);
  if(p.msgT>0&&p.lastMsg){ctx.font='bold '+Math.max(11,Math.round(cs*.5))+'px sans-serif';ctx.textAlign='center';const tw=ctx.measureText(p.lastMsg).width+12;ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(w/2-tw/2,h*.38,tw,cs*.9);ctx.fillStyle='#fff';ctx.fillText(p.lastMsg,w/2,h*.38+cs*.65)}
  if(p.dead){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#fff';ctx.font='bold '+Math.round(cs*.7)+'px sans-serif';ctx.textAlign='center';ctx.fillText('窒息',w/2,h/2)}}
-function drawNext(){for(let k=0;k<2;k++){const p=players[k];const c=nx[k],s=c._s,ctx=c.getContext('2d');ctx.clearRect(0,0,s,s*2);if(!p||!seq)continue;const pr=pairAt(p,0);blob(ctx,0,s,s,pr[0]);blob(ctx,0,0,s,pr[1])}}
+function drawNext(){for(let k=0;k<2;k++){const p=players[k];const c=nx[k],s=c._s,ctx=c.getContext('2d');ctx.clearRect(0,0,c._w,c._h);if(!p||!seq)continue;const n=k===0?nextN():1,list=[];for(let j=0;j<n;j++)list.push(pairAt(p,j));drawPairs(ctx,list,s,0,0)}}
 function hud(){players.forEach((p,i)=>{$('s'+i).innerHTML='<span class="moves">'+Math.max(p.idx,1)+'手目</span>　'+p.score+'点'+'<span class="best">'+(p.best?'最高 '+p.best.ch+'連鎖 '+p.best.sc+'点<br>（'+p.best.idx+'手目で起爆）':'最高 まだ連鎖していません')+'</span>';$('w'+i).textContent=p.pending>0?'おじゃま予告 '+p.pending+'個':''});if(mode==='toko')$('w0').textContent=''}
 function render(){draw(players[0],boards[0]);if(mode==='vs')draw(players[1],boards[1]);drawNext();hud()}
 
@@ -1043,10 +1049,12 @@ $('markerase').onclick=()=>{erasing=!erasing;if(erasing){marking=true;markAny=fa
 $('markany').onclick=()=>{markAny=!markAny;if(markAny){marking=true;erasing=false}markUI()};
 document.querySelectorAll('#markcols input').forEach(b=>b.addEventListener('change',()=>{markAny=false;erasing=false;marking=true;markUI()}));
 $('markclear').onclick=()=>{marks.clear();render()};
+try{const v=localStorage.getItem('puyoNextN');if(v)$('nextn').value=v}catch(e){}
+$('nextn').onchange=()=>{try{localStorage.setItem('puyoNextN',$('nextn').value)}catch(e){}sizeAll();render();document.activeElement&&document.activeElement.blur()};
 boards[0].addEventListener('click',e=>{if(!marking)return;const rc=boards[0].getBoundingClientRect();const x=Math.floor((e.clientX-rc.left)/cs),y=Math.floor((e.clientY-rc.top)/cs);if(x<0||x>=W||y<0||y>=H)return;const i=y*W+x;
  if(erasing){marks.delete(i);render();return}const m=markSel();if(!m.any&&!m.cols.length)return;if(!m.any&&m.cols.length===1&&!m.tent&&false)return;
  const old=marks.get(i);if(old&&markTok(old)===markTok(m))marks.delete(i);else marks.set(i,m);render()});
-$('markpng').onclick=()=>{const c=document.createElement('canvas'),k=2,s0=cs;cs=40;c.width=W*cs*k;c.height=H*cs*k;c._marks=1;c.getContext('2d').setTransform(k,0,0,k,0,0);draw(players[0],c);cs=s0;const a=document.createElement('a');a.download='puyo-'+(seed||'board')+'-'+Math.max(players[0]?players[0].idx:1,1)+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()};
+$('markpng').onclick=()=>{const p=players[0],k=2,s0=cs;cs=40;const bw=W*cs,bh=H*cs,ns=Math.round(cs*.8),n=nextN(),pad=16,list=[];if(p&&seq){for(let j=0;j<n;j++)list.push(pairAt(p,j))}const bx=pairsBox(Math.max(list.length,1),ns),cur=p&&p.cur&&p.phase==='move'?p.cur.colors:null,head=22,colW=list.length?Math.max(bx.w,cur?ns:0,64):0,cw=bw+(colW?pad*2+colW:0),ch=Math.max(bh,colW?head+(cur?2*ns+head+8:0)+bx.h+pad:0);const c=document.createElement('canvas');c.width=cw*k;c.height=ch*k;c._marks=1;const g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);g.fillStyle='#1b293a';g.fillRect(0,0,cw,ch);draw(p,c);if(colW){let x=bw+pad,y=0;g.fillStyle='#cfdbe7';g.font='bold 14px sans-serif';g.textAlign='left';g.textBaseline='top';if(cur){g.fillText('いま',x,y+4);y+=head;blob(g,x,y+ns,ns,cur[0]);blob(g,x,y,ns,cur[1]);y+=2*ns+8;g.fillStyle='#cfdbe7';g.textBaseline='top'}g.fillText('NEXT',x,y+4);g.textBaseline='alphabetic';y+=head;drawPairs(g,list,ns,x,y,'#cfdbe7')}cs=s0;const a=document.createElement('a');a.download='puyo-'+(seed||'board')+'-'+Math.max(p?p.idx:1,1)+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()};
 function marksText(){return [...marks].sort((a,b)=>a[0]-b[0]).map(([i,m])=>((i%W)+1)+'-'+(H-((i/W)|0))+':'+markTok(m)).join(',')}
 
 // ---- loop
