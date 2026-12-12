@@ -1082,6 +1082,10 @@ $('start2').onclick=()=>$('start').onclick();const narrow=matchMedia('(max-width
 $('mode').onchange=()=>{const m=$('mode').value;$('lvl-wrap').hidden=m!=='vs';$('undo').hidden=m!=='toko';$('reccopy').hidden=m!=='toko';$('grav-wrap').hidden=m!=='toko';$('ff-wrap').hidden=m!=='vs'};
 addEventListener('resize',()=>sizeAll());
 $('cpu-side').hidden=false;sizeAll();players=[newPlayer(0,false),newPlayer(1,true)];render();
+// ぷよぷよトップなどから ?mode=toko / ?mode=vs&level=0〜3&ai=dt|phoeni で、最初に選んでおく項目を指定できる
+try{const q=new URLSearchParams(location.search),sel=(id,v,ok)=>{if(v!==null&&ok.includes(v))$(id).value=v};sel('mode',q.get('mode'),['vs','toko']);sel('level',q.get('level'),['0','1','2','3']);sel('aikind',q.get('ai'),['dt','phoeni']);
+ if(q.get('ai')&&!q.get('level')&&$('mode').value==='vs')$('level').value='3';
+ $('mode').onchange();if($('mode').value==='toko'){mode='toko';$('cpu-side').hidden=true;$('nx1').hidden=true;players=[newPlayer(0,false)];sizeAll();render()}}catch(e){}
 window.__puyo={get autoAI(){return autoAI},get players(){return players},simChain,popInfo,groups,makeSeq,fall,dropGarbage,step,T,setLevel:v=>level=v};
 })();
 </script>
