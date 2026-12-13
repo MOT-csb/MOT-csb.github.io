@@ -292,6 +292,10 @@
      "name": "ジョー",
      "frame": [
       [
+       "research/kof98/joe-move-data.html",
+       "発生・硬直差・ダメージ"
+      ],
+      [
        "research/kof98/frame/joe.html",
        "通常技の硬直差（2005年）"
       ]
@@ -315,6 +319,10 @@
       ]
      ],
      "research": [
+      [
+       "research/kof98/joe-strategy.html",
+       "ジョー攻略（まとめ）"
+      ],
       [
        "research/kof98/joe-2005-combo-frame-tech.html",
        "ジョー：2005年の技性能・硬直差・MAX別追撃データ"
