@@ -30,7 +30,7 @@
     var rad=S*RAD;
     for(c=0;c<6;c++)for(r=0;r<H;r++){v=at(c,r);if(!v)continue;
       if(v==='k'||v==='h'){o.push('<rect x="'+(cx(c)-rad)+'" y="'+(cy(r)-rad)+'" width="'+2*rad+'" height="'+2*rad+'" rx="2" fill="'+COL[v]+'" stroke="'+DARK[v]+'" stroke-width="'+(v==='h'?2:1.2)+'"/>');continue;}
-      if(v==='o'){o.push('<circle cx="'+cx(c)+'" cy="'+cy(r)+'" r="'+rad+'" fill="#e6e6e6" stroke="#888" stroke-width="1.2"/>');continue;}
+      if(v==='o'){var q=rad*.4;o.push('<circle cx="'+cx(c)+'" cy="'+cy(r)+'" r="'+rad+'" fill="#fff" stroke="#555" stroke-width="1.2"/><path d="M'+(cx(c)-q)+' '+(cy(r)-q)+'L'+(cx(c)+q)+' '+(cy(r)+q)+'M'+(cx(c)+q)+' '+(cy(r)-q)+'L'+(cx(c)-q)+' '+(cy(r)+q)+'" stroke="#999" stroke-width="1.6"/>');continue;}
       var f=LINK[v]?'url(#pbg-'+v+')':'url(#pbg-x)';
       o.push('<circle cx="'+cx(c)+'" cy="'+cy(r)+'" r="'+rad+'" fill="'+f+'" stroke="'+DARK[v]+'" stroke-width="1.2"/>');}
     var w2=w-2.4;
