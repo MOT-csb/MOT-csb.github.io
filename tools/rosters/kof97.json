@@ -13,6 +13,10 @@
      "button": "技解析",
      "frame": [
       [
+       "research/kof97/joe-move-data.html",
+       "発生・硬直差・ダメージ"
+      ],
+      [
        "97joe.html",
        "技解析（旧サイト・2004年）"
       ]
@@ -24,6 +28,10 @@
       ]
      ],
      "research": [
+      [
+       "research/kof97/joe-strategy.html",
+       "ジョー攻略（まとめ）"
+      ],
       [
        "research/kof97/command-shortcuts-joe-2015.html",
        "コマンド簡略化：41236が16で出る・ボタン押しっぱなしで必殺技を封印"
