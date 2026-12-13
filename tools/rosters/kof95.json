@@ -460,9 +460,17 @@
      "id": "rugal",
      "name": "ルガール",
      "frame": [
+      [
+       "research/kof95/rugal-move-data.html",
+       "発生・硬直差・ダメージ"
+      ],
       "research/kof95/rugal-frame-data-2011.html"
      ],
      "research": [
+      [
+       "research/kof95/rugal-strategy.html",
+       "ルガール攻略（まとめ）"
+      ],
       [
        "research/kof95/rugal-dark-barrier-counters-2011.html",
        "ルガールのダークバリアー対策（キャラ別）"
@@ -499,7 +507,8 @@
        "research/kof95/character-notes-2011-2024.html#n-rugal",
        "キャラクター別メモ"
       ]
-     ]
+     ],
+     "button": "技データ"
     }
    ]
   }
