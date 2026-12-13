@@ -74,6 +74,23 @@
        "発生・硬直差・ダメージ"
       ]
      ]
+    },
+    {
+     "id": "joe",
+     "name": "ジョー",
+     "frame": [
+      [
+       "research/kof99/joe-move-data.html",
+       "発生・硬直差・ダメージ"
+      ]
+     ],
+     "research": [
+      [
+       "research/kof99/joe-strategy.html",
+       "ジョー攻略（まとめ）"
+      ],
+      "research/kof99/joe-combos-guard-crush-2021.html"
+     ]
     }
    ]
   },
@@ -121,13 +138,6 @@
      "name": "アンディ",
      "research": [
       "research/kof99/other-characters-notes-2021-2024.html#andy"
-     ]
-    },
-    {
-     "id": "joe",
-     "name": "ジョー",
-     "research": [
-      "research/kof99/joe-combos-guard-crush-2021.html"
      ]
     },
     {
