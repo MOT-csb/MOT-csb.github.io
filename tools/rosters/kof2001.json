@@ -5,6 +5,31 @@
  "missing": "",
  "teams": [
   {
+   "name": "フレーム・技データのあるキャラ",
+   "chars": [
+    {
+     "id": "joe",
+     "name": "ジョー",
+     "research": [
+      [
+       "research/kof2001/joe-strategy.html",
+       "ジョー攻略（まとめ）"
+      ],
+      [
+       "research/kof2001/joe-2003-forum-retrospective.html",
+       "近立ちD重ね＞爆裂ハリケーンタイガーカカト・爆裂拳の発生差"
+      ]
+     ],
+     "frame": [
+      [
+       "research/kof2001/joe-move-data.html",
+       "発生・硬直差・ダメージ"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "name": "K′チーム",
    "chars": [
     {
@@ -176,16 +201,6 @@
       [
        "research/kof2001/input-priority-2000-2002-2004.html",
        "撃壁背水掌の省略入力（2001は未調査）"
-      ]
-     ]
-    },
-    {
-     "id": "joe",
-     "name": "ジョー",
-     "research": [
-      [
-       "research/kof2001/joe-2003-forum-retrospective.html",
-       "近立ちD重ね＞爆裂ハリケーンタイガーカカト・爆裂拳の発生差"
       ]
      ]
     },
