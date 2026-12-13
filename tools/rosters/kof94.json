@@ -226,6 +226,10 @@
      "id": "joe",
      "name": "ジョー",
      "frame": [
+      [
+       "joe-move-data.html",
+       "発生・硬直差・ダメージ"
+      ],
       "frame-data-fatal-fury-team-2010-2011.html#176637395"
      ],
      "data": [
@@ -235,6 +239,10 @@
       ]
      ],
      "research": [
+      [
+       "joe-strategy.html",
+       "ジョー攻略（まとめ）"
+      ],
       [
        "terry-ryo-joe-strategy-2023-2024.html",
        "テリー・リョウ・ジョーの戦い方"
@@ -259,7 +267,8 @@
        "attack-avoid-frames-2011.html",
        "攻撃避けの全体フレーム"
       ]
-     ]
+     ],
+     "button": "技データ"
     }
    ]
   },
