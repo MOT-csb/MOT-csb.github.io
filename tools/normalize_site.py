@@ -36,7 +36,7 @@ GLOBAL_NAV = (
 # google_site_verification は Search Console の「HTMLタグ」の content="…" の値（トップページだけに入れる）
 ANALYTICS = {
     "goatcounter": "mot-csb",
-    "google_site_verification": "BlJMxC5n_ovaPmFQez3gi3mqZwDWDRgFWHCOidkpr0U",
+    "google_site_verification": "z_l3Lst4w_fr68ootmynEiq2rYZkDQ5g1I2vnHNim_M",
     "cloudflare": "",
 }
 ANALYTICS_BEGIN = "<!-- analytics -->"
