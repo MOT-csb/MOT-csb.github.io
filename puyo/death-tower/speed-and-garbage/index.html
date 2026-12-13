@@ -7,7 +7,13 @@
 <title>デスタワーと5連鎖の速度・ゴミぷよ許容量｜Come sono bravo?</title>
 <meta name="description" content="初代ぷよぷよで、5連鎖（致死に20個）とデスタワー（致死に23個）の必要ぷよ数と手数の差、3手差で追い抜けると仮定したときに置けるゴミぷよの数を比べます。">
 <link rel="stylesheet" href="/assets/research.css">
-<style>.article{max-width:860px}.article table{width:100%}.quote{border-left:4px solid var(--accent,#245e47);padding:6px 14px;margin:10px 0;background:var(--paper)}.src{font-size:12px;color:var(--muted)}</style>
+<style>.article{max-width:860px}.article table{width:100%}.quote{border-left:4px solid var(--accent,#245e47);padding:6px 14px;margin:10px 0;background:var(--paper)}.src{font-size:12px;color:var(--muted)}.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:12px 0 18px}.boards figure{margin:0}.boards figcaption{font-size:13px;line-height:1.5;margin-top:6px}
+.pb{display:grid;grid-template-columns:repeat(6,14px);grid-auto-rows:14px;gap:1px;padding:3px;width:max-content;background:#1d2433;border-radius:4px;text-decoration:none}
+.pb span{display:block;border-radius:50%}
+.p.red{background:#e5484d}.p.blue{background:#3e7bfa}.p.yellow{background:#f5c400}.p.green{background:#30a46c}.p.purple{background:#8e4ec6}.p.garbage{background:#bbb}.p.block{background:#8a8f98;border-radius:2px}
+.boards .from{font-size:12px;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:10px 0 16px}.gal figure{margin:0}.gal img{width:100%;max-width:240px;height:auto;display:block;border-radius:6px;border:1px solid var(--line,#ddd)}.gal figcaption{font-size:13px;line-height:1.5;margin-top:6px}
+</style>
 <!-- analytics --><script data-goatcounter="https://mot-csb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!-- /analytics --></head>
 <body>
 <header class="header"><div class="wrap topline"><a href="/" class="brand">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/#works">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
@@ -34,6 +40,8 @@
 <section class="section"><h2>組めるパターンの多さと余裕の使い道</h2>
 <p>10手で組む5連鎖は、色の内訳が4-4-4-8、4-8-8-0、8-12-0-0、4-16-0-0くらいしかなく、最後のものはおそらく組めない、という見立てです。これに対して12手のデスタワーは組めるパターンがかなり多く、ゴミが1個あってもよいのも大きい点です（<a href="https://x.com/mot_csb/status/541166630173028352">X投稿</a>）。</p>
 <p>デスタワー側は、この1.5手の余裕を使って、ちぎりやゴミぷよで形を整えるのがよい、という考え方です。</p>
+<div class="boards"><figure><a class="pb" href="/puyo/simulator/?a9ca5ea10cda9ba5cea4cba4eba4edbabdbe2abd2ed3" title="シミュレーターで開く" aria-label="ゴミを噛ませて形を整える具体例 図1。下から順に、1列目：黄・黄、2列目：黄・赤・緑・緑・青・青・赤、3列目：緑・緑・黄・赤・赤・緑・青、4列目：黄・緑・赤・黄・緑・青、5列目：黄、6列目：黄・赤・赤（シミュレーターで開く）"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="p blue"></span><span></span><span></span><span></span><span></span><span></span><span class="p green"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="p blue"></span><span class="p yellow"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="p red"></span><span></span><span></span><span></span><span></span><span></span><span class="p blue"></span><span class="p green"></span><span></span><span></span><span></span><span></span><span class="p blue"></span><span class="p red"></span><span></span><span></span><span></span><span></span><span class="p green"></span><span class="p red"></span><span></span><span></span><span></span><span></span><span class="p green"></span><span class="p yellow"></span><span class="p red"></span><span></span><span class="p red"></span><span class="p yellow"></span><span class="p red"></span><span class="p green"></span><span class="p green"></span><span></span><span class="p red"></span><span class="p yellow"></span><span class="p yellow"></span><span class="p green"></span><span class="p yellow"></span><span class="p yellow"></span><span class="p yellow"></span></a><figcaption>4列目に黄を1個噛ませると、2〜4列目の青と緑の連結を伸ばしやすくなる</figcaption></figure></div>
+<p class="src">ゴミを噛ませて形を整える例（2015年2月15日の記事の図）。</p>
 <div class="quote"><p>デスタワー側は1.5手の優位を活かしてちぎりやゴミぷよ入れて形を整えたりするのがクール</p><p class="src">2014年12月6日の<a href="https://x.com/mot_csb/status/541168135399690241">X投稿</a></p></div>
 <p>ゴミぷよをどこに置けば連結を壊さないかは、<a href="/puyo/death-tower/discard-before-ignition/">起爆部分の前にゴミぷよを捨てる置き方</a>や<a href="/puyo/death-tower/shelf-cap-extension/">棚上げ・蓋・伸ばし</a>で扱っています。</p>
 </section>
