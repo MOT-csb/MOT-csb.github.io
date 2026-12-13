@@ -67,9 +67,17 @@
      "id": "joe",
      "name": "ジョー",
      "frame": [
+      [
+       "joe-move-data.html",
+       "発生・硬直差・ダメージ"
+      ],
       "frame/joe.html"
      ],
      "research": [
+      [
+       "joe-strategy.html",
+       "ジョー攻略（まとめ）"
+      ],
       "joe-frame-tech-2011.html",
       "joe-combo-meter.html"
      ]
