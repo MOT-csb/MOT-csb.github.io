@@ -92,6 +92,10 @@
      "id": "joe",
      "name": "ジョー",
      "frame": [
+      [
+       "research/kof95/joe-move-data.html",
+       "発生・硬直差・ダメージ"
+      ],
       "research/kof95/joe-frame-data-2011.html"
      ],
      "data": [
@@ -101,6 +105,10 @@
       ]
      ],
      "research": [
+      [
+       "research/kof95/joe-strategy.html",
+       "ジョー攻略（まとめ）"
+      ],
       [
        "research/kof95/joe-bakuretsuken-cancel-2004.html",
        "ジョーの爆裂拳フィニッシュの空キャンセルと連続技"
