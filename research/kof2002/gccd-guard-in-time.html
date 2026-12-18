@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GCCDされてもガードが間に合う弱攻撃の見分け方｜Come sono bravo?</title><meta name="description" content="KOF2002で弱攻撃をガードさせてGCCDされたとき、ガードが間に合うかは「技の戻り」と「相手のGCCDの発生」で決まります。戻り＝9－ガード時の硬直差。早見表、全キャラのGCCDの発生、戻り9F以下の弱攻撃一覧。"><link rel="stylesheet" href="/assets/research.css">
+<style>.article{max-width:960px}.article h2{margin-top:2rem}.article table{border-collapse:collapse;width:100%}.article th,.article td{border:1px solid var(--line,#aaa);padding:.5em;vertical-align:top}.article th{background:var(--soft,#eff3f0)}table.list td:nth-child(3){white-space:nowrap}.note{background:var(--soft,#eff3f0);padding:12px 16px;border-left:4px solid var(--accent,#416958)}.scroll{overflow-x:auto}.article a{overflow-wrap:anywhere}.lead{font-size:1.05em}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}.vt{display:inline-block;font-size:.75em;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:2px;line-height:1.4;white-space:nowrap}.fm-title{margin:18px 0 2px}.fm{margin:4px 0}.fm-row{display:grid;grid-template-columns:7.5em repeat(var(--n),1fr);gap:1px;align-items:center;margin:2px 0}.fm-row>span:first-child{font-size:.85em;padding-right:6px;white-space:nowrap}.fm-c{height:20px;border-radius:2px}.fm-n{font-size:.68em;text-align:center;color:#666;overflow:visible;white-space:nowrap}.fm-more{font-size:.85em;color:#666;margin:2px 0}.c-ctr{background:#e0913a}.c-hit{background:#8a94a0}.c-inv{background:#3f9a5c}.c-thr{background:#c94a4a}.c-tinv{background:#2f6fb0}.c-tnorm{background:#7fa9d6}.c-atk{background:#8e3fb8}.c-off{background:#e4e6ea}.fm-legend{font-size:.85em;margin:6px 0 14px;line-height:1.9}.fm-legend i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin:0 4px 0 10px}@media(max-width:600px){.fm-row{grid-template-columns:4.2em repeat(var(--n),1fr);gap:0}.fm-row>span:first-child{white-space:normal;font-size:.7em;line-height:1.2}.fm-c{height:18px;border-radius:0;box-shadow:inset -1px 0 0 rgba(255,255,255,.35)}.fm-n.opt{visibility:hidden}}.fm-c.fz{box-shadow:inset -3px 0 0 #111}table.mode td{white-space:nowrap}.c-atk2{background:#5a2580}.c-stop{background:repeating-linear-gradient(135deg,#cfd3d9 0 3px,#eef0f3 3px 6px)}.c-hitme{background:#c94a4a}td.r-w{background:#e3f1e6}td.r-l{background:#f7e1e1}td.r-g{background:#eef0f3}table.mv tr:nth-child(odd) td{background:var(--soft,#eff3f0)}</style><!-- analytics --><script data-goatcounter="https://mot-csb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!-- /analytics --></head>
+<body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/#works">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header>
+<div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof02-top.html">KOF2002</a> / <a href="/research/kof2002/index.html">研究アーカイブ</a> / <b>GCCDされてもガードが間に合う弱攻撃の見分け方</b></div></div>
+<main class="main"><div class="wrap article">
+<h1>GCCDされてもガードが間に合う弱攻撃の見分け方</h1>
+<p class="lead">弱攻撃をガードさせてGCCDされても、<strong>技の「戻り」が相手のGCCDの発生より短ければガードが間に合います</strong>。戻りは「9－ガード時の硬直差」で出せるので、フレームデータのガード時の硬直差を見れば分かります。相手のGCCDの発生が6Fなら＋4F以上、7Fなら＋3F以上、8Fなら＋2F以上、10Fなら±0F以上の弱攻撃が、GCCDされてもガードできる技です。</p>
+<p class="note">GCCD＝ガード中にC＋Dで出すガードキャンセルふっとばし攻撃。戻り（戻りF）＝ガードさせた攻撃のヒットストップが終わってから、攻撃した側がガードできるようになるまでのフレーム数。近A＝近距離立ちA、遠A＝遠距離立ちA、屈A＝しゃがみA（Bも同じ）。</p>
+
+<h2>早見表（GCCDの発生・全キャラ）</h2>
+<div class="scroll"><table><thead><tr><th>相手のGCCDの発生</th><th>ガードが間に合う弱攻撃の、ガード時の硬直差</th><th>そのキャラ</th></tr></thead><tbody><tr><td><b>6F</b></td><td><b>＋4F以上</b>（戻り5F以下）</td><td>紅丸、テリー、ジョー、チョイ、ケンスウ、チン、ラルフ、ロバート、タクマ、庵、マチュア、ビリー、社、シェルミー、ウィップ、ルガール</td></tr><tr><td><b>7F</b></td><td><b>＋3F以上</b>（戻り6F以下）</td><td>京、大門、アンディ、アテナ、レオナ、リョウ、ユリ、メイリー、山崎、クリス、K'、セス、ラモン、K9999、アンヘル、クローン京</td></tr><tr><td><b>8F</b></td><td><b>＋2F以上</b>（戻り7F以下）</td><td>キム、チャン、クラーク、バイス、マリー、ヴァネッサ、クーラ</td></tr><tr><td><b>10F</b></td><td><b>±0F以上</b>（戻り9F以下）</td><td>舞、マキシマ</td></tr></tbody></table></div>
+<p>例：京の近A（ガード時＋1F、戻り8F）なら、GCCDをガードできるのは発生10Fのマキシマと舞だけです。ジョーの屈A（＋2F、戻り7F）なら、発生8F以上のバイス・クラーク・ヴァネッサ・マリー・キム・チャン・クーラ・マキシマ・舞のGCCDをガードできます。</p>
+
+<h2>仕組み</h2>
+<ol class="flow">
+<li>戻りとGCCDの発生は、どちらもガードさせた攻撃のヒットストップが終わったところから数えます。GCCDを最速で出すと、そこから発生のフレームに攻撃判定が出ます。</li>
+<li>攻撃した側は、そこから「戻り」の分だけ動けません。</li>
+<li>GCCDの攻撃判定が出る前（戻り＜GCCDの発生）に動けるようになれば、ガードが間に合います。戻りとGCCDの発生が同じだと間に合いません。</li>
+<li>弱攻撃では、戻りとガード時の硬直差を足すとどの技も9Fになります。なので、戻り＝9－ガード時の硬直差です。</li>
+</ol>
+<p>たとえばジョーの屈A（戻り7F）をガードさせてGCCDされると、ケンスウ（6F）と京（7F）のGCCDは食らい、クーラ（8F）と舞（10F）のGCCDはガードできます。K'の近A（戻り6F）は京（7F）のGCCDをガードでき、京の近A（戻り8F）は舞（10F）のGCCDだけガードできます。</p>
+
+<p>発生9Fのキャラはいません。そのため戻り8Fと戻り9Fの技は、どちらも発生10Fのマキシマと舞にしか間に合いません。GCCDの性能（ガード時の硬直差や攻撃判定の特徴）は<a href="/02kakukyara-gccd-seinou-nado.htm">各キャラの対空GCC＋Dをガードした場合の反撃性能評価</a>にあります。</p>
+
+<h2>戻りが9F以下の弱攻撃（全キャラ）</h2>
+<p>立ちA・B、しゃがみA・Bのうち、どれかのGCCDに間に合う技です。戻りが10F以上（ガード時の硬直差が－1F以下）の技は、どのキャラのGCCDにも間に合いません。値は各キャラのフレームデータのガード時の硬直差（しゃがみガード）から出しています。</p>
+<div class="scroll"><table class="mv"><tbody><tr><td><b>戻り5F</b>（ガード時＋4F）<br>間に合うGCCD：全キャラ</td></tr><tr><td>庵の遠A／アンヘルの近A・遠A</td></tr><tr><td><b>戻り6F</b>（ガード時＋3F）<br>間に合うGCCD：発生7F以上の25人</td></tr><tr><td>メイリー（スタンダード）の屈A／K'の近A</td></tr><tr><td><b>戻り7F</b>（ガード時＋2F）<br>間に合うGCCD：発生8F以上の9人</td></tr><tr><td>ジョーの屈A／キムの屈A／アテナの近A／チンの遠A／リョウの屈B／タクマの近A／メイリー（スタンダード）の近A・遠A・屈B／メイリー（ヒーロー）の屈B／庵の近B／社の近A／シェルミーの近A・遠A・屈A／クリスの近A・遠A・屈A／ウィップの近A／ヴァネッサの屈B／アンヘルの屈A</td></tr><tr><td><b>戻り8F</b>（ガード時＋1F）<br>間に合うGCCD：舞、マキシマ</td></tr><tr><td>京の近A・遠A・屈A・屈B／紅丸の屈A／大門の近A／テリーの遠A／アンディの屈A・屈B／キムの近A／チョイの近A・近B・遠A・屈A・屈B／ケンスウの近A・遠A・屈A・屈B／クラークの遠B／ロバートの近A／ユリの屈A・屈B／メイリー（ヒーロー）の屈A／庵の近A／マリーの近A／クリスの屈B／マキシマの近A／ヴァネッサの近A／セスの近A／ラモンの近A・屈A／アンヘルの近B・屈B／クローン京の近A・遠A・屈A・屈B</td></tr><tr><td><b>戻り9F</b>（ガード時±0F）<br>間に合うGCCD：舞、マキシマ</td></tr><tr><td>大門の屈A／テリーの近A・屈A／アンディの近A／ジョーの近B・遠A・遠B／キムの屈B／アテナの近B・遠B／チンの近A・近B・遠B・屈A／レオナの近A・遠A／クラークの近B・遠A／リョウの屈A／ロバートの屈A／タクマの遠A・屈B／舞の近B／ユリの近A・近B／庵の屈B／山崎の近A／マリーの近B・遠A／ビリーの近B・屈B／社の屈A／クリスの近B／K'の遠A・屈B／ヴァネッサの近B・屈A／セスの遠A・遠B・屈A／ラモンの近B／K9999の屈B／アンヘルの遠B／ルガールの近B・屈B</td></tr></tbody></table></div>
+
+<h2>例外その1：GCCDが届かない・空振りする</h2>
+<p>戻りが長くても、相手のGCCDが姿勢や間合いのせいで当たらなければ、結果としてガードが間に合います。たとえばK'の屈B（戻り9F）は、マキシマと舞には戻りの関係で間に合い、シェルミー・クリス・ルガールには姿勢の関係で間に合う、と<a href="/02kakukyara-gccd-mukouka-kannkei.htm">KOF2002の各キャラのGCC＋D無効化関係</a>に載っています。GCCDを空振りさせる技は、そのページと<a href="/02gccd-sukaseruwaza.htm">GCC＋Dされても空振りさせられる技について</a>にまとめています。</p>
+
+<h2>例外その2：弱攻撃以外</h2>
+<p>強攻撃・特殊技・必殺技は、ガードさせたときの硬直の長さが弱攻撃と違うことがあるので、「9－ガード時の硬直差」の式は使えません。たとえばK9999の強砕けろォ！は、無効化関係のページで全キャラのGCCDにガードが間に合う技として挙がっています。</p>
+
+<h2>似ているが別の話</h2>
+<ul>
+<li><a href="./billy-suiryu-gccd-kensou.html">ビリーの水龍追撃棍がケンスウとチンのGCCDに負ける理由</a>（GCCDをガードではなく当て身で取る連係）</li>
+<li><a href="/02kakukyara-gccd-mukouka-kannkei.htm">KOF2002の各キャラのGCC＋D無効化関係</a>（キャラ別の対策の元の表）</li>
+</ul>
+
+<details class="more"><summary>出典</summary>
+<ul>
+<li><a href="/02zyaku-vs-gccd.htm">KOF2002の普通にガードさせてGCC＋Dされてもガードが間に合う弱攻撃について</a>（2004/5/12、「KOFのこと」さん参照）。戻りF5～9の弱攻撃とGCCDの発生の対応表。この表の106の技は、どれも上の「9－ガード時の硬直差」と同じ値です。</li>
+<li><a href="/02kakukyara-gccd-seinou-nado.htm">KOF2002：各キャラの対空GCC＋Dをガードした場合の反撃性能評価</a>（2005/3/28）。GCCDの発生。ルガールは載っていないため、6Fを追加しています。</li>
+<li>各キャラのガード時の硬直差は、<a href="./frame/kyo.html">各キャラのフレームデータ</a>（キャラ選択から各キャラへ）の値です。</li>
+</ul>
+</details>
+
+</div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer></body></html>
