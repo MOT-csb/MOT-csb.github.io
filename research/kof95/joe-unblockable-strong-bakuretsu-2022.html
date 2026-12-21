@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOF'95：2P側の強爆裂拳がガード不能になる条件｜Come sono bravo?</title><meta name="description" content="KOF&#x27;95のジョーの強爆裂拳は発生1Fで、2P側のジョーが通常技を出せない状況から出すとガード不能になります。挑発キャンセル、リバーサル、ダッシュ着地キャンセルの例と、相手がガードポーズを取っていない条件。"><link rel="stylesheet" href="/assets/research.css"><style>.article{max-width:960px}.article table{min-width:0;width:100%}.article th,.article td{overflow-wrap:anywhere;vertical-align:top}.article a{overflow-wrap:anywhere}.article h2{margin-top:2rem}.article h3{margin-top:1.4rem}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}.lead{font-size:1.05em}.vt{display:inline-block;font-size:.85em;line-height:1.45;padding:0 6px;margin-left:4px;border:1px solid var(--line,#ccd);border-radius:4px;font-weight:600;white-space:nowrap}.legend{font-size:.92em;color:var(--sub,#555)}.src li{font-size:.92em}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h2{font-size:1.15em;margin-top:1.2rem}details.more h3{font-size:1.05em}@media(max-width:700px){.article table{display:block;overflow-x:auto;font-size:13px}.article th,.article td{min-width:80px}}</style><!-- analytics --><script data-goatcounter="https://mot-csb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!-- /analytics --></head><body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/#works">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header><div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof95-top.html">KOF'95</a> / <a href="./index.html">研究アーカイブ</a></div></div><main class="main"><div class="wrap article"><!-- chara-nav:start --><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof95-top.html#c-joe">KOF&#x27;95 キャラ選択</a><span>›</span><b>ジョー</b></p><p class="cn-links"><a href="/research/kof95/joe-move-data.html">発生・硬直差・ダメージ</a> ／ <a href="/research/kof95/joe-frame-data-2011.html">ブログの表（2011年）</a> ／ <a href="/95joe.html">ジョー攻略（旧サイト・2004年）</a></p><details open><summary>攻略・研究ページ 4件</summary><ul><li><a href="/research/kof95/joe-strategy.html">ジョー攻略（まとめ）</a></li><li><a href="/research/kof95/joe-bakuretsuken-cancel-2004.html">ジョーの爆裂拳フィニッシュの空キャンセルと連続技</a></li><li><b>2P側の強爆裂拳がガード不能になる条件</b></li><li><a href="/research/kof95/character-notes-2011-2024.html#n-joe">キャラクター別メモ</a></li></ul></details></nav><!-- chara-nav:end --><h1>KOF'95：2P側の強爆裂拳がガード不能になる条件</h1>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOF'95：2P側の強爆裂拳がガード不能になる条件｜Come sono bravo?</title><meta name="description" content="KOF&#x27;95のジョーの強爆裂拳は発生1Fで、2P側のジョーが通常技を出せない状況から出すとガード不能になります。挑発キャンセル、リバーサル、ダッシュ着地キャンセルの例と、相手がガードポーズを取っていない条件。昇りジャンプ攻撃の空振りからだとガードされる理由も説明します。"><link rel="stylesheet" href="/assets/research.css"><style>.article{max-width:960px}.article table{min-width:0;width:100%}.article th,.article td{overflow-wrap:anywhere;vertical-align:top}.article a{overflow-wrap:anywhere}.article h2{margin-top:2rem}.article h3{margin-top:1.4rem}.flow{counter-reset:s;list-style:none;padding:0}.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 44px;margin:8px 0;border:1px solid var(--line,#ccd);border-radius:10px}.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--accent,#245e47);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}.lead{font-size:1.05em}.vt{display:inline-block;font-size:.85em;line-height:1.45;padding:0 6px;margin-left:4px;border:1px solid var(--line,#ccd);border-radius:4px;font-weight:600;white-space:nowrap}.legend{font-size:.92em;color:var(--sub,#555)}.src li{font-size:.92em}details.more{margin:14px 0;border:1px solid var(--line,#ccd);border-radius:10px;padding:4px 14px}details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}details.more[open]>summary{border-bottom:1px solid var(--line,#ccd);margin-bottom:8px}details.more h2{font-size:1.15em;margin-top:1.2rem}details.more h3{font-size:1.05em}@media(max-width:700px){.article table{display:block;overflow-x:auto;font-size:13px}.article th,.article td{min-width:80px}}</style><!-- analytics --><script data-goatcounter="https://mot-csb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!-- /analytics --></head><body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a><nav class="nav" aria-label="主要ナビゲーション"><a href="/">トップ</a><a href="/kof-top.html">KOF</a><a href="/#works">作品一覧</a><a href="/msx/">MSX</a><a href="/puyo/">ぷよぷよ</a><a href="/sitemap.html">全ページ一覧</a></nav></div></header><div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a> / <a href="/kof-top.html">KOF</a> / <a href="/kof95-top.html">KOF'95</a> / <a href="./index.html">研究アーカイブ</a></div></div><main class="main"><div class="wrap article"><!-- chara-nav:start --><nav class="chara-nav" aria-label="キャラクター別のページ"><p class="cn-head"><a href="/kof95-top.html#c-joe">KOF&#x27;95 キャラ選択</a><span>›</span><b>ジョー</b></p><p class="cn-links"><a href="/research/kof95/joe-move-data.html">発生・硬直差・ダメージ</a> ／ <a href="/research/kof95/joe-frame-data-2011.html">ブログの表（2011年）</a> ／ <a href="/95joe.html">ジョー攻略（旧サイト・2004年）</a></p><details open><summary>攻略・研究ページ 4件</summary><ul><li><a href="/research/kof95/joe-strategy.html">ジョー攻略（まとめ）</a></li><li><a href="/research/kof95/joe-bakuretsuken-cancel-2004.html">ジョーの爆裂拳フィニッシュの空キャンセルと連続技</a></li><li><b>2P側の強爆裂拳がガード不能になる条件</b></li><li><a href="/research/kof95/character-notes-2011-2024.html#n-joe">キャラクター別メモ</a></li></ul></details></nav><!-- chara-nav:end --><h1>KOF'95：2P側の強爆裂拳がガード不能になる条件</h1>
 <p class="lead">ジョーの強爆裂拳は発生1Fです。'95は1P側から処理される（同時に通常投げをすると1Pが勝つ）ので、2P側のジョーが打撃技を出せない状況から強爆裂拳を出すと、ガード不能になります（2022年）。'94でも同じです。</p>
 <h2>成立する条件</h2>
 <ol class="flow">
@@ -6,17 +6,55 @@
 <li>こちらが通常技を出せる状況ではない。</li>
 <li>2P側のジョーである。</li>
 </ol>
-<p>そのため、地上からいきなり出したり、ジャンプ攻撃の空振りから出したりしても、ガード不能になりません。北野さんの呟きをヒントに考えたところ、答えが合っていた、としています。</p>
+<p>そのため、地上からいきなり出したり、ジャンプ攻撃の空振りから出したりしても、ガード不能になりません。北野さんの呟きをヒントに考えたところ、答えが合っていた、としています。ジャンプ攻撃の空振りからではガードされる理由は、<a href="#rising-jump">下の節</a>で説明します。</p>
 <h2>例</h2>
 <table><thead><tr><th>状況</th><th>結果</th></tr></thead><tbody>
 <tr><td>ダッシュの着地キャンセルから強爆裂拳</td><td>ガード不能（画像で確認）</td></tr>
 <tr><td>挑発キャンセル強爆裂拳</td><td>上の条件を満たせる</td></tr>
 <tr><td>ダウンからリバーサル強爆裂拳</td><td>ガード不能になるのを確認。1F発生なので、重ねられても相打ち以上を狙えそう</td></tr>
 <tr><td>相手の攻撃をガードした後、最速で強爆裂拳</td><td>ガード不能にできるようだ。相手の弱攻撃をガードした後に暴れで出すと、ガード不能になることもあるが、ガードされる場合もあり、謎が残る</td></tr>
-<tr><td>JCD（空振り）→着地強爆裂拳（超多段ヒット）</td><td>うまくいかない。相手を飛び越せば相手はガードを続けられないのでガード不能にはなるが、超多段ヒットになりにくい</td></tr>
+<tr><td>JCD（空振り）→着地強爆裂拳（超多段ヒット）</td><td>うまくいかない。相手を飛び越せば相手はガードを続けられないのでガード不能にはなるが、超多段ヒットになりにくい（<a href="#cross">飛び越した場合の詳しい条件</a>）</td></tr>
 </tbody></table>
 <p>2011年のフレーム表では強爆裂拳の発生を2Fとしていましたが、測り直すと攻撃判定は爆裂拳の動作の1コマ目に出ていて、1Fでした（<a href="./joe-move-data.html">ジョーの技データ</a>）。</p>
 <p>補足：相手の飛び込みを早めの攻撃避けでかわし、着地した相手に強爆裂拳を狙うのも結構いいかもしれない、としています（2022/6/3）。'94では攻撃避け→最速強爆裂拳でもできました（nagaさん情報）。'95はカウンター攻撃があるので、攻撃避けから最速で強爆裂拳を出すのが難しいです。</p>
+<h2 id="rising-jump">昇りジャンプ攻撃の空振りからだとガードされる理由</h2>
+<p>昇りのJAやJBを空振りし、着地と同時に強爆裂拳を出しても、相手が4か1に入れ続けていればガードされます。2P側でも同じです。攻撃判定が消えた後も、着地するまで相手のガードポーズが切れないからです。</p>
+<ol class="flow">
+<li>ジョーが空中で攻撃を出すと、「攻撃中」の状態になる。相手が近くで後ろに入れていれば、ガードポーズを取る。</li>
+<li>攻撃判定は途中で消える（垂直JAは18F、垂直JBは16F、JCDは10Fで終わる）。</li>
+<li>「攻撃中」の状態は、攻撃判定の有無と関係なく、着地の直前まで続く。空振りでも同じ。</li>
+<li>相手は「攻撃中」の状態を見てガードポーズを続けるので、着地と同時に出る強爆裂拳にもガードが間に合う。</li>
+</ol>
+<p>1と4を交互に入れ続けてもガードされますが、入れっぱなしで足りるので、その必要はありません。'94でも「攻撃中」の状態は着地の直前まで続き、4に入れっぱなしの相手にはガードされます。'94のJAとJBは、攻撃判定も着地まで残ります。</p>
+<h3>ヒットするのはどんなときか（'95）</h3>
+<table><thead><tr><th>相手の行動</th><th>結果</th></tr></thead><tbody>
+<tr><td>4か1に入れっぱなし</td><td>ガードされる</td></tr>
+<tr><td>ガード方向に入れるのが遅れた</td><td>着地の3F前なら間に合う。1F前だとヒット</td></tr>
+<tr><td>JAの空振り中にレバーを離した</td><td>ガードポーズがすぐに解けてヒット</td></tr>
+<tr><td>飛び越されても、同じ方向に入れっぱなし</td><td>早めに飛び越していればヒット（下で説明）</td></tr>
+<tr><td>飛び越された後、着地の3F前までに反対へ入れ替えた</td><td>ガードされる</td></tr>
+</tbody></table>
+<h3 id="cross">飛び越した場合はめくりの択になる</h3>
+<p>相手を飛び越すと向きが変わり、それまで入れていた方向ではガードポーズが続きません。ただし、反対に入れ替えればガードできるので、ガード不能ではなく、めくりの択になります。</p>
+<details class="more"><summary>起き攻め、JCDから出したときのヒット数、細かい条件</summary>
+<h3>起き攻めで重ねてもガードされる</h3>
+<p>立CDでダウンさせた相手に、JA・JB・JCDの空振りから着地強爆裂拳を重ねても、4か1に入れていればガードされます。着地を起き上がりの10F前から8F後まで1Fずつずらしても同じでした。</p>
+<h3>JCDの空振りからはヒット数が増える</h3>
+<p>JCDを空振りして着地と同時に強爆裂拳を出すと、吹き飛ばし攻撃の性質が引き継がれ、ヒットした相手が離れにくくなります（<a href="./kim-jcd-cancel-hishoukyaku-pushback.html">キムの飛翔脚</a>、<a href="/research/kof94/joe-jcd-landing-bakuretsuken-pushback.html">'94のジョー</a>と同じ仕組み）。次は、ガードしていないジョーに画面中央で連打し続けたときの実測値です。</p>
+<table><thead><tr><th>着地時の距離</th><th>JA・JBの空振りから</th><th>JCDの空振りから</th></tr></thead><tbody>
+<tr><td>30ドット</td><td>5ヒット・49</td><td>9ヒット・82</td></tr>
+<tr><td>45ドット</td><td>4ヒット・39</td><td>8ヒット・72</td></tr>
+</tbody></table>
+<p>ガードされると逆に離れやすく、30ドットでは5回が3回に、45ドットでは4回が2回に減ります。</p>
+<h3>レバーを離したときと、飛び越しのタイミング</h3>
+<ul>
+<li>JCDの空振り中は、立ちガードの4からレバーを離しても（5にしても）ガードポーズが残り、ガードされます。屈ガードの1から離すとヒットします。</li>
+<li>4に入れっぱなしの相手には、着地の12F以上前に飛び越すとヒットします。9F前より遅いと、ガードポーズを解く動作が残っていてガードされます。</li>
+<li>1に入れっぱなしの相手には、着地の1F前に飛び越してもヒットします。</li>
+</ul>
+<h3>確かめた範囲</h3>
+<p>正面に着地する場合は、相手がジョー・京・大門・チョイ・舞・ロバート・ハイデルンで同じ結果でした。起き攻めと飛び越しはジョー同士、'94はジョー同士の正面着地だけです。</p>
+</details>
 <h2>気になること</h2>
 <ul>
 <li>弱攻撃をガードした後に暴れで出したとき、ガード不能になる場合とならない場合の違い。</li>
@@ -26,6 +64,7 @@
 <li><a href="./renbuken-clash-1p2p-2023.html">連舞拳・連舞脚の相打ちと1P・2Pの硬直差</a>、<a href="./player-side-clash-recovery-2023.html">相打ち後の硬直差が1P・2Pで違う技</a></li>
 <li><a href="./reversal-normal-throw-landing-invul-2010-2024.html">リバーサル通常投げ</a>（同時に投げ合ったときの1P優先）</li>
 <li><a href="./joe-bakuretsuken-cancel-2004.html">ジョーの爆裂拳フィニッシュの空キャンセルと連続技</a></li>
+<li><a href="./kim-jcd-cancel-hishoukyaku-pushback.html">キム：JCDを空振りキャンセルした飛翔脚の押し戻し</a>、<a href="/research/kof94/joe-jcd-landing-bakuretsuken-pushback.html">'94ジョー：JCDの空振り→着地強爆裂拳</a></li>
 </ul>
 <h2>出典</h2>
 <ul class="src">
