@@ -58,7 +58,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <button id="aiplay" type="button">AIに組ませる</button>
 <label id="grav-wrap" hidden><input id="grav" type="checkbox" checked> 自動で落ちる</label>
 </div>
-<div class="aibar"><label>あなた側のAI <select id="aikind1"><option value="dt" selected>デスタワーAI（新・12/22）</option><option value="dt3">デスタワーAI（学習・12/29）</option><option value="dtold">デスタワーAI（旧・12/10）</option><option value="phoeni">フェニさんAI（暫定）</option></select></label><label>CPU側のAI <select id="aikind"><option value="dt" selected>デスタワーAI（新・12/22）</option><option value="dt3">デスタワーAI（学習・12/29）</option><option value="dtold">デスタワーAI（旧・12/10）</option><option value="phoeni">フェニさんAI（暫定）</option></select></label><button type="button" id="aivs">AI同士で対戦</button><label>致死の目安 <select id="dtTarget"><option value="4200" selected>4200点（10段・60個）</option><option value="4620">4620点（11段・66個）</option><option value="5040">5040点（12段・72個）</option></select></label><span class="hint">ネクネクは表示しません（「NEXTの表示」で増やしても、AIが読む組ぷよは変わりません）。相手の組ぷよ・NEXT欄に自分の先の組ぷよが見えているときだけ、AIもそれ（疑似ネクネクぷよ）を使います。</span></div>
+<div class="aibar"><label>あなた側のAI <select id="aikind1"><option value="dt" selected>デスタワーAI（新・12/22）</option><option value="dt3">デスタワーAI（学習・12/29）</option><option value="dt4">デスタワーAI（続き読み・12/30）</option><option value="dtold">デスタワーAI（旧・12/10）</option><option value="phoeni">フェニさんAI（暫定）</option></select></label><label>CPU側のAI <select id="aikind"><option value="dt" selected>デスタワーAI（新・12/22）</option><option value="dt3">デスタワーAI（学習・12/29）</option><option value="dt4">デスタワーAI（続き読み・12/30）</option><option value="dtold">デスタワーAI（旧・12/10）</option><option value="phoeni">フェニさんAI（暫定）</option></select></label><button type="button" id="aivs">AI同士で対戦</button><label>致死の目安 <select id="dtTarget"><option value="4200" selected>4200点（10段・60個）</option><option value="4620">4620点（11段・66個）</option><option value="5040">5040点（12段・72個）</option></select></label><span class="hint">ネクネクは表示しません（「NEXTの表示」で増やしても、AIが読む組ぷよは変わりません）。相手の組ぷよ・NEXT欄に自分の先の組ぷよが見えているときだけ、AIもそれ（疑似ネクネクぷよ）を使います。</span></div>
 <div class="arena" id="arena">
 <div class="side"><h3 id="h0">あなた</h3><div class="warn" id="w0"></div><canvas class="board" id="b0"></canvas><div class="pstat"><span id="s0"></span></div></div>
 <div class="nexts" id="nx"><span>NEXT</span><canvas id="n0a"></canvas></div>
@@ -105,15 +105,17 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <p>「AIに組ませる」を押すとあなたの盤面を、CPUの強さで「AI」を選ぶとCPU側を、AIが操作します。デスタワーAIは、2〜3連鎖で致死量（既定は4200点＝おじゃま60個）を送れる形を作り、届いたら撃ちます。</p>
 <p>とこぷよで配ぷよ1〜100を組ませると、新AIは99局で致死を撃ち、撃った手は平均17.4手、2連鎖で撃ったのは93局でした。旧AIは100局すべてで致死を撃ち、平均17.0手、2連鎖は78局です（2026年12月時点）。</p>
 <h3>AIの選び方とAI同士の対戦</h3>
-<p>デスタワーAIは3種類あり、「あなた側のAI」「CPU側のAI」で別々に選べます。</p>
-<div class="tblw"><table><thead><tr><th>違い</th><th>学習（12月29日）</th><th>新（12月22日）</th><th>旧（12月10日）</th></tr></thead><tbody>
-<tr><td>3連鎖で撃つとき</td><td>新と同じ</td><td>2連鎖目までの得点だけで致死に届くとき</td><td>3連鎖目まで入れて致死に届くとき</td></tr>
-<tr><td>起爆部分がそろう前</td><td>新と同じ</td><td>足りない起爆色が入った形を仮に置いて、2連鎖目の大きさで手を比べる</td><td>いまの盤面だけで手を比べる</td></tr>
-<tr><td>最後に選ぶ手</td><td>新AIの点が高い候補から、撃ったあとに残るぷよが少なくなりそうな手を、学んだ予想で選ぶ</td><td>点が一番高い手</td><td>点が一番高い手</td></tr>
+<p>デスタワーAIは4種類あり、「あなた側のAI」「CPU側のAI」で別々に選べます。</p>
+<div class="tblw"><table><thead><tr><th>違い</th><th>続き読み（12月30日）</th><th>学習（12月29日）</th><th>新（12月22日）</th><th>旧（12月10日）</th></tr></thead><tbody>
+<tr><td>3連鎖で撃つとき</td><td>新と同じ</td><td>新と同じ</td><td>2連鎖目までの得点だけで致死に届くとき</td><td>3連鎖目まで入れて致死に届くとき</td></tr>
+<tr><td>起爆部分がそろう前</td><td>新と同じ</td><td>新と同じ</td><td>足りない起爆色が入った形を仮に置いて、2連鎖目の大きさで手を比べる</td><td>いまの盤面だけで手を比べる</td></tr>
+<tr><td>最後に選ぶ手</td><td>学習AIの点が高い5手までについて、続きを16通り、4手先まで組んでみて選ぶ</td><td>新AIの点が高い候補から、撃ったあとに残るぷよが少なくなりそうな手を、学んだ予想で選ぶ</td><td>点が一番高い手</td><td>点が一番高い手</td></tr>
 </tbody></table></div>
 <p>「AI同士で対戦」を押すと、同じ配ぷよで両側のAIが戦います。最初は、あなた側が新、CPU側が旧です。AI同士のときは、どちらかが考えている間はゲームが止まり、操作の速さもそろえているので、考える時間の長さは勝敗に影響しません。「早回し」も使えます。</p>
 <p>学習AIは、同じ配ぷよを違う組み方で最後まで組み比べた結果から、消えずに残るぷよの数を予想します。新しい配ぷよ800局で比べると、撃ったあとに残るぷよは新AIの平均8.0個から6.8個に減り、ちょうど2連鎖で撃った局は730局から742局に増えました。おじゃまぷよのない盤面と4200点の目安だけで学んだので、盤面におじゃまぷよがあるとき、おじゃまぷよが降ってくるとき、致死の目安を変えたときは、新AIの決め方で置きます。学習AIを選んだときだけ、学んだ数値（約210KB）を読み込みます。</p>
+<p>続き読みAIは、候補の手ごとに、NEXTより先をでたらめに作った16通りの配ぷよで4手ずつ組み、その先の盤面の予想を平均して選びます。本当の配ぷよの先を見ることはありません。新しい配ぷよ800局をとこぷよの形で組ませると、撃ったあとに残るぷよは学習AIの平均6.6個から5.6個に減り、ちょうど2連鎖で撃った局は743局から760局に増えました。計算が多いので、パソコンやスマートフォンによっては、ほかのAIより考える時間が長くなります。早回しのときは、1手ごとに画面が少し止まります。新AIの決め方で置く条件は、学習AIと同じです。</p>
 <p>デスタワーAIは、自分の組ぷよを動かしている間に、次に来うる組ぷよ（10通り）それぞれの置き場所を先に決めておきます。NEXTが出てから考え始めるより、止まる時間が短くなります。まだ見えていない組ぷよを先に見ることはありません。早回しのときは、その場で考えます。</p>
+<p>配ぷよ1〜50で続き読みAIと学習AIを左右入れ替えて100局戦わせると、続き読み59勝・学習41勝でした。左右を入れ替えても勝者が同じだった43組では続き読み26・学習17で、こちらも対戦で強いとはまだ言い切れません。</p>
 <p>配ぷよ1〜50で学習AIと新AIを左右入れ替えて100局戦わせると、学習61勝・新39勝でした。左右を入れ替えても勝者が同じだった45組では学習28・新17で、偶然でも出うる差なので、対戦で強いとはまだ言い切れません。</p>
 <p>配ぷよ1〜50で、左右を入れ替えて100局戦わせると、新49勝・旧51勝の互角でした。新AIは2連鎖で撃つことが多く、旧AIは3連鎖で早く撃つことがあります。</p>
 <details class="more"><summary>組み方の決め方</summary>
@@ -2251,9 +2253,20 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.arrayBuffer()});
 const core=dir=>P||(P=get(dir+'ai3.wasm'+V).then(w=>WebAssembly.instantiate(w,{})).then(m=>{const x=m.instance.exports;if(x.__wasm_call_ctors)x.__wasm_call_ctors();x.setup();I=new Int32Array(x.memory.buffer,x.io(),160);e=x;return true}).catch(()=>{P=null;return false}));
 const nets=dir=>NP||(NP=Promise.all([core(dir),get(dir+'ai3.bin')]).then(([ok,n])=>{if(!ok)throw 0;new Uint8Array(e.memory.buffer,e.net(),n.byteLength).set(new Uint8Array(n));e.setup();return net=true}).catch(()=>{NP=null;return false}));
-R.DTLEARN={load(dir,kind){return kind==='dt3'?nets(dir):core(dir)},
- ready(kind){return kind==='dt3'?net:!!e},
+// 続き読み（dt4）は ai4.wasm。学習AIの点で候補を5手まで選び、同じでたらめな続き16通りで4手先まで組んで、先の盤面の点の平均で決める。手分けできるよう、候補選び（cand）と続き（roll）を分けてある
+let e4=null,I4=null,CO=null,CB=null,P4=null;
+const nets4=dir=>P4||(P4=Promise.all([get(dir+'ai4.wasm?v=1').then(w=>WebAssembly.instantiate(w,{})),get(dir+'ai3.bin')]).then(([m,n])=>{const x=m.instance.exports,B=x.memory.buffer;if(x.__wasm_call_ctors)x.__wasm_call_ctors();new Uint8Array(B,x.net(),n.byteLength).set(new Uint8Array(n));x.setup();I4=new Int32Array(B,x.io(),160);CO=new Float64Array(B,x.co(),32);CB=new Int32Array(B,x.cb(),390);e4=x;return true}).catch(()=>{P4=null;return false}));
+const ok4=(f,use,ctx,opts)=>use.length===4&&opts.target===4200&&!(ctx.incoming>0)&&!f.some(v=>v>5);
+function put4(f,pairs,use,ctx,opts){const ps=pairs.slice(0,4),h=ctx.hist;let z=7;for(const v of f)z=(z*31+v)|0;for(const q of ps)z=(z*31+q[0]*5+q[1])|0;I4.set(f,0);I4[78]=ps.length;ps.forEach((q,i)=>I4.set(q,79+2*i));I4.set(use,90);I4[94]=h?h.length:-1;if(h)h.forEach((q,i)=>I4.set(q,95+2*i));I4[105]=ctx.oppH3==null?-1:ctx.oppH3;I4[106]=ctx.carry||0;I4[107]=ctx.moveNo||1;I4[109]=opts.target;I4[110]=1;I4[111]=60;I4[112]=0;I4[113]=z}
+const tp4=(r,f,pairs,use,opts)=>{r.tenpai=0;if(!r.fire){const g=R.DTAI.placeSim(f,pairs[0],r.x,r.r);if(g)r.tenpai=dt(opts).evaluate(R.DTAI.simChain(g).after,use).tenpai||0}return r};
+R.DTLEARN={load(dir,kind){return kind==='dt4'?Promise.all([core(dir),nets4(dir)]).then(a=>a[1]):kind==='dt3'?nets(dir):core(dir)},
+ ready(kind){return kind==='dt4'?!!e4:kind==='dt3'?net:!!e},
+ cand(f,pairs,use,ctx,opts){if(!e4||!ok4(f,use,ctx,opts)){const r=R.DTLEARN.decide(f,pairs,use,ctx,opts,'dt');return{r:e4?r:Object.assign({},r,{why:'noload'}),c:[]}}
+  put4(f,pairs,use,ctx,opts);e4.cands();const r={x:I4[120],r:I4[121],fire:!!I4[122],lethal:!!I4[123],gar:I4[124],ch:I4[125],emergency:!!I4[127]},c=[];for(let k=0;k<I4[128];k++)c.push({m:[I4[129+2*k],I4[130+2*k]],p:CO[k],b:Array.from(CB.subarray(k*78,k*78+78))});return{r:tp4(r,f,pairs,use,opts),c}},
+ roll(f,pairs,use,ctx,opts,b,a,z){put4(f,pairs,use,ctx,opts);I4.set(b,0);return e4.roll(a,z)},
+ pick(d,sum,f,pairs,use,opts){let b=0,bs=1e9;d.c.forEach((q,k)=>{const y=(sum[k]+8*q.p)/24;if(y<bs-1e-9){bs=y;b=k}});return tp4(Object.assign({},d.r,{x:d.c[b].m[0],r:d.c[b].m[1]}),f,pairs,use,opts)},
  decide(f,pairs,use,ctx,opts,kind){const L=kind==='dt3';
+  if(kind==='dt4'){const d=R.DTLEARN.cand(f,pairs,use,ctx,opts);return d.c.length>1?R.DTLEARN.pick(d,d.c.map(q=>R.DTLEARN.roll(f,pairs,use,ctx,opts,q.b,0,16)),f,pairs,use,opts):d.r}
   if(!e||use.length!==4||(L&&!net)){const r=dt(opts).decide(f,pairs,use,ctx);return L&&!net?Object.assign({},r,{why:'noload'}):r}
   // 学んだのは、おじゃまぷよがなく致死の目安が4200点の盤面だけ。それ以外は新AIの決め方で置く
   const learn=L&&opts.target===4200&&!(ctx.incoming>0)&&!f.some(v=>v>5);
@@ -2453,13 +2466,13 @@ function* think(p){const cfg=LV[level],opp=players.find(q=>q!==p);
  return best}
 function useDT(p){return (p.cpu&&level===3)||(!p.cpu&&autoAI)}
 let autoAI=false,dtReq=0;const dtWorkers=[null,null],dtFail={};const CN2=['','赤','青','黄','緑','紫'];
-const AINAME={dt:'デスタワーAI（新）',dt3:'デスタワーAI（学習）',dtold:'デスタワーAI（旧）',phoeni:'フェニさんAI（暫定）'},AISHORT={dt:'新AI',dt3:'学習AI',dtold:'旧AI',phoeni:'フェニさんAI'},AIOPT={dt:{},dt3:{},dtold:{ignA:0,fire3Min:0}};
+const AINAME={dt:'デスタワーAI（新）',dt3:'デスタワーAI（学習）',dt4:'デスタワーAI（続き読み）',dtold:'デスタワーAI（旧）',phoeni:'フェニさんAI（暫定）'},AISHORT={dt:'新AI',dt3:'学習AI',dt4:'続き読みAI',dtold:'旧AI',phoeni:'フェニさんAI'},AIOPT={dt:{},dt3:{},dt4:{},dtold:{ignA:0,fire3Min:0}};
 function aiKind(p){return $(p.cpu?'aikind':'aikind1').value}
 function aiName(p){return AINAME[aiKind(p)]}
 // 両側ともAIが操作している対戦。考える時間の差が勝敗に入らないよう、どちらかが考えている間はゲームを止め、操作の速さもそろえる
 function aiVsAi(){return mode==='vs'&&autoAI&&level===3}
 function aiThinking(){return aiVsAi()&&players.some(p=>p.phase==='move'&&p.ai&&!p.ai.plan)}
-const DTRUN="self.dtRun=function(d){const ai=d.kind==='phoeni'?{decide:self.phoeniDecide}:self.DTLEARN;const r=ai.decide(Uint8Array.from(d.f),d.pairs,d.use,d.ctx,d.opts,d.kind);return{id:d.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency,why:r.why||''}}";
+const DTRUN="self.dtRun=function(d){const F=Uint8Array.from(d.f);if(d.part==='c')return{d:self.DTLEARN.cand(F,d.pairs,d.use,d.ctx,d.opts)};if(d.part==='r')return{v:self.DTLEARN.roll(F,d.pairs,d.use,d.ctx,d.opts,d.b,d.a,d.z)};const ai=d.kind==='phoeni'?{decide:self.phoeniDecide}:self.DTLEARN;const r=ai.decide(Uint8Array.from(d.f),d.pairs,d.use,d.ctx,d.opts,d.kind);return{id:d.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency,why:r.why||''}}";
 (0,eval)(DTRUN);let dtURL=null;
 function dtNewWorker(cb){if(!dtURL)dtURL=URL.createObjectURL(new Blob([$('dtai-src').textContent+$('phoeni-src').textContent+$('learn-src').textContent+"\n;"+DTRUN+";self.onmessage=async e=>{const d=e.data;if(d.kind!=='phoeni')await self.DTLEARN.load(d.dir,d.kind);postMessage(self.dtRun(d))}"],{type:'text/javascript'}));const w=new Worker(dtURL);w.onmessage=e=>cb(e.data);return w}
 function dtWorkerGet(k){if(dtWorkers[k]!==null)return dtWorkers[k];try{dtWorkers[k]=dtNewWorker(dtReply)}catch(err){dtWorkers[k]=false}return dtWorkers[k]}
@@ -2467,15 +2480,27 @@ function dtWorkerGet(k){if(dtWorkers[k]!==null)return dtWorkers[k];try{dtWorkers
 // 答えは、盤面・組ぷよ・条件が全部同じときだけ使う。間に合わなかったら、いつもどおりその場で考える
 const pre={ws:null,idle:[],q:[],memo:new Map()};
 function preKey(m){return JSON.stringify([m.f,m.pairs,m.use,m.ctx,m.opts,m.kind])}
-function preInit(){if(pre.ws)return pre.ws.length>0;pre.ws=[];try{const n=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||2)-1));for(let i=0;i<n;i++){const o={job:null,w:null};o.w=dtNewWorker(d=>{const b=o.job;o.job=null;b.done=d;if(b.wait)dtReply(Object.assign({},d,{id:b.wait}));pre.idle.push(o);prePump()});pre.ws.push(o);pre.idle.push(o)}}catch(err){}return pre.ws.length>0}
+function preInit(){if(pre.ws)return pre.ws.length>0;pre.ws=[];try{const n=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||2)-1));for(let i=0;i<n;i++){const o={job:null,w:null};o.w=dtNewWorker(d=>{const b=o.job;o.job=null;b.done=d;if(b.cb)b.cb(d);else if(b.wait)dtReply(Object.assign({},d,{id:b.wait}));pre.idle.push(o);prePump()});pre.ws.push(o);pre.idle.push(o)}}catch(err){}return pre.ws.length>0}
 function prePump(){while(pre.idle.length&&pre.q.length){const o=pre.idle.pop(),b=pre.q.shift();o.job=b;b.run=true;o.w.postMessage(b.msg)}}
-function preThink(p,x,rot){const last=p.ai&&p.ai.msg;pre.q=pre.q.filter(b=>{if(b.i!==p.i)return true;pre.memo.delete(b.key);return false});
+// 続き読みAIは、候補選びと続きの計算を小さく分けて、手の空いた Worker に配る。いま答えを待っている盤面を先に、次に来うる盤面はそのあとに計算する
+const d4={memo:new Map()};
+function d4Key(i,m){return i+preKey(m)}
+function d4Task(i,msg,wait){const key=d4Key(i,msg);let t=d4.memo.get(key);if(!t){t={i,key,msg,wait:0,done:null,dead:false};d4.memo.set(key,t);
+  const fin=r=>{t.done=r;if(t.wait)dtReply(Object.assign({},r,{id:t.wait}))},add=(m,cb)=>({i,t,msg:Object.assign({},msg,m),cb});
+  const c=add({part:'c'},({d})=>{if(t.dead)return;if(d.c.length<2){fin(d.r);return}const sum=d.c.map(()=>0),J=[];let left=0;for(let a=0;a<16;a+=4)d.c.forEach((q,k)=>{left++;J.push(add({part:'r',b:q.b,a,z:a+4},({v})=>{sum[k]+=v;if(!--left&&!t.dead)fin(window.DTLEARN.pick(d,sum,Uint8Array.from(msg.f),msg.pairs,msg.use,msg.opts))}))});if(t.wait)pre.q.unshift(...J);else pre.q.push(...J)});
+  if(wait)pre.q.unshift(c);else pre.q.push(c)}
+ else if(wait){const a=[],b=[];for(const q of pre.q)(q.t===t?a:b).push(q);pre.q=a.concat(b)}
+ if(wait){t.wait=wait;if(t.done){dtReply(Object.assign({},t.done,{id:wait}));return}}prePump()}
+function d4Drop(i){for(const[k,t]of d4.memo)if(t.i===i){if(!t.done)t.dead=true;d4.memo.delete(k)}pre.q=pre.q.filter(b=>!b.t||b.t.i!==i)}
+// NEXTの左右の並びは考えに関係しないので、そろえておく（来うる16通りが10通りになる）
+function d4Msg(m){return Object.assign({},m,{id:0,pairs:m.pairs.map((q,i)=>i?[Math.min(q[0],q[1]),Math.max(q[0],q[1])]:q)})}
+function preThink(p,x,rot){const last=p.ai&&p.ai.msg;d4Drop(p.i);pre.q=pre.q.filter(b=>{if(b.i!==p.i||b.t)return true;pre.memo.delete(b.key);return false});
  if(!last||last.kind==='phoeni'||ffMul()>1||p.pending>0||!p.cur||!preInit())return;
  const g=placeSim(p.f,p.cur.colors,x,rot);if(!g)return;const c=simChain(g);if(g[W+2])return;
  const see=dtPairs(p).slice(1),nxt=[];if(see.length>1)nxt.push(see);else{for(let a=0;a<4;a++)for(let b=0;b<4;b++)nxt.push([see[0],[useCols[a],useCols[b]]])}
  const ctx={incoming:0,carry:c.ch?(p.carry+c.sc)%RATE:p.carry,moveNo:p.idx+1,hist:p.idx+1<=5?seq.slice(0,p.idx):null};if('oppH3' in last.ctx)ctx.oppH3=last.ctx.oppH3;
  if(pre.memo.size>400)pre.memo.clear();
- for(const ps of nxt){const msg={f:Array.from(g),pairs:ps,use:useCols,ctx,opts:last.opts,kind:last.kind,dir:last.dir},key=preKey(msg);if(pre.memo.has(key))continue;const b={i:p.i,key,msg};pre.memo.set(key,b);pre.q.push(b)}
+ for(const ps of nxt){const msg={f:Array.from(g),pairs:ps,use:useCols,ctx,opts:last.opts,kind:last.kind,dir:last.dir},key=preKey(msg);if(msg.kind==='dt4'){d4Task(p.i,d4Msg(msg),0);continue}if(pre.memo.has(key))continue;const b={i:p.i,key,msg};pre.memo.set(key,b);pre.q.push(b)}
  prePump()}
 const aiMsg=['',''];function aiSay(p,s){aiMsg[p.i]=s;$('aiinfo').textContent=aiVsAi()?aiMsg.filter(Boolean).join('\n'):s}
 function dtReply(d){const p=players.find(q=>q.ai&&q.ai.id===d.id);if(!p)return;p.ai.plan=[d.x,d.r];preThink(p,d.x,d.r);const who=(p.cpu?'CPU側・':'あなた側・')+aiName(p)+'：';if(aiKind(p)==='phoeni'){aiSay(p,who+p.idx+'手目　'+(d.fire?(d.lethal?'致死の':'')+d.ch+'連鎖を撃ちます（おじゃま'+d.gar+'個）':d.why==='book'?'フェニさんの序盤の型どおりに置きます':'フェニさんが選びそうな手を選びます'));return}
@@ -2495,6 +2520,7 @@ function startAI(p){p.aiAct=0;if(useDT(p)){p.ai={plan:null,id:++dtReq};const opp
   // 相手の3列目は、7段以上のときだけ「少ない個数でも埋まる」として考えに入る
   if(ctx.oppH3<7&&aiKind(p)!=='phoeni')ctx.oppH3=null;
   const msg={id:p.ai.id,f:Array.from(p.f),pairs:dtPairs(p),use:useCols,ctx,opts:Object.assign({target:+$('dtTarget').value,useNextNext:true},AIOPT[aiKind(p)]),kind:aiKind(p),dir:new URL('./',location.href).href};if(msg.kind==='phoeni'){ctx.seq=[];for(let k=0;k<=p.idx;k++)ctx.seq.push(seq[k%seq.length]);ctx.prev=(p.mv||[]).slice(0,p.idx-1);ctx.target=Math.floor(+$('dtTarget').value/70)}p.ai.nn=msg.pairs.length-2;if(msg.kind!=='phoeni')p.ai.msg=msg
+  if(msg.kind==='dt4'&&ffMul()<=1&&preInit()){d4Task(p.i,d4Msg(msg),msg.id);return}
   const hit=msg.kind!=='phoeni'&&ffMul()<=1&&pre.memo.get(preKey(msg));if(hit&&hit.done){dtReply(Object.assign({},hit.done,{id:msg.id}));return}if(hit&&hit.run){hit.wait=msg.id;return}
   const w=ffMul()>1?null:dtWorkerGet(p.i);if(w)w.postMessage(msg);else{const go=()=>dtReply(window.dtRun(msg));if(msg.kind!=='phoeni'&&!window.DTLEARN.ready(msg.kind)&&!dtFail[msg.kind])window.DTLEARN.load(msg.dir,msg.kind).then(ok=>{if(!ok)dtFail[msg.kind]=true;go()});else go()}
   return}
@@ -2593,8 +2619,8 @@ $('start2').onclick=()=>$('start').onclick();const narrow=matchMedia('(max-width
 $('mode').onchange=()=>{const m=$('mode').value;$('lvl-wrap').hidden=m!=='vs';$('undo').hidden=m!=='toko';$('reccopy').hidden=m!=='toko';$('grav-wrap').hidden=m!=='toko';$('ff-wrap').hidden=m!=='vs'};
 addEventListener('resize',()=>sizeAll());
 $('cpu-side').hidden=false;sizeAll();players=[newPlayer(0,false),newPlayer(1,true)];render();
-// ぷよぷよトップなどから ?mode=toko / ?mode=vs&level=0〜3&ai=dt|dt3|dtold|phoeni（CPU側）&ai1=…（あなた側）で、最初に選んでおく項目を指定できる
-try{const KINDS=['dt','dt3','dtold','phoeni'],q=new URLSearchParams(location.search),sel=(id,v,ok)=>{if(v!==null&&ok.includes(v))$(id).value=v};sel('mode',q.get('mode'),['vs','toko']);sel('level',q.get('level'),['0','1','2','3']);sel('aikind',q.get('ai'),KINDS);sel('aikind1',q.get('ai1')||(q.get('mode')==='toko'?q.get('ai'):null),KINDS);if(q.get('ai')||q.get('ai1'))kindTouched=true;
+// ぷよぷよトップなどから ?mode=toko / ?mode=vs&level=0〜3&ai=dt|dt3|dt4|dtold|phoeni（CPU側）&ai1=…（あなた側）で、最初に選んでおく項目を指定できる
+try{const KINDS=['dt','dt3','dt4','dtold','phoeni'],q=new URLSearchParams(location.search),sel=(id,v,ok)=>{if(v!==null&&ok.includes(v))$(id).value=v};sel('mode',q.get('mode'),['vs','toko']);sel('level',q.get('level'),['0','1','2','3']);sel('aikind',q.get('ai'),KINDS);sel('aikind1',q.get('ai1')||(q.get('mode')==='toko'?q.get('ai'):null),KINDS);if(q.get('ai')||q.get('ai1'))kindTouched=true;
  if(q.get('ai')&&!q.get('level')&&$('mode').value==='vs')$('level').value='3';
  $('mode').onchange();if($('mode').value==='toko'){mode='toko';$('cpu-side').hidden=true;$('nx1').hidden=true;players=[newPlayer(0,false)];sizeAll();render()}}catch(e){}
 window.__puyo={get autoAI(){return autoAI},get players(){return players},simChain,popInfo,groups,makeSeq,fall,dropGarbage,step,T,setLevel:v=>level=v};
