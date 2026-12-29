@@ -112,7 +112,8 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 <tr><td>最後に選ぶ手</td><td>新AIの点が高い候補から、撃ったあとに残るぷよが少なくなりそうな手を、学んだ予想で選ぶ</td><td>点が一番高い手</td><td>点が一番高い手</td></tr>
 </tbody></table></div>
 <p>「AI同士で対戦」を押すと、同じ配ぷよで両側のAIが戦います。最初は、あなた側が新、CPU側が旧です。AI同士のときは、どちらかが考えている間はゲームが止まり、操作の速さもそろえているので、考える時間の長さは勝敗に影響しません。「早回し」も使えます。</p>
-<p>学習AIは、同じ配ぷよを違う組み方で最後まで組み比べた結果から、消えずに残るぷよの数を予想します。新しい配ぷよ800局で比べると、撃ったあとに残るぷよは新AIの平均8.0個から6.8個に減り、ちょうど2連鎖で撃った局は730局から742局に増えました。おじゃまぷよのない盤面と4200点の目安だけで学んだので、盤面におじゃまぷよがあるとき、おじゃまぷよが降ってくるとき、致死の目安を変えたときは、新AIの決め方で置きます。学習AIを選んだときだけ、追加のデータ（約270KB）を読み込みます。</p>
+<p>学習AIは、同じ配ぷよを違う組み方で最後まで組み比べた結果から、消えずに残るぷよの数を予想します。新しい配ぷよ800局で比べると、撃ったあとに残るぷよは新AIの平均8.0個から6.8個に減り、ちょうど2連鎖で撃った局は730局から742局に増えました。おじゃまぷよのない盤面と4200点の目安だけで学んだので、盤面におじゃまぷよがあるとき、おじゃまぷよが降ってくるとき、致死の目安を変えたときは、新AIの決め方で置きます。学習AIを選んだときだけ、学んだ数値（約210KB）を読み込みます。</p>
+<p>デスタワーAIは、自分の組ぷよを動かしている間に、次に来うる組ぷよ（10通り）それぞれの置き場所を先に決めておきます。NEXTが出てから考え始めるより、止まる時間が短くなります。まだ見えていない組ぷよを先に見ることはありません。早回しのときは、その場で考えます。</p>
 <p>配ぷよ1〜50で学習AIと新AIを左右入れ替えて100局戦わせると、学習61勝・新39勝でした。左右を入れ替えても勝者が同じだった45組では学習28・新17で、偶然でも出うる差なので、対戦で強いとはまだ言い切れません。</p>
 <p>配ぷよ1〜50で、左右を入れ替えて100局戦わせると、新49勝・旧51勝の互角でした。新AIは2連鎖で撃つことが多く、旧AIは3連鎖で早く撃つことがあります。</p>
 <details class="more"><summary>組み方の決め方</summary>
@@ -2244,16 +2245,21 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script id="learn-src">
-/* 学習AI：今のAIの候補の手と点に、自分で組んだ対局から学んだ予想を合わせて手を選ぶ。計算の本体は ai3.wasm、学んだ数値は ai3.bin。選ばれたときだけ読み込む */
-(function(R){let e=null,I=null,P=null;const dt=opts=>R.DTAI.makeAI(opts);
+/* デスタワーAIの速い計算（ai3.wasm）。新・旧・学習のどれも、JavaScript版と同じ手を選ぶ。学習AIは、候補の手と点に、自分で組んだ対局から学んだ予想（ai3.bin）を合わせて選ぶ。
+   読み込めないときは JavaScript版（DTAI）で考える */
+(function(R){const V='?v=2';let e=null,I=null,P=null,net=false,NP=null;const dt=opts=>R.DTAI.makeAI(opts);
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.arrayBuffer()});
-R.DTLEARN={load(dir){return P||(P=Promise.all([get(dir+'ai3.wasm'),get(dir+'ai3.bin')]).then(([w,n])=>WebAssembly.instantiate(w,{}).then(m=>{const x=m.instance.exports;if(x.__wasm_call_ctors)x.__wasm_call_ctors();new Uint8Array(x.memory.buffer,x.net(),n.byteLength).set(new Uint8Array(n));x.setup();I=new Int32Array(x.memory.buffer,x.io(),160);e=x;return true})).catch(()=>{P=null;return false}))},
- get ready(){return !!e},
- decide(f,pairs,use,ctx,opts){
-  // 学んだのは、おじゃまぷよがなく致死の目安が4200点の盤面だけ。それ以外は新AIがそのまま考える
-  if(!e||opts.target!==4200||ctx.incoming>0||use.length!==4||f.some(v=>v>5)){const r=dt(opts).decide(f,pairs,use,ctx);return e?r:Object.assign({},r,{why:'noload'})}
-  const ps=pairs.slice(0,4),h=ctx.hist;I.set(f,0);I[78]=ps.length;ps.forEach((q,i)=>I.set(q,79+2*i));I.set(use,90);I[94]=h?h.length:-1;if(h)h.forEach((q,i)=>I.set(q,95+2*i));I[105]=ctx.oppH3==null?-1:ctx.oppH3;I[106]=ctx.carry||0;I[107]=ctx.moveNo||1;e.think();
-  const r={x:I[120],r:I[121],fire:!!I[122],lethal:!!I[123],gar:I[124],ch:I[125],tenpai:0,emergency:!!I[122]&&!I[123]};
+const core=dir=>P||(P=get(dir+'ai3.wasm'+V).then(w=>WebAssembly.instantiate(w,{})).then(m=>{const x=m.instance.exports;if(x.__wasm_call_ctors)x.__wasm_call_ctors();x.setup();I=new Int32Array(x.memory.buffer,x.io(),160);e=x;return true}).catch(()=>{P=null;return false}));
+const nets=dir=>NP||(NP=Promise.all([core(dir),get(dir+'ai3.bin')]).then(([ok,n])=>{if(!ok)throw 0;new Uint8Array(e.memory.buffer,e.net(),n.byteLength).set(new Uint8Array(n));e.setup();return net=true}).catch(()=>{NP=null;return false}));
+R.DTLEARN={load(dir,kind){return kind==='dt3'?nets(dir):core(dir)},
+ ready(kind){return kind==='dt3'?net:!!e},
+ decide(f,pairs,use,ctx,opts,kind){const L=kind==='dt3';
+  if(!e||use.length!==4||(L&&!net)){const r=dt(opts).decide(f,pairs,use,ctx);return L&&!net?Object.assign({},r,{why:'noload'}):r}
+  // 学んだのは、おじゃまぷよがなく致死の目安が4200点の盤面だけ。それ以外は新AIの決め方で置く
+  const learn=L&&opts.target===4200&&!(ctx.incoming>0)&&!f.some(v=>v>5);
+  const ps=pairs.slice(0,4),h=ctx.hist;I.set(f,0);I[78]=ps.length;ps.forEach((q,i)=>I.set(q,79+2*i));I.set(use,90);I[94]=h?h.length:-1;if(h)h.forEach((q,i)=>I.set(q,95+2*i));I[105]=ctx.oppH3==null?-1:ctx.oppH3;I[106]=ctx.carry||0;I[107]=ctx.moveNo||1;
+  I[108]=learn?0:1;I[109]=opts.target;I[110]=opts.ignA===0?0:1;I[111]=opts.fire3Min===0?0:60;I[112]=ctx.incoming||0;e.think();
+  const r={x:I[120],r:I[121],fire:!!I[122],lethal:!!I[123],gar:I[124],ch:I[125],tenpai:0,emergency:!!I[127]};
   if(!r.fire){const g=R.DTAI.placeSim(f,pairs[0],r.x,r.r);if(g)r.tenpai=dt(opts).evaluate(R.DTAI.simChain(g).after,use).tenpai||0}return r}};
 })(self);
 </script>
@@ -2446,16 +2452,33 @@ function* think(p){const cfg=LV[level],opp=players.find(q=>q!==p);
   v+=(Math.random()-.5)*cfg.noise;if(v>bv){bv=v;best=[x,rot]}yield}
  return best}
 function useDT(p){return (p.cpu&&level===3)||(!p.cpu&&autoAI)}
-let autoAI=false,dtReq=0;const dtWorkers=[null,null];const CN2=['','赤','青','黄','緑','紫'];
+let autoAI=false,dtReq=0;const dtWorkers=[null,null],dtFail={};const CN2=['','赤','青','黄','緑','紫'];
 const AINAME={dt:'デスタワーAI（新）',dt3:'デスタワーAI（学習）',dtold:'デスタワーAI（旧）',phoeni:'フェニさんAI（暫定）'},AISHORT={dt:'新AI',dt3:'学習AI',dtold:'旧AI',phoeni:'フェニさんAI'},AIOPT={dt:{},dt3:{},dtold:{ignA:0,fire3Min:0}};
 function aiKind(p){return $(p.cpu?'aikind':'aikind1').value}
 function aiName(p){return AINAME[aiKind(p)]}
 // 両側ともAIが操作している対戦。考える時間の差が勝敗に入らないよう、どちらかが考えている間はゲームを止め、操作の速さもそろえる
 function aiVsAi(){return mode==='vs'&&autoAI&&level===3}
 function aiThinking(){return aiVsAi()&&players.some(p=>p.phase==='move'&&p.ai&&!p.ai.plan)}
-function dtWorkerGet(k){if(dtWorkers[k]!==null)return dtWorkers[k];try{const src=$('dtai-src').textContent+$('phoeni-src').textContent+$('learn-src').textContent+"\n;self.onmessage=async e=>{const d=e.data;if(d.kind==='dt3')await self.DTLEARN.load(d.dir);const ai=d.kind==='phoeni'?{decide:self.phoeniDecide}:d.kind==='dt3'?self.DTLEARN:self.DTAI.makeAI(d.opts);const r=ai.decide(Uint8Array.from(d.f),d.pairs,d.use,d.ctx,d.opts);postMessage({id:d.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency,why:r.why||''})}";const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));w.onmessage=e=>dtReply(e.data);dtWorkers[k]=w}catch(err){dtWorkers[k]=false}return dtWorkers[k]}
+const DTRUN="self.dtRun=function(d){const ai=d.kind==='phoeni'?{decide:self.phoeniDecide}:self.DTLEARN;const r=ai.decide(Uint8Array.from(d.f),d.pairs,d.use,d.ctx,d.opts,d.kind);return{id:d.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency,why:r.why||''}}";
+(0,eval)(DTRUN);let dtURL=null;
+function dtNewWorker(cb){if(!dtURL)dtURL=URL.createObjectURL(new Blob([$('dtai-src').textContent+$('phoeni-src').textContent+$('learn-src').textContent+"\n;"+DTRUN+";self.onmessage=async e=>{const d=e.data;if(d.kind!=='phoeni')await self.DTLEARN.load(d.dir,d.kind);postMessage(self.dtRun(d))}"],{type:'text/javascript'}));const w=new Worker(dtURL);w.onmessage=e=>cb(e.data);return w}
+function dtWorkerGet(k){if(dtWorkers[k]!==null)return dtWorkers[k];try{dtWorkers[k]=dtNewWorker(dtReply)}catch(err){dtWorkers[k]=false}return dtWorkers[k]}
+// 先に考えておく：手が決まったら、置いたあとの盤面で次の手を考え始める。新しく出るNEXTはまだ見えないので、来うる10通り（左右の並びを分けて16通り）それぞれの手を用意しておく。
+// 答えは、盤面・組ぷよ・条件が全部同じときだけ使う。間に合わなかったら、いつもどおりその場で考える
+const pre={ws:null,idle:[],q:[],memo:new Map()};
+function preKey(m){return JSON.stringify([m.f,m.pairs,m.use,m.ctx,m.opts,m.kind])}
+function preInit(){if(pre.ws)return pre.ws.length>0;pre.ws=[];try{const n=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||2)-1));for(let i=0;i<n;i++){const o={job:null,w:null};o.w=dtNewWorker(d=>{const b=o.job;o.job=null;b.done=d;if(b.wait)dtReply(Object.assign({},d,{id:b.wait}));pre.idle.push(o);prePump()});pre.ws.push(o);pre.idle.push(o)}}catch(err){}return pre.ws.length>0}
+function prePump(){while(pre.idle.length&&pre.q.length){const o=pre.idle.pop(),b=pre.q.shift();o.job=b;b.run=true;o.w.postMessage(b.msg)}}
+function preThink(p,x,rot){const last=p.ai&&p.ai.msg;pre.q=pre.q.filter(b=>{if(b.i!==p.i)return true;pre.memo.delete(b.key);return false});
+ if(!last||last.kind==='phoeni'||ffMul()>1||p.pending>0||!p.cur||!preInit())return;
+ const g=placeSim(p.f,p.cur.colors,x,rot);if(!g)return;const c=simChain(g);if(g[W+2])return;
+ const see=dtPairs(p).slice(1),nxt=[];if(see.length>1)nxt.push(see);else{for(let a=0;a<4;a++)for(let b=0;b<4;b++)nxt.push([see[0],[useCols[a],useCols[b]]])}
+ const ctx={incoming:0,carry:c.ch?(p.carry+c.sc)%RATE:p.carry,moveNo:p.idx+1,hist:p.idx+1<=5?seq.slice(0,p.idx):null};if('oppH3' in last.ctx)ctx.oppH3=last.ctx.oppH3;
+ if(pre.memo.size>400)pre.memo.clear();
+ for(const ps of nxt){const msg={f:Array.from(g),pairs:ps,use:useCols,ctx,opts:last.opts,kind:last.kind,dir:last.dir},key=preKey(msg);if(pre.memo.has(key))continue;const b={i:p.i,key,msg};pre.memo.set(key,b);pre.q.push(b)}
+ prePump()}
 const aiMsg=['',''];function aiSay(p,s){aiMsg[p.i]=s;$('aiinfo').textContent=aiVsAi()?aiMsg.filter(Boolean).join('\n'):s}
-function dtReply(d){const p=players.find(q=>q.ai&&q.ai.id===d.id);if(!p)return;p.ai.plan=[d.x,d.r];const who=(p.cpu?'CPU側・':'あなた側・')+aiName(p)+'：';if(aiKind(p)==='phoeni'){aiSay(p,who+p.idx+'手目　'+(d.fire?(d.lethal?'致死の':'')+d.ch+'連鎖を撃ちます（おじゃま'+d.gar+'個）':d.why==='book'?'フェニさんの序盤の型どおりに置きます':'フェニさんが選びそうな手を選びます'));return}
+function dtReply(d){const p=players.find(q=>q.ai&&q.ai.id===d.id);if(!p)return;p.ai.plan=[d.x,d.r];preThink(p,d.x,d.r);const who=(p.cpu?'CPU側・':'あなた側・')+aiName(p)+'：';if(aiKind(p)==='phoeni'){aiSay(p,who+p.idx+'手目　'+(d.fire?(d.lethal?'致死の':'')+d.ch+'連鎖を撃ちます（おじゃま'+d.gar+'個）':d.why==='book'?'フェニさんの序盤の型どおりに置きます':'フェニさんが選びそうな手を選びます'));return}
  const ig=window.DTAI.ignitionInfo(p.f,useCols);const tgt=Math.floor(+$('dtTarget').value/70);
  let t=who+p.idx+'手目　起爆色 '+(ig&&ig.s>=0?CN2[ig.c]+'（起爆部分'+ig.n+'/3）':'未定')+'　';
  if(d.fire)t+=d.lethal?'致死の'+d.ch+'連鎖を撃ちます（おじゃま'+d.gar+'個）':(d.emergency?'危ないので完成前に撃ちます（'+d.ch+'連鎖・おじゃま'+d.gar+'個）':d.ch+'連鎖が出ます（おじゃま'+d.gar+'個）');
@@ -2469,8 +2492,11 @@ function dtPairs(p){const r=[p.cur.colors,pairAt(p,0)];const opp=players.find(q=
  for(let k=1;k<4&&vis.has(p.idx+k);k++)r.push(pairAt(p,k));return r}
 function startAI(p){p.aiAct=0;if(useDT(p)){p.ai={plan:null,id:++dtReq};const opp=players.find(q=>q!==p);
   const ctx={incoming:p.pending,carry:p.carry,moveNo:p.idx,hist:p.idx<=5?seq.slice(0,p.idx-1):null};if(mode==='vs'&&opp&&!opp.dead)ctx.oppH3=H-topY(opp.f,2);
-  const msg={id:p.ai.id,f:Array.from(p.f),pairs:dtPairs(p),use:useCols,ctx,opts:Object.assign({target:+$('dtTarget').value,useNextNext:true},AIOPT[aiKind(p)]),kind:aiKind(p),dir:new URL('./',location.href).href};if(msg.kind==='phoeni'){ctx.seq=[];for(let k=0;k<=p.idx;k++)ctx.seq.push(seq[k%seq.length]);ctx.prev=(p.mv||[]).slice(0,p.idx-1);ctx.target=Math.floor(+$('dtTarget').value/70)}p.ai.nn=msg.pairs.length-2;
-  const w=ffMul()>1?null:dtWorkerGet(p.i);if(w)w.postMessage(msg);else{const go=()=>{const ai=msg.kind==='phoeni'?{decide:window.phoeniDecide}:msg.kind==='dt3'?window.DTLEARN:window.DTAI.makeAI(msg.opts);const r=ai.decide(Uint8Array.from(msg.f),msg.pairs,msg.use,ctx,msg.opts);dtReply({id:msg.id,x:r.x,r:r.r,fire:!!r.fire,lethal:!!r.lethal,gar:r.gar||0,ch:r.ch||0,tenpai:r.tenpai||0,emergency:!!r.emergency,why:r.why||''})};if(msg.kind==='dt3'&&!window.DTLEARN.ready)window.DTLEARN.load(msg.dir).then(go);else go()}
+  // 相手の3列目は、7段以上のときだけ「少ない個数でも埋まる」として考えに入る
+  if(ctx.oppH3<7&&aiKind(p)!=='phoeni')ctx.oppH3=null;
+  const msg={id:p.ai.id,f:Array.from(p.f),pairs:dtPairs(p),use:useCols,ctx,opts:Object.assign({target:+$('dtTarget').value,useNextNext:true},AIOPT[aiKind(p)]),kind:aiKind(p),dir:new URL('./',location.href).href};if(msg.kind==='phoeni'){ctx.seq=[];for(let k=0;k<=p.idx;k++)ctx.seq.push(seq[k%seq.length]);ctx.prev=(p.mv||[]).slice(0,p.idx-1);ctx.target=Math.floor(+$('dtTarget').value/70)}p.ai.nn=msg.pairs.length-2;if(msg.kind!=='phoeni')p.ai.msg=msg
+  const hit=msg.kind!=='phoeni'&&ffMul()<=1&&pre.memo.get(preKey(msg));if(hit&&hit.done){dtReply(Object.assign({},hit.done,{id:msg.id}));return}if(hit&&hit.run){hit.wait=msg.id;return}
+  const w=ffMul()>1?null:dtWorkerGet(p.i);if(w)w.postMessage(msg);else{const go=()=>dtReply(window.dtRun(msg));if(msg.kind!=='phoeni'&&!window.DTLEARN.ready(msg.kind)&&!dtFail[msg.kind])window.DTLEARN.load(msg.dir,msg.kind).then(ok=>{if(!ok)dtFail[msg.kind]=true;go()});else go()}
   return}
  p.ai={gen:think(p),plan:null}}
 function aiFrame(p){if(!p.cur||p.phase!=='move'||!p.ai)return;const a=p.ai;
