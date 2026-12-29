@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>MSXスプライトエディター｜Come sono bravo?</title>
+<meta name="description" content="MSXのスプライトを描くエディター。SCREEN 1〜12の色数や横一列の枚数の決まりを画面で確かめながら描き、アセンブラ・C・MSX-BASIC・ROMで書き出せます。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1+Code:wght@400;600&family=M+PLUS+1p:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#19191d);--ink:light-dark(#15151c,#f1f0f4);--sub:light-dark(#5b5a68,#b3b1bf);--line:light-dark(#d9d8e2,#3b3a45);--soft:light-dark(#f1f0f7,#25242c);--blue:#3a3acb;--on:#fff;--link:light-dark(#3a3acb,#a5a6ff);--red:light-dark(#d1261b,#ff7a68);--mono:"M PLUS 1 Code",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.2}h1{font:400 23px/1.1 DotGothic16,"M PLUS 1p",sans-serif}h2{font-size:17px}
+p{margin:0}a{color:var(--link)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:7px;background:var(--bg);cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--sub)}button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],button.main{background:var(--blue);border-color:var(--blue);color:var(--on)}
+:focus-visible{outline:3px solid light-dark(#ff9d00,#ffc45c);outline-offset:1px}
+input:not([type=checkbox],[type=range],[type=file]),select,textarea{min-height:44px;border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:0 10px;width:100%}
+input[type=number]{width:76px;flex:none;font-family:var(--mono)}
+label.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}label.ck input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.top{background:var(--blue);color:#fff;padding:14px 0 0}.top .in{padding:0 16px}
+.top .in,main{max-width:1320px;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top input,.top select{background:#fff;color:#15151c;border-color:#fff}
+.top label{font-size:14px;display:grid;gap:3px}
+#pname{width:200px}#mode{width:210px}#size{width:104px}
+.top .un{background:transparent;color:#fff;border-color:#8f90ee}
+.head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;justify-content:space-between}
+#sv{font-size:14px;min-height:22px}
+nav{display:flex;gap:4px;margin-top:12px}
+nav button{border:0;border-radius:7px 7px 0 0;background:#2a2aa3;color:#fff;padding:0 20px;font-weight:700}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:16px}
+.draw{display:grid;grid-template-columns:128px minmax(0,1fr) 330px;gap:18px;align-items:start}
+.side{display:grid;gap:18px}
+.card{display:grid;gap:9px}
+.side>.card:not(:first-child){border-top:1px solid var(--line);padding-top:14px}
+#list{display:grid;gap:6px}
+.th{display:grid;justify-items:center;gap:2px;padding:7px 4px;font-size:13px;line-height:1.25;overflow:hidden;min-height:0}
+.th canvas{image-rendering:pixelated;max-width:100%;pointer-events:none}.th span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th[aria-pressed=true]{background:var(--soft);color:var(--ink);border:2px solid var(--link)}
+.tools{gap:5px}.tools button{padding:0 11px}
+#wrap{overflow:auto;border:1px solid var(--line);border-radius:4px;background:light-dark(#fff,#0f0f12);max-height:78vh;overscroll-behavior:contain}
+#sheet{display:block;touch-action:none;cursor:crosshair;margin:auto}
+.mid{display:grid;gap:10px}
+#msg{min-height:44px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+#msg.bad{color:var(--red);font-weight:700}#msg button{color:var(--ink);font-weight:400}
+#frames{display:flex;gap:6px;overflow-x:auto;padding:3px}#frames .th{flex:none;min-width:58px}
+.pal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.sw{height:44px;min-height:0;padding:0;border:2px solid var(--line);position:relative;font:600 13px/1 var(--mono);display:grid;place-items:end start}
+.sw.z{background:repeating-conic-gradient(light-dark(#fff,#19191d) 0 25%,light-dark(#cfcedb,#45444f) 0 50%) 0 0/14px 14px}.sw i{font-style:normal;padding:2px 3px;background:var(--bg);color:var(--ink);border-radius:0 4px 0 3px}
+.sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset,0 0 0 2px var(--ink)}
+.rgb{display:grid;grid-template-columns:22px minmax(0,1fr) 20px;gap:4px 10px;align-items:center;font-family:var(--mono)}
+.rgb input{width:100%;height:36px;margin:0;accent-color:var(--blue)}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.mix button{display:flex;align-items:center;justify-content:center;gap:4px;padding:0;min-height:44px;font:14px var(--mono)}
+.mix b{width:16px;height:16px;border-radius:3px;border:1px solid var(--line)}
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.set label,.fld{display:grid;gap:3px;font-size:14px;color:var(--sub)}.set input,.set select,.fld input,.fld select{color:var(--ink);font-size:16px}.set input[type=number]{width:100%}
+.note{font-size:14px;color:var(--sub);line-height:1.6}
+.pv{image-rendering:pixelated;border-radius:4px;display:block;max-width:100%}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}dt{color:var(--sub)}dd{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+#scene{width:100%;max-width:calc((100dvh - 110px)*1.27);image-rendering:pixelated;touch-action:none;display:block;border-radius:4px;cursor:grab}
+pre{margin:0;padding:14px;background:var(--soft);border-radius:6px;font:14px/1.55 var(--mono);max-height:62vh;overflow:auto;white-space:pre;tab-size:4}
+.kinds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.kinds button{display:grid;gap:0;padding:8px 10px;text-align:left;align-content:start}.kinds small{font-size:13px;line-height:1.4;opacity:.85}
+.exp{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start;margin-top:18px}
+.warn{color:var(--red);font-size:15px}
+.items{display:grid;gap:0;border-top:1px solid var(--line)}
+.item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}
+.item .g{flex:1 1 180px}#slist .g{flex-basis:110px}.item small{display:block;font-size:14px;color:var(--sub)}
+.saves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(680px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:20px;overflow:auto}dialog::backdrop{background:#0009}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);z-index:9}
+#toast button{min-height:36px;background:transparent;color:inherit;border-color:currentColor;flex:none}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.rule{margin-top:26px;border-top:1px solid var(--line);padding-top:8px}.rule ul{columns:2;column-gap:34px;margin:4px 0 0;padding-left:1.2em}.rule li{break-inside:avoid;margin-bottom:7px}
+#file{display:none}
+@media(max-width:1080px){.draw{grid-template-columns:minmax(0,1fr) 300px}.draw .left{grid-column:1/-1}#list{display:flex;overflow-x:auto;padding:3px}#list .th{flex:none;width:86px}.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){main{padding:10px 10px 40px}.top{padding:10px 0 0}.top .in{padding:0 10px}h1{font-size:20px}.head{gap:8px}#pname{width:100%}.head>.row{width:100%}.head label:first-child{flex:1 1 100%}body:not([data-at=save]) .head label:first-child,.left h2{display:none}.left{display:flex!important;gap:6px;overflow-x:auto;align-items:center}#list{flex:none;overflow:visible}.left .row{flex:none;flex-wrap:nowrap}#list .th{width:72px}#mode{width:100%}#size{width:84px;padding:0 4px}.top .un{padding:0 8px}.top .row{flex-wrap:nowrap}body[data-at=save] .top .row{flex-wrap:wrap}.head label.md{flex:1}
+nav button{flex:1;padding:0 4px}.draw{display:flex;flex-direction:column;align-items:stretch;gap:12px}.draw>.mid,.draw>.side{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}
+.side>.card:not(:first-child).o3{border:0;padding:0}.two,.exp,.saves{grid-template-columns:minmax(0,1fr)}.rule ul{columns:1}.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}#wrap{max-height:none}.sw{height:40px}}
+@media(prefers-reduced-motion:no-preference){button{transition:border-color .12s}}
+.crumb{font-size:14px;margin:-6px 0 4px}.crumb a{color:#fff;display:inline-block;padding:6px 0}
+</style><!-- analytics --><script data-goatcounter="https://mot-csb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!-- /analytics --></head><body>
+<header class="top"><div class="in">
+<p class="crumb"><a href="/">Come sono bravo?</a> / <a href="/msx/">MSX</a></p>
+<div class="head"><h1>MSXスプライトエディター</h1>
+<div class="row"><label>作品の名前<input id="pname" maxlength="60" autocomplete="off"></label>
+<label class="md">画面モード<select id="mode"></select></label>
+<label>1枚の大きさ<select id="size"><option value="8">8×8</option><option value="16">16×16</option></select></label>
+<button class="un" id="undo" style="align-self:end">戻す</button><button class="un" id="redo" style="align-self:end">進む</button></div></div>
+<p id="sv" aria-live="polite"></p>
+<nav role="tablist"><button role="tab" data-tab="draw">描く</button><button role="tab" data-tab="scene">試す</button><button role="tab" data-tab="export">書き出す</button><button role="tab" data-tab="save">保存</button></nav>
+</div></header>
+<main>
+<section id="t-draw"><div class="draw">
+ <div class="left card o1"><h2 class="hide-s">キャラ</h2><div id="list"></div><div class="row"><button id="cadd">追加</button><button id="cimp">取り込む</button></div></div>
+ <div class="mid">
+  <div class="row tools o4" id="tools"></div>
+  <div class="o2"><div id="wrap"><canvas id="sheet" aria-label="ドットを打つ方眼"></canvas></div><div id="msg"></div></div>
+  <div class="card o5"><div id="frames"></div>
+  <div class="row"><button id="fadd">コマを足す</button><button id="fdel">コマを消す</button><button id="fl" aria-label="コマを前へ">◀ 前へ</button><button id="fr" aria-label="コマを後ろへ">後ろへ ▶</button><label class="ck">長さ<input type="number" id="ft" min="1" max="250">/60秒</label></div></div>
+  <div class="card o7"><h2>動き</h2><canvas class="pv" id="pv"></canvas><div class="row"><button id="play" aria-pressed="true">動かす</button><label class="ck">背景の色<select id="bg" style="width:86px"></select></label></div></div>
+ </div>
+ <div class="side">
+  <div class="card o3"><div class="pal" id="pal"></div></div>
+  <div class="card o6" id="pedit"></div>
+  <div class="card o6" id="planes"></div>
+  <div class="card o6" id="mixc"><h2>重ねると出る色</h2><p class="note" id="mixn"></p><div class="mix" id="mix"></div></div>
+  <div class="card o8"><h2>このキャラの設定</h2><label class="fld">名前（書き出すときの名札。英数字）<input id="cname" maxlength="40" autocomplete="off" autocapitalize="off"></label>
+  <div class="set"><label>横の枚数<select id="cw"></select></label><label>縦の枚数<select id="ch"></select></label><label>重ねる枚数<select id="cl"></select></label></div>
+  <div class="row" id="kind"><button data-k="paint">色で描く</button><button data-k="plane">1枚ずつ描く</button></div><p class="note" id="kindn"></p>
+  <div class="set"><label>基準点<select id="org"><option value="">自由</option><option value="tl">左上</option><option value="c">中央</option><option value="f">足もと</option></select></label><label>横<input type="number" id="ox"></label><label>縦<input type="number" id="oy"></label></div>
+  <dl id="facts"></dl>
+  <div class="row"><button id="cdup">複製</button><button id="cup">上へ</button><button id="cdn">下へ</button><button id="cdel">消す</button></div></div>
+ </div></div>
+ <details class="rule" open><summary id="rh">この画面モードの決まり</summary><ul id="rules"></ul></details>
+</section>
+<section id="t-scene" hidden><div class="two"><div class="card"><canvas id="scene" tabindex="0" aria-label="MSXの画面"></canvas><p id="sinfo"></p></div>
+ <div class="side"><div class="card"><h2>置いたキャラ</h2><p class="note">ドラッグか矢印キーで動かします。上にあるものほど番号が若く、手前に出て、消えにくくなります。</p><div id="sadd" class="row"></div><div id="slist" class="items"></div></div>
+ <div class="card"><h2>見え方</h2><label class="ck"><input type="checkbox" id="slim" checked>横一列の枚数の上限で消す（実機と同じ）</label><label class="ck"><input type="checkbox" id="srot">番号を毎コマ回して、点滅でしのぐ</label><label class="ck"><input type="checkbox" id="mag">2倍表示（R#1のMAG）</label></div></div></div>
+</section>
+<section id="t-export" hidden><div class="kinds" id="kinds"></div>
+ <div class="exp"><div class="card"><div id="xopt" class="card"></div><div id="xwarn"></div><div class="row"><button class="main" id="xsave">ファイルで保存</button><button id="xcopy">コピー</button></div><p class="note" id="xnote"></p></div>
+ <div class="card"><div class="row" id="xtabs"></div><pre id="xview" tabindex="0"></pre></div></div>
+</section>
+<section id="t-save" hidden><div class="saves">
+ <div class="card"><h2>作品</h2><p class="note" id="where"></p><div class="row"><button id="pnew" class="main">新しい作品</button><button id="ps2">見本（MSX2）</button><button id="ps1">見本（MSX1）</button></div><div class="items" id="plist"></div></div>
+ <div class="side"><div class="card"><h2>ファイルに残す</h2><p class="note">作品ファイル（.json）は、このツールの続きから描ける形です。別の人に渡すときや、手元の控えに使います。</p><div class="row"><button id="fsave">作品ファイルを保存</button><button id="fload">ファイルを開く</button></div><p class="note">開けるもの：作品ファイル、PNGなどの画像、.bin、アセンブラやBASICのデータ。この画面に落としても開きます。</p></div>
+ <div class="card"><h2>前の版に戻す</h2><p class="note">20分描くごとに自動で1つ残します。大きく直す前には、自分でも残せます。</p><div class="row"><input id="vname" placeholder="版の名前（なくてもよい）" maxlength="40" style="flex:1 1 180px;width:auto"><button id="vadd">いまの版を残す</button></div><div class="items" id="vlist"></div></div></div>
+</div></section>
+</main>
+<input type="file" id="file" accept=".json,.png,.gif,.webp,.jpg,.jpeg,.bmp,.bin,.spr,.asm,.s,.inc,.txt,.bas,.c,.h">
+<dialog id="dlg"></dialog><div id="toast" hidden role="status"></div>
+<script src="core.js"></script><script src="data.js"></script><script src="store.js"></script><script src="ui.js"></script>
+</body></html>
