@@ -61,7 +61,8 @@ main{padding:16px}
 .pv{image-rendering:pixelated;border-radius:4px;display:block;max-width:100%}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}dt{color:var(--sub)}dd{margin:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
-#scene{width:100%;max-width:calc((100dvh - 110px)*1.27);image-rendering:pixelated;touch-action:none;display:block;border-radius:4px;cursor:grab}
+#scene{width:100%;max-width:calc((100dvh - 110px)*1.34);image-rendering:pixelated;touch-action:none;display:block;border-radius:4px;cursor:grab}
+.dbl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 30px;margin-top:8px;align-items:start}#slist{max-height:62vh;overflow-y:auto}
 pre{margin:0;padding:14px;background:var(--soft);border-radius:6px;font:14px/1.55 var(--mono);max-height:62vh;overflow:auto;white-space:pre;tab-size:4}
 .kinds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .kinds button{display:grid;gap:0;padding:8px 10px;text-align:left;align-content:start}.kinds small{font-size:13px;line-height:1.4;opacity:.85}
@@ -80,7 +81,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 @media(max-width:1080px){.draw{grid-template-columns:minmax(0,1fr) 300px}.draw .left{grid-column:1/-1}#list{display:flex;overflow-x:auto;padding:3px}#list .th{flex:none;width:86px}.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){main{padding:10px 10px 40px}.top{padding:10px 0 0}.top .in{padding:0 10px}h1{font-size:20px}.head{gap:8px}#pname{width:100%}.head>.row{width:100%}.head label:first-child{flex:1 1 100%}body:not([data-at=save]) .head label:first-child,.left h2{display:none}.left{display:flex!important;gap:6px;overflow-x:auto;align-items:center}#list{flex:none;overflow:visible}.left .row{flex:none;flex-wrap:nowrap}#list .th{width:72px}#mode{width:100%}#size{width:84px;padding:0 4px}.top .un{padding:0 8px}.top .row{flex-wrap:nowrap}body[data-at=save] .top .row{flex-wrap:wrap}.head label.md{flex:1}
 nav button{flex:1;padding:0 4px}.draw{display:flex;flex-direction:column;align-items:stretch;gap:12px}.draw>.mid,.draw>.side{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}
-.side>.card:not(:first-child).o3{border:0;padding:0}.two,.exp,.saves{grid-template-columns:minmax(0,1fr)}.rule ul{columns:1}.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}#wrap{max-height:none}.sw{height:40px}}
+.side>.card:not(:first-child).o3{border:0;padding:0}.two,.exp,.saves,.dbl{grid-template-columns:minmax(0,1fr)}.rule ul{columns:1}.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}#wrap{max-height:none}.sw{height:40px}}
 @media(prefers-reduced-motion:no-preference){button{transition:border-color .12s}}
 .crumb{font-size:14px;margin:-6px 0 4px}.crumb a{color:#fff;display:inline-block;padding:6px 0}
 </style><!-- analytics --><script data-goatcounter="https://mot-csb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!-- /analytics --></head><body>
@@ -118,9 +119,11 @@ nav button{flex:1;padding:0 4px}.draw{display:flex;flex-direction:column;align-i
  </div></div>
  <details class="rule" open><summary id="rh">この画面モードの決まり</summary><ul id="rules"></ul></details>
 </section>
-<section id="t-scene" hidden><div class="two"><div class="card"><canvas id="scene" tabindex="0" aria-label="MSXの画面"></canvas><p id="sinfo"></p></div>
+<section id="t-scene" hidden><div class="two"><div class="card"><canvas id="scene" tabindex="0" aria-label="MSXの画面"></canvas><p id="sinfo"></p><p id="sone" class="note"></p>
+ <div class="dbl"><div class="card"><h2>見え方</h2><label class="ck"><input type="checkbox" id="slim" checked>横一列の枚数の上限で消す（実機と同じ）</label><label class="ck"><input type="checkbox" id="srot">番号を毎コマ回して、点滅でしのぐ</label><label class="ck"><input type="checkbox" id="mag">2倍表示（R#1のMAG）</label></div>
+ <div class="card"><h2>スプライトダブラー</h2><p class="note" id="dnote"></p><label class="fld">画面を上下に分ける数<select id="dn"><option value="0">使わない（全体で32枚）</option><option value="1">2段（64枚まで）</option><option value="2">3段（96枚まで）</option><option value="3">4段（128枚まで）</option></select></label><div id="dlines" class="row"></div></div></div></div>
  <div class="side"><div class="card"><h2>置いたキャラ</h2><p class="note">ドラッグか矢印キーで動かします。上にあるものほど番号が若く、手前に出て、消えにくくなります。</p><div id="sadd" class="row"></div><div id="slist" class="items"></div></div>
- <div class="card"><h2>見え方</h2><label class="ck"><input type="checkbox" id="slim" checked>横一列の枚数の上限で消す（実機と同じ）</label><label class="ck"><input type="checkbox" id="srot">番号を毎コマ回して、点滅でしのぐ</label><label class="ck"><input type="checkbox" id="mag">2倍表示（R#1のMAG）</label></div></div></div>
+ </div></div>
 </section>
 <section id="t-export" hidden><div class="kinds" id="kinds"></div>
  <div class="exp"><div class="card"><div id="xopt" class="card"></div><div id="xwarn"></div><div class="row"><button class="main" id="xsave">ファイルで保存</button><button id="xcopy">コピー</button></div><p class="note" id="xnote"></p></div>

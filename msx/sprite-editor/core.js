@@ -41,7 +41,7 @@ function newSprite(P,o={}){
   const S={id:uid(),name:o.name||'chr'+(P.sprites.length+1),w:o.w||1,h:o.h||1,layers:o.layers||(MODES[P.mode].type===2?2:1),kind:o.kind||'paint',ox:0,oy:0,frames:[]};
   S.frames.push(newFrame(S,P.size));return S}
 function newProject(mode='b5',name='無題'){
-  const P={id:uid(),name,mode,size:16,mag:false,bg:MODES[mode].four?0:1,pal:PAL2.map(c=>[...c]),sprites:[],scene:[]};
+  const P={id:uid(),name,mode,size:16,mag:false,bg:MODES[mode].four?0:1,pal:PAL2.map(c=>[...c]),sprites:[],scene:[],split:[]};
   P.sprites.push(newSprite(P));return P}
 const hx='0123456789abcdef';
 const rows=(a,W)=>{const r=[];for(let i=0;i<a.length;i+=W){let s='';for(let x=0;x<W;x++)s+=hx[a[i+x]&15];r.push(s)}return r};
@@ -49,14 +49,14 @@ function pack(P){ // 保存の形。人が読める文字の並び
   return{app:'msx-sprite-editor',v:1,id:P.id,name:P.name,mode:P.mode,size:P.size,mag:!!P.mag,bg:P.bg,pal:P.pal.map(c=>c.join('')),
     sprites:P.sprites.map(S=>{const W=S.w*P.size;return{id:S.id,name:S.name,w:S.w,h:S.h,layers:S.layers,kind:S.kind,ox:S.ox,oy:S.oy,
       frames:S.frames.map(f=>f.px?{t:f.t,px:rows(f.px,W)}:{t:f.t,planes:f.planes.map(p=>({bits:rows(p.bits,W),col:[...p.col].map(v=>(v+256).toString(16).slice(1)).join('')}))})}}),
-    scene:P.scene.map(i=>({s:i.s,x:i.x,y:i.y}))}}
+    scene:P.scene.map(i=>({s:i.s,x:i.x,y:i.y})),...(P.split.length?{split:[...P.split]}:{})}}
 const int=(v,a,b,d)=>{v=Math.round(+v);return v>=a&&v<=b?v:d};
 function unpack(o){ // 読みこみ。壊れた値は安全な値に直す
   if(!o||o.app!=='msx-sprite-editor'||!Array.isArray(o.sprites))throw new Error('このツールの作品ファイルではありません');
   if(o.v>1)throw new Error('新しい版で作られた作品ファイルです');
   const mode=Object.hasOwn(MODES,o.mode)?o.mode:'b5',size=o.size===8?8:16;
   const P={id:String(o.id||uid()).replace(/[^\w-]/g,'').slice(0,40)||uid(),name:String(o.name||'無題').slice(0,60),mode,size,mag:!!o.mag,bg:int(o.bg,0,15,1),
-    pal:PAL2.map((d,i)=>{const s=String((o.pal||[])[i]||'');return/^[0-7]{3}$/.test(s)?[...s].map(Number):[...d]}),sprites:[],scene:[]};
+    pal:PAL2.map((d,i)=>{const s=String((o.pal||[])[i]||'');return/^[0-7]{3}$/.test(s)?[...s].map(Number):[...d]}),sprites:[],scene:[],split:[]};
   const get=(r,W,H,mx)=>{const a=new Uint8Array(W*H);for(let y=0;y<H;y++){const s=String((r||[])[y]||'');for(let x=0;x<W;x++){const v=hx.indexOf((s[x]||'0').toLowerCase());a[y*W+x]=v<0?0:Math.min(v,mx)}}return a};
   for(const s of o.sprites.slice(0,256)){
     const S={id:String(s.id||uid()).slice(0,40),name:String(s.name||'chr').slice(0,40),w:int(s.w,1,4,1),h:int(s.h,1,4,1),layers:int(s.layers,1,4,1),kind:s.kind==='plane'?'plane':'paint',ox:int(s.ox,-64,64,0),oy:int(s.oy,-64,64,0),frames:[]};
@@ -68,8 +68,27 @@ function unpack(o){ // 読みこみ。壊れた値は安全な値に直す
     P.sprites.push(S)}
   if(!P.sprites.length)P.sprites.push(newSprite(P));
   const ids=new Set(P.sprites.map(s=>s.id));
-  for(const i of(o.scene||[]).slice(0,16))if(ids.has(i.s))P.scene.push({s:i.s,x:int(i.x,-64,255,0),y:int(i.y,-64,212,0)});
+  for(const i of(o.scene||[]).slice(0,32))if(ids.has(i.s))P.scene.push({s:i.s,x:int(i.x,-64,255,0),y:int(i.y,-64,212,0)});
+  P.split=fixSplit(P,(Array.isArray(o.split)?o.split:[]).slice(0,3).map(v=>int(v,0,212,0)).filter(v=>v));
   return P}
+
+// ---------- スプライトダブラー ----------
+// split: 上から順に、表を取りかえる線（最大3本）。境目どうしは16線あける
+const GAP=16;
+function fixSplit(P,a){const H=MODES[P.mode].h,n=a.length;a=[...a].sort((x,y)=>x-y);for(let i=0;i<n;i++)a[i]=Math.max(a[i],i?a[i-1]+GAP:GAP);for(let i=n-1;i>=0;i--)a[i]=Math.min(a[i],i<n-1?a[i+1]-GAP:H-GAP);return a}
+const bandsOf=P=>{const H=MODES[P.mode].h,e=[0,...(P.split||[]),H];return e.slice(1).map((b,i)=>[e[i],b])};
+// いまの並びに合わせて境目を決める。まず33枚めを出さない、次にキャラをまたがない、次に段の高さをそろえる
+function autoSplit(P,ins,n){const H=MODES[P.mode].h,sz=P.size*(P.mag?2:1),ys=[];for(const i of ins)for(const p of i.parts){const x=i.x+p.dx,y=i.y+p.dy;if(x>-33&&x<256&&y+sz>0&&y<H)ys.push(y)}
+  const cut=[],cum=[];for(let c=0;c<=H;c++)cut[c]=ys.filter(y=>y<c&&y+sz>c).length;
+  const over=(a,b)=>Math.max(0,ys.filter(y=>y<b&&y+sz>a).length-32),memo=new Map(),ov=(a,b)=>{const k=a*256+b;if(!memo.has(k))memo.set(k,over(a,b));return memo.get(k)};
+  let best=[{c:0,a:[]}];best=new Map([[0,{c:0,a:[]}]]);
+  for(let k=1;k<=n;k++){const nx=new Map();for(const[s,v]of best)for(let e=k===n?H:s+GAP;e<=(k===n?H:H-GAP*(n-k));e++){if(e-s<GAP)continue;const c=v.c+ov(s,e)*1e5+(e<H?cut[e]*1e3:0)+((e-s-H/n)/8)**2;const o=nx.get(e);if(!o||c<o.c)nx.set(e,{c,a:e<H?[...v.a,e]:v.a})}best=nx}
+  return best.get(H).a}
+// 表を置くVRAM番地（見せる面と組む面で4つずつ）と、切りかえに使う値
+function dblTab(P){const M=MODES[P.mode],s=M.s,sz=P.size*(P.mag?2:1),B=bandsOf(P),t2=M.type===2;
+  const v=[0,1,2,3,4,5,6,7].map(i=>t2?(s===4?0x4000+i*1024:s<7?0x8000+i*1024:0xD800+i*1024+(i>5?0x0800:0))+512:0x1B00+i*128);
+  const clip=[0,1,2,3].flatMap(i=>{const[a,b]=B[i]||B[0];return[a+34-sz,b+33]});
+  return{n:B.length,line:[0,1,2,3].map(i=>P.split[i]||0),clip,vram:v,r5:v.map(a=>(t2?(a-512)>>7|7:a>>7)&255),r11:t2?v[0]>>15:0}}
 
 // ---------- 色の重ね合わせを解く ----------
 const combos={};
@@ -265,20 +284,60 @@ function frameBin(B,org=0){ // 先頭に「キャラの番地」の表。番地�
   return out}
 
 // ---------- 確認用ROM ----------
+// 書き出し用：ダブラーの表と使い方の例（後ろに dbl.asm が続く）
+function toDbl(P,B){const D=dblTab(P),t2=MODES[P.mode].type===2,h=v=>'0'+v.toString(16).toUpperCase().padStart(4,'0')+'h',b=a=>'      db '+a.join(',');
+  return`; スプライトダブラーの表と使い方の例（境目：${P.split.join('、')}ライン目）
+; 画面モードとスプライトの大きさは設定ずみとする。${t2?`R#11は${D.r11}にしておく。`:''}
+SPR_DRAM  equ 0C300h            ; 空いているRAMに変えてください
+spr_dn:
+      db ${D.n}                      ; 段の数
+spr_dline:
+${b(D.line)}            ; 境目のライン。余りと最後は0
+spr_dclip:                      ; 段ごとの範囲（上の境目+34-スプライトの高さ、下の境目+33）
+${b(D.clip)}
+spr_dr5:                        ; R#5に書く値。面0の4段、面1の4段
+${b(D.r5)}
+spr_dvram:                      ; その属性テーブルのVRAM番地${t2?'（色テーブルは512バイト手前）':''}
+      dw ${D.vram.slice(0,4).map(h).join(',')}
+      dw ${D.vram.slice(4).map(h).join(',')}
+
+; 最初に1回：spr_setup のあとで call spr_dbl_init
+; 1コマごと：
+spr_dbl_show:
+      xor a
+spr_ds1:
+      push af
+      call spr_dbl_begin
+      ld hl,${B.chars[0].frames[0].name}
+      ld de,120                 ; X
+      ld c,90                   ; Y
+      call spr_put              ; ここにキャラを全員ぶん並べる
+      call spr_end
+      pop af
+      push af
+      call spr_dbl_flush
+      pop af
+      inc a
+      ld hl,spr_dn
+      cp (hl)
+      jp c,spr_ds1
+      jp spr_dbl_flip
+
+`}
 const HDR=0x4500;
 function toRom(P,B,bins,scene){
-  const M=MODES[P.mode],t2=M.type===2,v2=M.m!=='MSX1',r=new Uint8Array(32768).fill(0xFF),code=bins[t2?1:0];r.set(code,0);
-  const s=M.s,R1=0x40|(P.size===16?2:0)|(P.mag?1:0)|(s===3?8:0);
+  const D=P.split.length?dblTab(P):null,M=MODES[P.mode],t2=M.type===2,v2=M.m!=='MSX1',r=new Uint8Array(32768).fill(0xFF),code=bins[(t2?1:0)+(D?2:0)];r.set(code,0);
+  const s=M.s,R1=0x40|(D?0x20:0)|(P.size===16?2:0)|(P.mag?1:0)|(s===3?8:0);
   const base=s<4?null:s===4?[0x1C00,0x4000]:s<7?[0x7400,0x7000]:[0xF800,0xFC00],atr=t2?base.map(b=>b+512):[0x1B00,0x1B80];
   const r5=t2?base.map(b=>(b>>7|7)&255):atr.map(a=>a>>7),r11=t2?base.map(b=>b>>15):[0,0];
   const g=[];const w=(n,v)=>g.push(v,0x80|n);
   const bg=P.bg,fill=s===8?(()=>{const c=rgbOf(P,bg)[0];return(c[1]>>5)<<5|(c[0]>>5)<<2|c[2]>>6})():s===6?(bg&3)*0x55:s===12?(()=>{const c=rgbOf(P,bg)[0];return Math.round((c[0]*2+c[1]*4+c[2]*2)/8*31/255)<<3})():s>=10?bg<<4|8:s>=5?bg*17:0;
   w(0,s===2?2:s===4?4:s===5?6:s===6?8:s===7?0xA:s>=8?0xE:0);w(1,R1);
   w(2,s<3||s===4?6:s===3?2:0x1F);if(s<5){w(3,s===1?0x80:0xFF);w(4,s===2||s===4?3:0)}
-  w(5,r5[0]);w(6,M.spr>>11);w(7,s===8?fill:s===6?(bg&3)*5:s>=10?0:bg);
-  if(v2){w(8,8);w(9,s>4?0x80:0);w(10,0);w(11,r11[0]);w(14,0);w(15,0);w(18,0);w(23,0);if(s>=10){w(25,s===12?8:0x18);w(26,0);w(27,0)}}
-  let p=HDR-0x4000+32;const put=a=>{const q=p;r.set(a,p);p+=a.length;return q+0x4000},W=(a,v)=>{r[HDR-0x4000+a]=v&255;r[HDR-0x4000+a+1]=v>>8};
-  r.fill(0,HDR-0x4000,HDR-0x4000+32);
+  w(5,D?D.r5[0]:r5[0]);w(6,M.spr>>11);w(7,s===8?fill:s===6?(bg&3)*5:s>=10?0:bg);
+  if(v2){w(8,8);w(9,s>4?0x80:0);w(10,0);w(11,D?D.r11:r11[0]);w(14,0);w(15,0);w(18,0);w(23,0);if(s>=10){w(25,s===12?8:0x18);w(26,0);w(27,0)}}
+  let p=HDR-0x4000+(D?80:32);const put=a=>{const q=p;r.set(a,p);p+=a.length;return q+0x4000},W=(a,v)=>{r[HDR-0x4000+a]=v&255;r[HDR-0x4000+a+1]=v>>8};
+  r.fill(0,HDR-0x4000,p);if(D)r.set([D.n,...D.line,...D.clip,...D.r5,...D.vram.flatMap(le)],HDR-0x4000+32);
   if(t2)put(flat(B.cols));
   const pat=flat(B.pats);
   const size=p+pat.length+4000;if(B.start+B.pats.length*B.step>256)throw new Error('パターンが多すぎてVRAMに入りません。キャラを減らしてください');
@@ -286,7 +345,7 @@ function toRom(P,B,bins,scene){
   r.set([r5[0],r11[0],r5[1],r11[1],v2?8:1,fill],HDR-0x4000+14);r[HDR-0x4000+22]=v2&&!t2?1:0;
   const F=frameBin(B,p+0x4000);if(p+F.length+200>32768)throw new Error('データが32KBに入りません。キャラを減らしてください');
   const fb=put(F),at=i=>{const q=fb-0x4000+1+i*2;return r[q]|r[q+1]<<8};
-  let ins=scene.map(i=>[i,B.chars.findIndex(c=>c.id===i.s)]).filter(a=>a[1]>=0).slice(0,16);
+  let ins=scene.map(i=>[i,B.chars.findIndex(c=>c.id===i.s)]).filter(a=>a[1]>=0).slice(0,32);
   if(!ins.length)ins=[[{x:120,y:90},0]];
   W(20,put([ins.length,...flat(ins.map(([i,k])=>[...le(i.x&0xFFFF),...le(i.y&0xFFFF),...le(at(k))]))]));
   return p<=16384?r.slice(0,16384):r}
@@ -361,14 +420,14 @@ function applyMap(P,map){
 function vdp(P,ins,{limit=true,rot=0}={}){
   const M=MODES[P.mode],t2=M.type===2,H=M.h,max=limit?(t2?8:4):32,mg=P.mag?2:1,sz=P.size*mg,o=new Uint8Array(256*H),line=new Uint8Array(H);
   let hw=[];for(const i of ins)for(const p of i.parts){const x=i.x+p.dx,y=i.y+p.dy;if(x>-33&&x<256)hw.push({x,y,p})}
-  const total=hw.length;if(rot&&hw.length){/* 点滅：1コマごとに先頭をずらす。重ね合わせの組は崩さない */const g=[];for(const h of hw){if(t2&&h.p.col.some(c=>c&0x40)&&g.length)g[g.length-1].push(h);else g.push([h])}const k=rot%g.length;hw=[].concat(...g.slice(k),...g.slice(0,k))}
-  hw=hw.slice(0,32);let lost=0;
-  for(let y=0;y<H;y++){const v=[];let n=0;for(const h of hw){const d=y-h.y;if(d<0||d>=sz)continue;n++;if(v.length<max)v.push([h,d/mg|0]);else lost++}line[y]=n;
+  const spin=hw=>{if(rot&&hw.length){/* 点滅：1コマごとに先頭をずらす。重ね合わせの組は崩さない */const g=[];for(const h of hw){if(t2&&h.p.col.some(c=>c&0x40)&&g.length)g[g.length-1].push(h);else g.push([h])}const k=rot%g.length;hw=[].concat(...g.slice(k),...g.slice(0,k))}return hw.slice(0,32)};
+  const bands=bandsOf(P).map(([a,b])=>{const l=bandsOf(P).length>1?hw.filter(h=>h.y<b&&h.y+sz>a):hw;return{a,b,n:l.length,hw:spin(l)}}),total=hw.length;let lost=0;
+  for(let y=0;y<H;y++){const hw=bands.find(q=>y<q.b).hw,v=[];let n=0;for(const h of hw){const d=y-h.y;if(d<0||d>=sz)continue;n++;if(v.length<max)v.push([h,d/mg|0]);else lost++}line[y]=n;
     if(!v.length)continue;
     const c=v.map(([h,l])=>t2?h.p.col[l]:h.p.c1);let first=0;if(t2)while(first<v.length&&c[first]&0x40)first++;
     for(let i=v.length-1;i>=first;i--){const[h,l]=v[i];if(!(c[i]&15))continue;
       for(let sx=0;sx<sz;sx++){const b=sx/mg|0,X=h.x+sx;if(X<0||X>255||!(h.p.pat[(b>>3)*P.size+l]>>7-(b&7)&1))continue;let q=c[i]&15;
         if(t2)for(let j=i+1;j<v.length&&c[j]&0x40;j++){const g=v[j][0],e=X-g.x;if(e>=0&&e<sz){const k=e/mg|0;if(g.p.pat[(k>>3)*P.size+v[j][1]]>>7-(k&7)&1)q|=c[j]&15}}
         o[y*256+X]=q}}}
-  return{px:o,line,total,lost,max:t2?8:4}}
-if(typeof module!=='undefined')module.exports={TMS,PAL2,PAL8,MODES,modeName,uid,rgbOf,newFrame,newSprite,newProject,pack,unpack,solve,look,seen,parts,mirrorFrame,build,toAsm,toC,toBasic,bload,frameBin,toRom,zip,parseBytes,fromPatterns,quant,reorder,applyMap,vdp,cover,palBytes,hasPal,flat,ident,patBytes};
+  return{px:o,line,total,lost,max:t2?8:4,bands}}
+if(typeof module!=='undefined')module.exports={TMS,PAL2,PAL8,MODES,modeName,uid,rgbOf,newFrame,newSprite,newProject,pack,unpack,solve,look,seen,parts,mirrorFrame,build,toAsm,toC,toBasic,bload,frameBin,toRom,zip,parseBytes,fromPatterns,quant,reorder,applyMap,vdp,cover,fixSplit,bandsOf,autoSplit,dblTab,toDbl,palBytes,hasPal,flat,ident,patBytes};
