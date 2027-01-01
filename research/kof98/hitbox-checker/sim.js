@@ -1,61 +1,118 @@
-/* 判定の重なりを1Fずつ計算する部分。座標は1/256ドット、向きは 1＝右向き。 */
+/* 2人の動作の並びを1Fずつ進めて、判定の重なりを調べる部分。座標は1/256ドット、向きは 1＝右向き。 */
 (function (root) {
   'use strict';
-  // 行動を [ポーズ, x, y] の並びにする
-  function action(ch, sel) {
+  function find(ch, id) { for (var k = 0; k < ch.acts.length; k++) if (ch.acts[k].id === id) return ch.acts[k]; return null; }
+  function flo(v) { return Math.floor(v / 256); }
+  // 動作を { f: [[ポーズ, x, y, 逆向き], ...], ... } にする
+  function action(ch, sel, far) {
     if (sel.jump) {
-      var J = ch.jumps[sel.jump];
-      if (!sel.btn) return { f: J.f, land: 1, jump: 1 };
-      var list = ch.ja[sel.jump + '_' + sel.btn], e = list[0], i;
+      var J = ch.jumps[sel.jump], f = [], i, small = /h$|m$/.test(sel.jump);
+      if (!sel.btn) return { f: J.f, jump: 1, dur: J.f.length - 3 };
+      var list = ch.ja[sel.jump + '_' + sel.btn], e = list[0];
       for (i = 0; i < list.length; i++) if (list[i][0] <= sel.at) e = list[i];
-      var tr = ch.tr[e[2]], sq = ch.sq[e[1]], f = [];
+      var tr = ch.tr[e[2]], sq = ch.sq[e[1]], g = 0;
       for (i = 0; i < tr.length; i++) {
         var p = i < e[0] - 1 ? J.f[i][0] : i < e[3] ? sq[i - e[0] + 1] : J.f[J.f.length - tr.length + i][0];
-        f.push([p, tr[i][0], tr[i][1]]);
+        f.push([p, tr[i][0], tr[i][1]]); if (!g && i > 5 && !tr[i][1]) g = i + 1;
       }
-      return { f: f, jump: 1, at: e[0] };
+      return { f: f, jump: 1, at: e[0], dur: g || tr.length, lv: sel.btn === 'CD' ? 'M' : 'O', cl: sel.btn === 'CD' ? 'c' : small || sel.btn < 'C' ? 'w' : 's' };
     }
-    for (var k = 0; k < ch.acts.length; k++) if (ch.acts[k].id === sel.id) return ch.acts[k];
-    return ch.acts[0];
+    var m = /^5([ABCD])$/.exec(sel.id);
+    return find(ch, m ? (far > ch.near[m[1]] ? 'f' : 'n') + m[1] : sel.id) || ch.acts[0];
   }
-  function find(ch, id) { return ch.acts.filter(function (a) { return a.id === id; })[0]; }
-  function flo(v) { return Math.floor(v / 256); }
-  // 箱 [x, y, 横幅の半分, 縦幅の半分] どうしの重なり。重なりの深さ（負なら離れている）を返す
+  // 箱 [x, y, 横幅の半分, 縦幅の半分] どうしの重なりの深さ（負なら離れている）
   function gap(A, a, B, b) {
     var ax = flo(A.x) + (A.face > 0 ? -a[0] : a[0]), bx = flo(B.x) + (B.face > 0 ? -b[0] : b[0]);
     var ay = -flo(A.y) + a[1], by = -flo(B.y) + b[1];
     return Math.min(a[2] + b[2] - Math.abs(ax - bx), a[3] + b[3] - Math.abs(ay - by));
   }
-  function Player(ch, sel, x, face) {
-    this.ch = ch; this.act = action(ch, sel); this.delay = sel.delay || 0; this.x0 = x; this.x = x; this.y = 0;
-    this.face = face; this.dir = face; this.px = 0; this.f = 0; this.stand = find(ch, 'stand'); this.crouch = find(ch, 'crouch');
-    this.pre = sel.pre === 'crouch' ? 'crouch' : 'stand'; this.seq = this.act.f; this.base = 0; this.done = false; this.set(this.still(this.pre), 0);
+  // 前の動作 a をキャンセルして次の動作を出せるとき、受付 [最初, 最後] を返す
+  function cancel(a, next) {
+    if (!a || !next || next.jump || next.guard) return null;
+    if (a.rp && a.rp[2].indexOf(next.id) >= 0) return a.rp;
+    if (a.cx && (next.g === 'special' || next.g === 'super' || next.g === 'throw' && !/^nage/.test(next.id) || a.cx[2] && /^(6A|6B|3C)$/.test(next.id))) return a.cx;
+    return null;
   }
-  Player.prototype.still = function (n) { var a = this[n]; return a.f[n === 'crouch' ? a.f.length - 1 : 0][0]; };
+  function Player(ch, steps, x, face) {
+    this.ch = ch; this.steps = steps; this.x = x; this.y = 0; this.face = this.dir = face;
+    this.k = -1; this.n = 0; this.wait = (steps[0] && steps[0].wait || 0) + 1; this.fz = 0; this.stun = 0; this.slide = []; this.got = 0; this.low = false; this.used = 0;
+    this.stand = find(ch, 'stand'); this.crouch = find(ch, 'crouch'); this.seg = []; this.rest();
+  }
   Player.prototype.set = function (p, y) { this.pi = p; this.p = this.ch.poses[p]; this.y = y; };
+  Player.prototype.rest = function () {
+    if (this.gd) this.set(this.ch.gp[this.gd - 1], 0); else this.set(this.low ? this.crouch.f[this.crouch.f.length - 1][0] : this.stand.f[0][0], 0);
+  };
+  Player.prototype.turn = function (foe) {
+    var d = flo(foe.x) - flo(this.x); if (d) this.face = this.dir = d > 0 ? 1 : -1;
+  };
+  Player.prototype.begin = function (foe) {
+    var s = this.steps[++this.k], pv = this.a; this.n = 1; this.used = this.nu = 0; this.off = 0; this.br = false; this.gd = 0;
+    this.dist = Math.abs(flo(this.x) - flo(foe.x));
+    if (s.guard) { this.a = { guard: 1, f: [] }; this.gd = s.guard; this.need = s.times || 1; this.got = 0; this.low = s.guard === 2; }
+    else {
+      if (pv && pv.id === 'run' && /^f[jh]$/.test(s.jump)) s = { jump: s.jump === 'fj' ? 'fb' : 'fm', btn: s.btn, at: s.at }; // 走りからのジャンプ
+      this.a = action(this.ch, s, this.dist); this.low = !!this.a.c || s.id === 'crouch'; }
+    if (!this.a.th) this.turn(foe);
+    this.x0 = this.x; this.px = 0; this.base = 0; this.seq = this.a.f;
+    // 歩きから直接つなぐと、最初の1Fだけ歩きの速さが残る
+    if (pv && !this.waited && /^(fwd|back)$/.test(pv.id) && !/^(fwd|back|run)$/.test(this.a.id)) this.x0 += this.dir * pv.f[0][1];
+    this.seg.push({ k: this.k, t: this.t, a: this.a });
+  };
+  Player.prototype.dur = function () { // この動作を何Fで終えるか
+    var s = this.steps[this.k], a = this.a, more = this.k < this.steps.length - 1;
+    if (a.guard) return Infinity;
+    if (a.loop || a.hold) return more ? s.len || 10 : Infinity;
+    if (this.br) return this.off + this.seq.length;
+    return a.dur && (more || this.auto) ? a.dur : a.f.length;
+  };
+  Player.prototype.nextWait = function () { var s = this.steps[this.k + 1]; return s ? s.wait || 0 : 0; };
   Player.prototype.step = function (t, foe) {
-    var n = t - this.delay, a = this.act, s = this.seq, last;
-    this.n = n;
-    if (n < 1) { this.idle(foe); this.set(this.still(this.pre), 0); this.state = '待ち'; return; }
-    if (n === 1 && !a.th) this.idle(foe);
-    if (a.br && !this.branched && n - 1 >= a.br.a && n - 1 <= a.br.b && Math.abs(flo(this.x) - flo(foe.x)) < a.br.d) {
-      this.branched = true; this.off = n - 1; this.base = (this.x - this.x0 - this.px) * this.dir; this.seq = s = a.br.f;
+    this.t = t; this.ev = ''; this.fresh = false;
+    if (this.fz > 0) { this.fz--; this.st = 'stop'; return; }
+    if (this.stun > 0) {
+      if (this.slide.length) this.x += this.sd * this.slide.shift();
+      this.st = 'stun'; if (--this.stun > 0) return;
+      this.st = 'free';
+      if (this.a && this.a.guard && this.k >= 0 && this.got >= this.need && this.k < this.steps.length - 1) this.wait = this.nextWait() + 1;
     }
-    var i = n - 1 - (this.off || 0);
-    if (i < s.length) { this.moveTo(s[i]); this.state = '動作中'; if (a.hold) this.idle(foe); return; }
-    if (a.hold) { this.idle(foe); this.set(s[s.length - 1][0], 0); return; }
-    if (a.loop && /^(fwd|back|run)$/.test(a.id)) {
-      last = s.length - 1; this.moveTo([s[last][0], s[last][1] + (s[last][1] - s[last - 1][1]) * (i - last), 0]); return;
+    var s = this.steps[this.k], c;
+    if (this.k >= 0 && !this.wait && this.a && !this.a.guard) {
+      this.n++;
+      var nx = this.steps[this.k + 1];
+      if (nx && nx.cx && (c = cancel(this.a, this.meta(nx))) && this.n >= Math.min(c[1], c[0] + (nx.wait || 0))) { this.begin(foe); this.fresh = true; }
+      else if (this.n > this.dur()) { if (nx) this.wait = this.nextWait() + 1; else { this.done = true; this.a = null; this.auto = 3; } }
     }
-    if (!this.done) { this.done = true; this.endF = n - 1; }
-    this.state = '動作終了'; this.idle(foe); this.set(this.still(a.c ? 'crouch' : 'stand'), 0);
+    this.waited = this.wait > 1 || this.waited && this.wait > 0;
+    if (this.wait > 0 && !--this.wait) { this.begin(foe); this.fresh = true; }
+    if (this.wait > 0 || this.done || this.a && this.a.guard || this.k < 0) {
+      if (this.done && !this.gd) this.gd = 2;
+      if (!(this.a && this.a.guard) || !this.fresh) this.turn(foe);
+      this.st = this.a && this.a.guard && !this.wait ? 'guard' : 'idle'; if (this.wait > 0) this.gd = 0; this.rest(); return;
+    }
+    this.pose(foe);
   };
-  Player.prototype.moveTo = function (r) { this.set(r[0], r[2]); this.x = this.x0 + this.dir * (this.base + r[1]) + this.px; this.face = r[3] ? -this.dir : this.dir; };
-  Player.prototype.idle = function (foe) {
-    var d = flo(foe.x) - flo(this.x); if (!d) return;
-    var nf = d > 0 ? 1 : -1; if (nf === this.face) return;
-    this.x0 = this.x; this.px = 0; this.base = 0; this.face = this.dir = nf;
+  Player.prototype.meta = function (s) { return s.jump || s.guard ? s : /^5/.test(s.id) ? { id: s.id, g: 'normal' } : find(this.ch, s.id); };
+  Player.prototype.pose = function (foe) {
+    var a = this.a, s = this.seq, i;
+    if (a.br && !this.br && this.n - 1 >= a.br.a && this.n - 1 <= a.br.b && Math.abs(flo(this.x) - flo(foe.x)) < a.br.d) {
+      this.br = true; this.off = this.n - 1; this.base = (this.x - this.x0 - this.px) * this.dir; this.seq = s = a.br.f;
+    }
+    i = this.n - 1 - this.off; this.st = 'act';
+    if (i < s.length) { this.put(s[i]); if (a.hold) this.turn(foe); return; }
+    var L = s.length - 1;
+    if (a.hold) { this.turn(foe); this.set(s[L][0], 0); return; }
+    if (a.loop) this.put([s[L][0], s[L][1] + (s[L][1] - s[L - 1][1]) * (i - L), 0]);
   };
+  Player.prototype.put = function (r) { this.set(r[0], r[2]); this.x = this.x0 + this.dir * (this.base + r[1]) + this.px; this.face = r[3] ? -this.dir : this.dir; };
+  Player.prototype.live = function () { // いまのコマの攻撃判定が生きているか（1度当てた段は消える）
+    if (this.fz > 0 || this.st !== 'act') return false;
+    if (!this.used) return true;
+    var h = this.a.hg; if (this.a.ra) return this.n >= this.used + (this.a.ra[this.vs][this.nu - 1] || 8);
+    if (!h) return false;
+    for (var i = 0; i < h[0].length; i++) if (h[0][i] > this.used && this.n >= h[0][i]) return true;
+    return false;
+  };
+  Player.prototype.part = function () { var h = this.a.hg, i, r = 0; if (h) for (i = 0; i < h[0].length; i++) if (this.n >= h[0][i]) r = i; return r; };
   function push(A, B) {
     if (!A.p.p || !B.p.p) return;
     var dx = Math.abs(flo(A.x) + (A.face > 0 ? -1 : 1) * A.p.p[0] - flo(B.x) - (B.face > 0 ? -1 : 1) * B.p.p[0]);
@@ -64,43 +121,69 @@
     var s = flo(A.x) < flo(B.x) ? -1 : flo(A.x) > flo(B.x) ? 1 : -A.face, h = ov * 128;
     A.px += s * h; A.x += s * h; B.px -= s * h; B.x -= s * h;
   }
-  // A の攻撃が B に触れたか
   function strike(A, B) {
+    if (!A.live()) return '';
     var a = A.p.a, h = B.p.h, k = A.p.k || 0, i, j;
     for (i = 0; i < a.length; i++) for (j = 0; j < h.length; j++) {
       if (h[j][4] === 7 && (k >> 1) === 1) continue;
       if (h[j][4] === 8 && (k >> 1) !== 2) continue;
       if (gap(A, a[i], B, h[j]) > 0) return 'hit';
     }
-    if (A.p.q && !(B.p.s & 3)) return 'quake';
-    return '';
+    return A.p.q && !(B.p.s & 3) ? 'quake' : '';
   }
   function parry(A, B) { // B の当て身に A の打撃が触れたか
-    if (!B.p.g || !((A.p.k || 0) & 1) || (A.p.s & 1)) return false;
+    if (!B.p.g || !A.live() || !((A.p.k || 0) & 1) || (A.p.s & 1)) return false;
     return A.p.a.some(function (a) { return B.p.g.some(function (g) { return gap(A, a, B, g) > 0; }); });
   }
   function grab(A, B) {
-    var t = A.p.t; if (!t || (B.p.s & 1) || B.p.i === 1 || B.p.i === 3 || (B.p.i === 2 && !(t[4]))) return false;
+    var t = A.fz > 0 || A.st !== 'act' ? null : A.p.t;
+    if (!t || (B.p.s & 1) || B.p.i === 1 || B.p.i === 3 || (B.p.i === 2 && !t[4]) || B.stun > 0) return false;
     return gap(A, t, B, B.p.v) > 0;
   }
-  function run(c1, s1, c2, s2, dist, max) {
-    var A = new Player(c1, s1, 0, 1), B = new Player(c2, s2, dist * 256, -1), log = [], res = null, t;
-    for (t = 1; t <= (max || 150); t++) {
-      // 1P を先に処理する。1P の投げは、2P の1つ前のフレームの状態で決まる
-      A.step(t, B); var ga = grab(A, B); B.step(t, A); var gb = grab(B, A);
-      var ha = strike(A, B), hb = strike(B, A), pa = parry(A, B), pb = parry(B, A);
-      push(A, B);
-      log.push({ a: [A.pi, A.x, A.y, A.face, A.n], b: [B.pi, B.x, B.y, B.face, B.n] });
-      if (ga || gb || ha || hb || pa || pb) {
-        res = { t: t, na: A.n, nb: B.n };
-        if (ga && gb) res.w = 'clash'; else if (ga) { res.w = 1; res.how = 'throw'; } else if (gb) { res.w = 2; res.how = 'throw'; }
-        else if (pa && !hb) { res.w = 2; res.how = 'parry'; } else if (pb && !ha) { res.w = 1; res.how = 'parry'; }
-        else if (ha && hb) res.w = 'trade'; else { res.w = ha ? 1 : 2; res.how = ha || hb; }
-        break;
-      }
-      if (t > Math.max(A.delay + A.seq.length, B.delay + B.seq.length) + 1 && !A.act.loop && !B.act.loop) break;
-    }
-    return { log: log, res: res };
+  // 届かなかった通常投げは、同じボタンの立ち攻撃になる
+  function missed(A, foe) {
+    var m = A.a && A.fresh && /^nage([CD])$/.exec(A.a.id); if (!m) return;
+    A.a = action(A.ch, { id: '5' + m[1] }, A.dist); A.seq = A.a.f; A.seg[A.seg.length - 1].a = A.a; A.turn(foe); A.put(A.seq[0]);
   }
-  root.Hantei = { run: run, action: action, gap: gap };
+  function guards(B, lv) { // ガードできるか。動作が全部終わったあとは、上下とも正しくガードする
+    if (lv === 'X' || B.y > 0) return false;
+    if (B.done) { B.gd = lv === 'O' ? 1 : 2; return true; }
+    if (!(B.a && B.a.guard) || B.wait > 0) return false;
+    return !(B.gd === 1 && lv === 'L') && !(B.gd === 2 && lv === 'O');
+  }
+  function contact(A, B, how) { // 'guard' か 'hit'
+    var i = A.part(), a = A.a, lv = a.lv || 'M'; if (typeof lv !== 'string') lv = lv[i];
+    A.used = A.n; A.nu = (A.nu || 0) + 1; A.vs = B.gd === 2 ? 1 : 0; if (!guards(B, lv)) return 'hit';
+    var f = a.hg ? a.hg[1][i] : 11; A.hold = f; B.hold = a.id === 'kuC' ? 11 : f;
+    B.hs = B.ch.sl[a.cl || 's']; B.sdn = flo(A.x) <= flo(B.x) ? 1 : -1;
+    return 'guard';
+  }
+  function applyGuard(A, B) { A.fz = A.hold; B.fz = B.hold; B.slide = B.hs.slice(); B.stun = B.hs.length; B.sd = B.sdn; B.got++; B.rest(); }
+  function snap(P) { return { pi: P.pi, x: P.x, y: P.y, face: P.face, k: P.k, n: P.n, st: P.st, wait: P.wait, live: P.live(), a: P.a, done: !!P.done, gd: P.gd, got: P.got }; }
+  function run(c1, s1, c2, s2, dist, max) {
+    var A = new Player(c1, s1, 0, 1), B = new Player(c2, s2, dist * 256, -1), log = [], ev = [], res = null, t;
+    for (t = 1; t <= (max || 400); t++) {
+      // 1P を先に処理する。1P の投げは、2P の1つ前のフレームの状態で決まる
+      A.step(t, B); var ga = grab(A, B); if (!ga) missed(A, B); B.step(t, A); var gb = grab(B, A); if (!gb) missed(B, A);
+      var ha = strike(A, B), hb = strike(B, A), pa = parry(A, B), pb = parry(B, A);
+      var la = A.live(), lb = B.live();
+      push(A, B);
+      var sa = snap(A), sb = snap(B); sa.live = la; sb.live = lb; log.push([sa, sb]);
+      if (ga || gb) { res = { t: t, w: ga && gb ? 'clash' : ga ? 1 : 2, how: 'throw' }; break; }
+      if (pa && !hb) { res = { t: t, w: 2, how: 'parry' }; break; }
+      if (pb && !ha) { res = { t: t, w: 1, how: 'parry' }; break; }
+      if (ha || hb) {
+        var ra = ha && contact(A, B, ha), rb = hb && contact(B, A, hb);
+        if (ra === 'hit' || rb === 'hit') { res = { t: t, w: ra === 'hit' && rb === 'hit' ? 'trade' : ra === 'hit' ? 1 : 2, how: ra === 'hit' ? ha : hb }; break; }
+        if (ra) { ev.push({ t: t, w: 1, k: A.k, n: A.n }); applyGuard(A, B); if (A.a.lk) { res = { t: t, w: 0, how: 'lock', by: 1 }; break; } }
+        if (rb) { ev.push({ t: t, w: 2, k: B.k, n: B.n }); applyGuard(B, A); if (B.a.lk) { res = { t: t, w: 0, how: 'lock', by: 2 }; break; } }
+      }
+      var ea = A.done || A.a && (A.a.loop || A.a.hold || A.a.guard) && A.k === A.steps.length - 1 && !A.wait;
+      var eb = B.done || B.a && (B.a.loop || B.a.hold || B.a.guard) && B.k === B.steps.length - 1 && !B.wait;
+      if (A.done && B.done || (A.done && eb || B.done && ea) && !A.stun && !B.stun && !A.fz && !B.fz) break;
+      if (ea && eb && t > 90) break;
+    }
+    return { log: log, res: res, ev: ev, seg: [A.seg, B.seg] };
+  }
+  root.Hantei = { run: run, action: action, gap: gap, cancel: cancel, find: find };
 })(typeof module !== 'undefined' ? module.exports : window);
