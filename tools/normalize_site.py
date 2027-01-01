@@ -82,6 +82,7 @@ def all_pages():
 
 # 全ページ一覧と検索に出さないページ（URLは残す）。理由も書いておく
 HIDDEN = {
+    "research/kof98/hitbox-checker.html",  # 判定チェッカー（試作）。作り直しが終わるまで載せない（2027/1/1 本人）
     "seorii-top.html",  # クラッシュ攻略トップ（crush-top.html）の初期版
     "timechart-gakusann.html",  # timechart.html の旧版（85%一致）
     "スタッフロール.html",  # 94staff.html の旧版（91%一致）
