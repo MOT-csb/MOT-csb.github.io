@@ -1,0 +1,67 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOF&#x27;98 判定チェッカー（試作：キム・大門）｜Come sono bravo?</title><meta name="description" content="KOF&#x27;98のキムと大門の行動を選ぶと、攻撃判定と食らい判定を1Fずつ重ねて、どちらが当たるかを調べられるツールです。"><link rel="stylesheet" href="/assets/research.css"><style>
+#tool{--stage:#f3f5f4;--grid:#dfe5e1;--floor:#77857c;--txt:#17201c;--h1:#1f6fc4;--h2:#b06a00;--atk:#d0202f;--thr:#8a3fc0;--parry:#13804a;--push:#77857c;--trade:#8a3fc0}@media(prefers-color-scheme:dark){#tool{--stage:#101413;--grid:#1f2a26;--floor:#71837a;--txt:#f1f2ec;--h1:#5aa9f5;--h2:#f0ab3c;--atk:#ff5a66;--thr:#c98cf5;--parry:#4fd08c;--push:#8fa39a;--trade:#c98cf5}}
+#tool[hidden],#tool [hidden]{display:none!important}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+#tool button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+#tool button[aria-pressed=true],#tool #pl{background:var(--nav);border-color:var(--nav);color:#fff}
+#cv{display:block;width:100%;border:1px solid var(--line);border-radius:10px}
+.vd{border:1px solid var(--line);border-left:8px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 14px;margin:0 0 10px;min-height:78px}.vd.w1{border-left-color:var(--h1)}.vd.w2{border-left-color:var(--h2)}.vd.trade{border-left-color:var(--trade)}
+.vd strong{display:block;font-size:20px;line-height:1.4}.vd span{font-size:14px;color:var(--muted)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.ctl input[type=range]{flex:1 1 180px;min-height:36px}.ctl .tv{font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+.sts{font-size:14px;margin:8px 0;min-height:52px}.sts p{margin:2px 0}
+.pls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.pl{border:1px solid var(--line);border-top:5px solid var(--h1);border-radius:10px;background:var(--paper);padding:10px 14px;margin:0;min-width:0}.pl.p1{border-top-color:var(--h2)}.pl legend{font-weight:800;padding:0 6px}
+#tool label{display:block;font-size:14px;margin:8px 0}#tool select{display:block;width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#tool .ctl select{display:inline-block;width:auto}#tool label input[type=range]{display:block;min-height:36px}#tool .ck{display:inline-flex;align-items:center;gap:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pl p{margin:4px 0}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:8px 0}.keys i{display:inline-block;width:14px;height:14px;border:2px solid;border-radius:2px;margin-right:5px;vertical-align:-2px}
+#mp{display:block;width:100%;max-width:640px;cursor:pointer}
+@media(max-width:700px){.pls{grid-template-columns:1fr}.vd strong{font-size:18px}.hero{padding:16px 0 20px}}
+</style><!-- analytics --><script data-goatcounter="https://mot-csb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!-- /analytics --></head><body><header class="header"><div class="wrap topline"><a class="brand" href="/">Come sono bravo?</a></div></header><div class="crumbbar"><div class="wrap breadcrumbs"><a href="/">トップ</a><span aria-hidden="true"> / </span><a href="/kof-top.html">KOF</a><span aria-hidden="true"> / </span><a href="/kof98-top.html">KOF'98</a><span aria-hidden="true"> / </span><a href="./index.html">研究アーカイブ</a></div></div>
+<section class="hero"><div class="wrap"><h1>KOF'98 判定チェッカー（試作）</h1><p>2人の行動を選ぶと、攻撃判定と食らい判定を1Fずつ重ねて、どちらの攻撃が当たるかを調べられます。試作版で選べるのは、キムと大門だけです。</p></div></section>
+<main class="main"><div class="wrap">
+<p id="ld">読み込んでいます…</p>
+<div id="tool" hidden>
+<div class="seg"><button type="button" id="m0">動かして見る</button><button type="button" id="m1">止めて比べる</button></div>
+<div class="vd" id="vd" aria-live="polite"><strong id="vt"></strong><span id="vs"></span></div>
+<canvas id="cv" role="img" aria-label="1Pと2Pの判定の枠"></canvas>
+<div class="ctl" id="play"><button type="button" id="pl">再生</button><button type="button" id="pv">前のF</button><button type="button" id="nx">次のF</button><button type="button" id="rs">最初へ</button><input type="range" id="t" min="1" step="1" aria-label="フレーム"><span class="tv" id="tv"></span><select id="sp" aria-label="速さ"><option value="1">等速</option><option value="4" selected>1/4</option><option value="10">1/10</option></select></div>
+<div class="sts"><p id="st0"></p><p id="st1"></p></div>
+<div class="keys"><span><i style="border-color:var(--h1);background:color-mix(in srgb,var(--h1) 30%,transparent)"></i>1Pの食らい判定</span><span><i style="border-color:var(--h2);background:color-mix(in srgb,var(--h2) 30%,transparent)"></i>2Pの食らい判定</span><span><i style="border-color:var(--atk);background:color-mix(in srgb,var(--atk) 45%,transparent)"></i>攻撃判定</span><span><i style="border-color:var(--thr);background:color-mix(in srgb,var(--thr) 40%,transparent)"></i>投げ判定（点線は投げられる範囲）</span><span><i style="border-color:var(--parry);background:color-mix(in srgb,var(--parry) 35%,transparent)"></i>当て身の判定</span><label class="ck" style="margin:0"><input type="checkbox" id="pb">体の押し合いの枠も出す</label></div>
+<label><span>2人の距離 <b id="dv"></b></span><input type="range" id="d" min="30" max="300" step="1"></label>
+<div class="pls"><fieldset class="pl p0"><legend>1P</legend>
+<div class="two"><label>キャラ<select id="c0"></select></label><label>始める姿勢<select id="s0"><option value="0">立ち</option><option value="1">しゃがみ</option></select></label></div>
+<label>行動<select id="a0"></select></label>
+<label id="atr0"><span>攻撃を出すタイミング（ジャンプの<b id="atv0"></b>）</span><input type="range" id="at0" step="1"></label>
+<label id="mv0"><span>動き出しを遅らせる <b id="wv0"></b></span><input type="range" id="w0" min="0" max="60" step="1"></label>
+<div id="sf0"><label><span>見るコマ <b id="fv0"></b></span><input type="range" id="f0" min="1" step="1"></label><label><span>高さを足す <b id="hv0"></b></span><input type="range" id="h0" min="0" max="120" step="1"></label></div>
+<p class="small" id="n0"></p></fieldset><fieldset class="pl p1"><legend>2P</legend>
+<div class="two"><label>キャラ<select id="c1"></select></label><label>始める姿勢<select id="s1"><option value="0">立ち</option><option value="1">しゃがみ</option></select></label></div>
+<label>行動<select id="a1"></select></label>
+<label id="atr1"><span>攻撃を出すタイミング（ジャンプの<b id="atv1"></b>）</span><input type="range" id="at1" step="1"></label>
+<label id="mv1"><span>動き出しを遅らせる <b id="wv1"></b></span><input type="range" id="w1" min="0" max="60" step="1"></label>
+<div id="sf1"><label><span>見るコマ <b id="fv1"></b></span><input type="range" id="f1" min="1" step="1"></label><label><span>高さを足す <b id="hv1"></b></span><input type="range" id="h1" min="0" max="120" step="1"></label></div>
+<p class="small" id="n1"></p></fieldset></div>
+<div class="seg"><button type="button" id="sw">1Pと2Pを入れ替える</button><button type="button" id="ln">この組み合わせのリンクをコピー</button></div>
+<section class="section" id="mapsec"><h2>遅らせ×距離の早見図</h2>
+<p>いま選んでいる2つの行動を、距離を6ドットずつ、遅らせるフレームを1Fずつ変えて並べた結果です。マスを押すと、その条件が上の画面に出ます。</p>
+<p class="small" id="mapst"></p>
+<div class="keys"><span><i style="border-color:var(--h1);background:var(--h1)"></i>1Pの攻撃が当たる</span><span><i style="border-color:var(--h2);background:var(--h2)"></i>2Pの攻撃が当たる</span><span><i style="border-color:var(--trade);background:var(--trade)"></i>相打ち</span><span><i style="border-color:var(--line)"></i>当たらない</span></div>
+<canvas id="mp" role="img" aria-label="遅らせるフレームと距離ごとの結果"></canvas>
+<p class="small">縦は動き出しの差です。「2P 10」は、2Pが1Pより10F遅れて動き出すことを表します。</p></section>
+</div>
+<section class="section"><h2>使い方</h2><ul>
+<li><b>動かして見る</b>：2人の行動を同時に始めて、最初に攻撃が触れたところで止まります。「動き出しを遅らせる」で、片方だけ遅く出せます。</li>
+<li><b>止めて比べる</b>：それぞれの行動から1コマずつ選び、距離と高さを変えて枠の重なりを見ます。あと何ドットで当たるかも出ます。</li>
+<li><b>リンクをコピー</b>：選んだ組み合わせをそのまま人に見せられます。</li></ul></section>
+<section class="section"><h2>結果の見方と、含めていないこと</h2><ul>
+<li>技の1コマ目を1Fと数えます。距離は、2人の足元の中心の間隔です。開幕の距離は160ドットです。</li>
+<li>枠は、接しただけでは当たりません。1ドットでも重なると当たります。</li>
+<li>ガードは考えていません。「当たります」は、相手がガードしていないときの結果です。</li>
+<li>最初に触れたところで止まります。2段目以降やヒット後の連続技は分かりません。</li>
+<li>超必殺技の暗転で止まる時間は、フレーム数から除いています。MAX版は入っていません。</li>
+<li>画面端は考えていません。</li>
+<li>投げは1Pを先に処理する計算です。実際には、どちらが先に処理されるかで1F変わる場合があります。</li>
+<li>相手がこちらの頭上を越えたあとに動き出す場合は、向きや位置がずれることがあります。</li></ul>
+<p>無作為に選んだ1,625通りをゲームでの結果と比べ、1,618通りで、当たるフレームとどちらが当たるかが一致しました。残る7通りのうち6通りは、比べるときの入力で別の行動が出たか、相手がガードした例です。1通りは、相手が頭上を越えたあとに動き出す場面で、計算が合っていません。</p></section>
+<p class="small"><a href="/research/kof98/index.html">KOF'98 研究アーカイブ</a> ／ <a href="/research/kof98/frame/kim.html">キムの硬直差</a> ／ <a href="/research/kof98/frame/goro.html">大門の硬直差</a></p>
+</div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer>
+<script src="/research/kof98/hitbox-checker/sim.js"></script><script src="/research/kof98/hitbox-checker/ui.js"></script></body></html>
