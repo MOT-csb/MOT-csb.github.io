@@ -304,6 +304,10 @@
      "name": "フォクシー",
      "research": [
       [
+       "research/kof2001/foxy-crouch-b-unblockable.html",
+       "屈Bのガード不能：起き上がりへの重ねとガード後の2回目"
+      ],
+      [
        "research/kof2001/mid-move-invincibility.html",
        "6A・ジャンプC・必殺技の途中だけ無敵"
       ]
