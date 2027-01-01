@@ -580,6 +580,36 @@ details.more{margin:12px 0;border:1px solid var(--line,#ccd);border-radius:10px;
 </table>
 <p>MOTが組んだ98局では、2連鎖は絞るAIが89局、続き読みが93局で、MOTは2連鎖目までの点で97局が致死に届いています。点の付け方を細かく直しても残りはもう大きく減らないので、次は2連鎖で終われなかった局を1局ずつ見て、どの手で2連鎖を逃したのかを調べます。</p>
 
+<h3>1月2日：致死に届かない原因は、起爆の置き場所をふさぐ手</h3>
+<p>絞るAIが致死に届かなかった局は、起爆の3つがそろった後に、2列目の2段目を別の色でふさいでいました。ここは起爆色の4つ目を置く場所です。ふさがない決まりを1つ入れると、届かない局は1,200局で17局から3局に減りました。</p>
+<p>3連鎖以上で終わった局のほとんどは、2連鎖目までの点で致死に届いています。ここでは失敗に数えず、届かなかった局だけを調べました。</p>
+<div class="boards"><figure><div class="pb" role="img" aria-label="18手目を置く前。青が2列目に来れば撃てる。下から順に、1列目：青・青、2列目：赤、3列目：赤・青・緑・紫・青・紫・紫・紫・緑、4列目：青・青・赤・緑・緑・青・青・青・紫・紫・緑、5列目：赤・緑・緑・青・紫・紫・紫、6列目：赤・赤・緑・赤"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="p green"></span><span></span><span></span><span></span><span></span><span></span><span class="p purple"></span><span></span><span></span><span></span><span></span><span class="p green"></span><span class="p purple"></span><span></span><span></span><span></span><span></span><span class="p purple"></span><span class="p blue"></span><span></span><span></span><span></span><span></span><span class="p purple"></span><span class="p blue"></span><span class="p purple"></span><span></span><span></span><span></span><span class="p purple"></span><span class="p blue"></span><span class="p purple"></span><span></span><span></span><span></span><span class="p blue"></span><span class="p green"></span><span class="p purple"></span><span></span><span></span><span></span><span class="p purple"></span><span class="p green"></span><span class="p blue"></span><span class="p red"></span><span></span><span></span><span class="p green"></span><span class="p red"></span><span class="p green"></span><span class="p green"></span><span class="p blue"></span><span></span><span class="p blue"></span><span class="p blue"></span><span class="p green"></span><span class="p red"></span><span class="p blue"></span><span class="p red"></span><span class="p red"></span><span class="p blue"></span><span class="p red"></span><span class="p red"></span></div><figcaption>18手目を置く前。青が2列目に来れば撃てる</figcaption></figure><figure><div class="pb" role="img" aria-label="今までの版：紫2つを2列目に置き、青の置き場所をふさぐ。下から順に、1列目：青・青、2列目：赤・紫・紫、3列目：赤・青・緑・紫・青・紫・紫・紫・緑、4列目：青・青・赤・緑・緑・青・青・青・紫・紫・緑、5列目：赤・緑・緑・青・紫・紫・紫、6列目：赤・赤・緑・赤"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="p green"></span><span></span><span></span><span></span><span></span><span></span><span class="p purple"></span><span></span><span></span><span></span><span></span><span class="p green"></span><span class="p purple"></span><span></span><span></span><span></span><span></span><span class="p purple"></span><span class="p blue"></span><span></span><span></span><span></span><span></span><span class="p purple"></span><span class="p blue"></span><span class="p purple"></span><span></span><span></span><span></span><span class="p purple"></span><span class="p blue"></span><span class="p purple"></span><span></span><span></span><span></span><span class="p blue"></span><span class="p green"></span><span class="p purple"></span><span></span><span></span><span></span><span class="p purple"></span><span class="p green"></span><span class="p blue"></span><span class="p red"></span><span></span><span class="p purple"></span><span class="p green"></span><span class="p red"></span><span class="p green"></span><span class="p green"></span><span class="p blue"></span><span class="p purple"></span><span class="p blue"></span><span class="p blue"></span><span class="p green"></span><span class="p red"></span><span class="p blue"></span><span class="p red"></span><span class="p red"></span><span class="p blue"></span><span class="p red"></span><span class="p red"></span></div><figcaption>今までの版：紫2つを2列目に置き、青の置き場所をふさぐ</figcaption></figure><figure><div class="pb" role="img" aria-label="直した版：紫2つを1列目に置き、2列目を空けておく。下から順に、1列目：青・青・紫・紫、2列目：赤、3列目：赤・青・緑・紫・青・紫・紫・紫・緑、4列目：青・青・赤・緑・緑・青・青・青・紫・紫・緑、5列目：赤・緑・緑・青・紫・紫・紫、6列目：赤・赤・緑・赤"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="p green"></span><span></span><span></span><span></span><span></span><span></span><span class="p purple"></span><span></span><span></span><span></span><span></span><span class="p green"></span><span class="p purple"></span><span></span><span></span><span></span><span></span><span class="p purple"></span><span class="p blue"></span><span></span><span></span><span></span><span></span><span class="p purple"></span><span class="p blue"></span><span class="p purple"></span><span></span><span></span><span></span><span class="p purple"></span><span class="p blue"></span><span class="p purple"></span><span></span><span></span><span></span><span class="p blue"></span><span class="p green"></span><span class="p purple"></span><span></span><span class="p purple"></span><span></span><span class="p purple"></span><span class="p green"></span><span class="p blue"></span><span class="p red"></span><span class="p purple"></span><span></span><span class="p green"></span><span class="p red"></span><span class="p green"></span><span class="p green"></span><span class="p blue"></span><span></span><span class="p blue"></span><span class="p blue"></span><span class="p green"></span><span class="p red"></span><span class="p blue"></span><span class="p red"></span><span class="p red"></span><span class="p blue"></span><span class="p red"></span><span class="p red"></span></div><figcaption>直した版：紫2つを1列目に置き、2列目を空けておく</figcaption></figure></div>
+<p>配ぷよ362320の18手目です。青が1つ2列目に来れば撃てる形でしたが、今までの版は紫2つを2列目に置きました。直した版は1列目に置き、2手後に来た青で撃っています。今までの版は31手目まで続き、致死に届きませんでした。</p>
+<table>
+<thead><tr><th>ふさいだかどうか</th><th>局数</th><th>致死に届いた</th><th>届かない</th></tr></thead>
+<tbody>
+<tr><td>AI：ふさいだ</td><td>18局</td><td>6局</td><td>12局</td></tr>
+<tr><td>AI：ふさがない</td><td>560局</td><td>560局</td><td>0局</td></tr>
+<tr><td>MOT：ふさいだ</td><td>1局</td><td>0局</td><td>1局</td></tr>
+<tr><td>MOT：ふさがない</td><td>97局</td><td>97局</td><td>0局</td></tr>
+</tbody>
+</table>
+<p>AIの578局は、下の表の720局のうち480局と、MOTと同じ配ぷよ98局です。続きを軽く組んで点を付けるAIは、ふさいだ直後も致死に届く見込みを高いままに見積もっていました。</p>
+<p>決まりは「起爆の3つがそろったら、2列目の2段目に別の色を置く手を候補から外す」です。ほかに置ける手がないときだけ許します。</p>
+<table>
+<thead><tr><th>配ぷよ</th><th>AI</th><th>致死</th><th>2連鎖で致死</th><th>残りの平均</th></tr></thead>
+<tbody>
+<tr><td rowspan="2">原因を調べた720局</td><td>絞るAI</td><td>707局</td><td>674局</td><td>5.86個</td></tr>
+<tr><td>ふさがない版</td><td>718局</td><td>683局</td><td>5.88個</td></tr>
+<tr><td rowspan="2">新しい480局</td><td>絞るAI</td><td>476局</td><td>457局</td><td>6.26個</td></tr>
+<tr><td>ふさがない版</td><td>479局</td><td>459局</td><td>6.17個</td></tr>
+<tr><td rowspan="3">MOTと同じ98局</td><td>絞るAI</td><td>97局</td><td>89局</td><td>5.99個</td></tr>
+<tr><td>ふさがない版</td><td>98局</td><td>90局</td><td>5.89個</td></tr>
+<tr><td>続き読み</td><td>98局</td><td>93局</td><td>5.50個</td></tr>
+</tbody>
+</table>
+<p>練習アプリに入っている続き読みは、もともと届かない局が720局で3局だけです。同じ決まりを入れても、新しい240局ではほとんど変わりませんでした。練習アプリは変えていません。</p>
+
 
 </section>
 
