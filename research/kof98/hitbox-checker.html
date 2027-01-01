@@ -13,8 +13,11 @@
 .keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:8px 0}.keys i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:5px;vertical-align:-2px}.keys .b i{border:2px solid}
 .pls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.pl{border:1px solid var(--line);border-top:5px solid var(--h1);border-radius:10px;background:var(--paper);padding:10px 14px;margin:0;min-width:0}.pl.p1{border-top-color:var(--h2)}.pl legend{font-weight:800;padding:0 6px}
 #tool label{display:block;font-size:14px;margin:8px 0}#tool select{display:block;width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#tool .ctl select,#tool .in select{display:inline-block;width:auto}#tool label input[type=range]{display:block;width:100%;min-height:36px}#tool .ck{display:inline-flex;align-items:center;gap:6px}
-.st{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 4px;background:var(--bg)}.st .hd{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:14px}#tool .st .hd button{min-width:44px;padding:4px 10px;font-size:14px}.st p{margin:4px 0;font-size:13px;color:var(--muted)}
-.jn{padding:0 12px 4px;border-left:4px solid var(--line);margin:0 0 4px 16px}
+.st{border:1px solid var(--line);border-radius:10px;margin:0 0 6px;background:var(--bg);overflow:hidden}#tool .st .row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:6px 12px;line-height:1.35}.st .row b{flex:0 0 auto}.st .row span{flex:1;min-width:0}.st .row small{display:block;font-weight:400;font-size:13px;color:var(--muted)}.st .row i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}.st .bd{padding:0 12px 10px;border-top:1px solid var(--line)}.st p{margin:4px 0;font-size:13px;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#tool .seg button{flex:1 1 auto;padding:4px 8px;font-size:14px}.seg small{display:block;font-weight:400;font-size:12px}#tool button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.box{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:12px 14px;margin:10px 0}.box h2{font-size:16px;margin:0 0 4px}.box h3{font-size:15px;margin:16px 0 6px}.box p{margin:4px 0 8px;font-size:14px}.box p.sm{font-size:13px;color:var(--muted);margin-top:12px}
+#tool #sg{width:100%;margin-bottom:10px;background:var(--nav);border-color:var(--nav);color:#fff}.rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px}#tool .rs button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;padding:6px 12px;line-height:1.35}.rs small{flex:0 0 auto;font-weight:400;font-size:13px;color:var(--muted)}.box details{margin:8px 0}.box summary{cursor:pointer;min-height:36px;font-size:14px;font-weight:700}
+#mgc{display:flex;height:26px;border-radius:4px;overflow:hidden;cursor:pointer}#mgc i{flex:1;border-right:1px solid var(--paper)}#mgc .now{box-shadow:inset 0 0 0 3px var(--txt)}#mgl{display:grid;gap:4px;margin-top:8px}#tool #mgl button{display:flex;gap:10px;align-items:center;text-align:left;font-weight:400;padding:4px 10px}#mgl i{flex:0 0 14px;height:14px;border-radius:2px;border:1px solid var(--line)}#mgl b{flex:0 0 92px}
 #mp{display:block;width:100%;max-width:640px;cursor:pointer}
 @media(max-width:700px) and (min-height:600px){.stk{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0}}
 @media(max-width:700px){.pls{grid-template-columns:1fr}.vd strong{font-size:18px}.hero{padding:16px 0 20px}#story b{flex-basis:46px}}
@@ -35,6 +38,10 @@
 <fieldset class="pl p1"><legend>2P（右）</legend><div id="e1"></div></fieldset>
 </div>
 <label>始めるときの2人の距離 <span id="dv"></span><input type="range" id="d" min="30" max="300" step="1"></label>
+<div class="seg dp" id="dp" role="group" aria-label="距離を選ぶ"></div>
+<div class="in pick"><label>調べる側 <select id="mx"><option value="1">2P（右）</option><option value="0">1P（左）</option></select></label></div>
+<section class="box"><button type="button" id="sg"></button><div id="sr" aria-live="polite"></div></section>
+<section class="box"><h2 id="mgh"></h2><p id="mgs"></p><div id="mgc" aria-hidden="true"></div><div id="mgl"></div></section>
 </div>
 <div class="ctl"><button type="button" id="sw">1Pと2Pを入れ替える</button><button type="button" id="ln">この組み合わせのリンクをコピー</button></div>
 <div class="keys b"><span><i style="border-color:var(--h1);background:color-mix(in srgb,var(--h1) 30%,transparent)"></i>1Pの食らい判定</span><span><i style="border-color:var(--h2);background:color-mix(in srgb,var(--h2) 30%,transparent)"></i>2Pの食らい判定</span><span><i style="border-color:var(--atk);background:color-mix(in srgb,var(--atk) 30%,transparent)"></i>攻撃判定</span><span><i style="border-color:var(--thr);background:color-mix(in srgb,var(--thr) 30%,transparent)"></i>投げ判定</span><span><i style="border-color:var(--parry);background:color-mix(in srgb,var(--parry) 30%,transparent)"></i>当て身の判定</span><label class="ck"><input type="checkbox" id="pb">体の押し合いの枠も出す</label></div>
@@ -46,29 +53,31 @@
 <label>2人の距離 <span id="dv2"></span><input type="range" id="d2" min="20" max="300" step="1"></label>
 </details>
 <details class="more" id="mapsec"><summary>距離とタイミングの早見図</summary>
-<div class="in"><label>遅らせる側 <select id="mx"><option value="1">2Pの最後の動作</option><option value="0">1Pの最後の動作</option></select></label></div>
-<p>距離を6ドットずつ、最後の動作を1Fずつ遅らせて並べた結果です。マスを押すと、その条件が上の画面に出ます。</p>
+<p>距離を6ドットずつ、「調べる側」の最後の動作を1Fずつ遅らせて並べた結果です。マスを押すと、その条件が上の画面に出ます。</p>
 <div class="keys"><span><i style="background:var(--h1)"></i>1Pの攻撃が当たる</span><span><i style="background:var(--h2)"></i>2Pの攻撃が当たる</span><span><i style="background:var(--trade)"></i>相打ち</span><span><i style="background:var(--non)"></i>当たらない・ガード</span></div>
 <canvas id="mp" role="img" aria-label="距離とタイミングごとの結果"></canvas>
 </details>
 </div>
 <h2>使い方</h2>
 <ol><li>1Pと2Pの動作を選びます。「続けて出す動作を足す」で、6つまで並べられます。</li><li>「再生」を押します。攻撃が触れたところで一瞬止まり、当たると終わります。</li><li>帯のどこかを押すと、その瞬間の枠が出ます。</li></ol>
-<p>割り込めるかを調べるときは、守る側の最初の動作を「立ちガード」か「しゃがみガード」にして、何回ガードしたら動くかを決めます。</p>
+<p>割り込める技を探すときは、守る側の動作を「正しくガード」などのガードにして、「調べる側」をその側にします。ボタンを押すと、1回ガードするごとに、割り込める技と反撃できる技が並びます。</p>
 <details class="more"><summary>計算の決まりと、含めていないこと</summary><ul>
 <li>技の1コマ目を1Fと数えます。距離は、2人の足元の中心の間隔です。開幕の距離は160ドットです。</li>
 <li>枠は、接しただけでは当たりません。1ドットでも重なると当たります。</li>
 <li>「最速」は、前の動作が終わった次のフレームに次の動作が始まる形です。着地は1Fだけ何も出せず、その次から動けます。</li>
 <li>「キャンセル」は、技ごとに測った受付の範囲で出します。当てたときも空振りのときも、同じ範囲を使います。</li>
 <li>ガードは、ガードの動作を選んだときと、並べた動作が全部終わったあとだけです。全部終わったあとは、上段も下段も正しくガードします。待っている間や動作の途中はガードしません。</li>
+<li>ガード硬直が解けてから11Fは投げられません。</li>
+<li>「割り込める技」は、相手が並べた動作をそのまま続ける前提で探します。相手が途中でガードや別の技に変えた場合は含みません。技は待ち時間を1Fずつ変えて試し、いちばん長く続く幅を出しています。</li>
 <li>立ちガード中に後ろへ歩く分は入れていません。</li>
 <li>当たったら終わります。ヒット後の連続技は入れていません。</li>
 <li>超必殺技の暗転で止まる時間は、フレーム数から除いています。MAX版は入っていません。</li>
 <li>鳳凰脚などの乱舞技は、ガードした時点で終わります。飛翔脚の2段目以降、流星落と切り株返しのガード後は、ゲームと数Fずれることがあります。</li>
 <li>画面端は入れていません。1Pの投げを先に処理する計算です。</li>
 <li>2つか3つの動作を並べた453通りをゲームでの結果と比べ、431通り（95%）で、触れるフレームとガード・ヒットの結果がすべて一致しました。残る22通りは、位置が数ドットずれる場面や、切り株返しのガード後などです。</li>
+<li>割り込みと反撃の探した結果も、381通りをゲームで試し、338通り（89%）が一致しました。試したのは、幅の端かその1F外のタイミングです。6Aや通常投げのようにレバーを前に入れる技は、入力中に少し前へ歩くため、数ドットずれることがあります。</li>
 </ul></details>
 <p><a href="./index.html">KOF'98 研究アーカイブ</a> ／ <a href="./frame/kim.html">キムの技データ</a> ／ <a href="./frame/goro.html">大門の技データ</a></p>
-<script src="./hitbox-checker/sim.js?v=2"></script><script src="./hitbox-checker/ui.js?v=2"></script>
+<script src="./hitbox-checker/sim.js?v=3"></script><script src="./hitbox-checker/ui.js?v=3"></script>
 </div></main><footer class="footer"><div class="wrap">Come sono bravo?｜作成：MOT</div></footer>
 </body></html>

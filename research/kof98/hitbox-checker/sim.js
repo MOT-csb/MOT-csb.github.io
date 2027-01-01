@@ -48,7 +48,7 @@
   Player.prototype.begin = function (foe) {
     var s = this.steps[++this.k], pv = this.a; this.n = 1; this.used = this.nu = 0; this.off = 0; this.br = false; this.gd = 0;
     this.dist = Math.abs(flo(this.x) - flo(foe.x));
-    if (s.guard) { this.a = { guard: 1, f: [] }; this.gd = s.guard; this.need = s.times || 1; this.got = 0; this.low = s.guard === 2; }
+    if (s.guard) { this.a = { guard: 1, f: [] }; this.ag = s.guard === 3; this.gd = this.ag ? this.look(foe) : s.guard; this.need = s.times || 1; this.got = 0; this.low = s.guard === 2; }
     else {
       if (pv && pv.id === 'run' && /^f[jh]$/.test(s.jump)) s = { jump: s.jump === 'fj' ? 'fb' : 'fm', btn: s.btn, at: s.at }; // 走りからのジャンプ
       this.a = action(this.ch, s, this.dist); this.low = !!this.a.c || s.id === 'crouch'; }
@@ -57,6 +57,10 @@
     // 歩きから直接つなぐと、最初の1Fだけ歩きの速さが残る
     if (pv && !this.waited && /^(fwd|back)$/.test(pv.id) && !/^(fwd|back|run)$/.test(this.a.id)) this.x0 += this.dir * pv.f[0][1];
     this.seg.push({ k: this.k, t: this.t, a: this.a });
+  };
+  Player.prototype.look = function (foe) { // 上下とも正しくガードするとき、いまの構え
+    var a = foe.a, lv = a && foe.st === 'act' && a.lv; if (lv && typeof lv !== 'string') lv = lv[foe.part()];
+    return foe.y > 0 || lv === 'O' ? 1 : 2;
   };
   Player.prototype.dur = function () { // この動作を何Fで終えるか
     var s = this.steps[this.k], a = this.a, more = this.k < this.steps.length - 1;
@@ -72,7 +76,7 @@
     if (this.stun > 0) {
       if (this.slide.length) this.x += this.sd * this.slide.shift();
       this.st = 'stun'; if (--this.stun > 0) return;
-      this.st = 'free';
+      this.st = 'free'; this.ti = t + 11; // ガード硬直が解けてから11Fは投げられない
       if (this.a && this.a.guard && this.k >= 0 && this.got >= this.need && this.k < this.steps.length - 1) this.wait = this.nextWait() + 1;
     }
     var s = this.steps[this.k], c;
@@ -86,6 +90,7 @@
     if (this.wait > 0 && !--this.wait) { this.begin(foe); this.fresh = true; }
     if (this.wait > 0 || this.done || this.a && this.a.guard || this.k < 0) {
       if (this.done && !this.gd) this.gd = 2;
+      if (this.ag && this.a && this.a.guard && !this.fresh) this.gd = this.look(foe);
       if (!(this.a && this.a.guard) || !this.fresh) this.turn(foe);
       this.st = this.a && this.a.guard && !this.wait ? 'guard' : 'idle'; if (this.wait > 0) this.gd = 0; this.rest(); return;
     }
@@ -137,7 +142,7 @@
   }
   function grab(A, B) {
     var t = A.fz > 0 || A.st !== 'act' ? null : A.p.t;
-    if (!t || (B.p.s & 1) || B.p.i === 1 || B.p.i === 3 || (B.p.i === 2 && !t[4]) || B.stun > 0) return false;
+    if (!t || (B.p.s & 1) || B.p.i === 1 || B.p.i === 3 || (B.p.i === 2 && !t[4]) || B.stun > 0 || A.t < B.ti) return false;
     return gap(A, t, B, B.p.v) > 0;
   }
   // 届かなかった通常投げは、同じボタンの立ち攻撃になる
@@ -149,6 +154,7 @@
     if (lv === 'X' || B.y > 0) return false;
     if (B.done) { B.gd = lv === 'O' ? 1 : 2; return true; }
     if (!(B.a && B.a.guard) || B.wait > 0) return false;
+    if (B.ag) { B.gd = lv === 'O' ? 1 : 2; return true; }
     return !(B.gd === 1 && lv === 'L') && !(B.gd === 2 && lv === 'O');
   }
   function contact(A, B, how) { // 'guard' か 'hit'
@@ -185,5 +191,35 @@
     }
     return { log: log, res: res, ev: ev, seg: [A.seg, B.seg] };
   }
-  root.Hantei = { run: run, action: action, gap: gap, cancel: cancel, find: find };
+  // ---- 割り込み・反撃を探す ----
+  // setup = { c:[c1,c2], s:[steps1,steps2], d:距離, w:探す側(0/1) }
+  function guardAt(st) { for (var i = st.length - 1; i >= 0; i--) if (st[i].guard) return i; return -1; }
+  function runWith(Z, st) { var s = Z.s.slice(); s[Z.w] = st; return run(Z.c[0], s[0], Z.c[1], s[1], Z.d, 420); }
+  function copy(o, e) { var q = {}, k; for (k in o) q[k] = o[k]; for (k in e) q[k] = e[k]; return q; }
+  // 最後までガードしたとき、何回触れるかと、その間に動けるF数
+  function plan(Z) {
+    var st = Z.s[Z.w], gi = guardAt(st), me = Z.w, r, ev, out = [], i, t, n;
+    if (gi < 0) return { free: 1, spots: [{ pre: st.slice(0, -1), g: 0 }] };
+    r = runWith(Z, st.slice(0, gi).concat([copy(st[gi], { times: 99 })])); ev = r.ev.filter(function (e) { return e.w !== me + 1 && r.log[e.t - 1][me].a && r.log[e.t - 1][me].a.guard; });
+    for (i = 0; i < ev.length; i++) {
+      for (n = 0, t = ev[i].t + 1; t < (ev[i + 1] ? ev[i + 1].t : r.log.length + 1); t++) { var o = r.log[t - 1][me]; if (o.st !== 'stop' && o.st !== 'stun') n++; }
+      out.push({ pre: st.slice(0, gi).concat([copy(st[gi], { times: i + 1 })]), g: i + 1, k: ev[i].k, t: ev[i].t, gap: ev[i + 1] || r.res ? n : -1 });
+    }
+    return { spots: out, res: r.res, n: r.log.length };
+  }
+  // 候補 c を wait を変えながら試す。返り値は w=当たる t=相打ち n=何も起きない l=負け の並び
+  function tries(Z, spot, c, a, b) {
+    var me = Z.w + 1, q = [], w, r, o;
+    for (w = a; w <= b; w++) {
+      r = runWith(Z, spot.pre.concat([copy(c, { wait: w })])); o = r.res;
+      if (o && o.w === me) { var l = r.log[o.t - 1][Z.w]; q.push(l.k === spot.pre.length && (o.how === 'throw' || !/^nage/.test(c.id)) ? 'w' : 'l'); }
+      else if (o) q.push(o.w === 'trade' || o.w === 'clash' ? 't' : 'l');
+      else q.push(r.ev.some(function (e) { return e.w !== me && e.t > (spot.t || 0); }) ? 'g' : 'n');
+    }
+    return q;
+  }
+  function best(q, v) { // いちばん長く続く区間 [始め, 終わり]
+    var b = null, i, s = -1; for (i = 0; i <= q.length; i++) { if (q[i] === v) { if (s < 0) s = i; } else if (s >= 0) { if (!b || i - s > b[1] - b[0] + 1) b = [s, i - 1]; s = -1; } } return b;
+  }
+  root.Hantei = { plan: plan, tries: tries, best: best, guardAt: guardAt, run: run, action: action, gap: gap, cancel: cancel, find: find };
 })(typeof module !== 'undefined' ? module.exports : window);

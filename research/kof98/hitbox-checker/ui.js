@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var $ = function (i) { return document.getElementById(i); }, H = window.Hantei, D = {}, CH = [['kim', 'キム'], ['goro', '大門五郎']], V = '?v=2';
+  var $ = function (i) { return document.getElementById(i); }, H = window.Hantei, D = {}, CH = [['kim', 'キム'], ['goro', '大門五郎']], V = '?v=3';
   var JN = { vj: '垂直ジャンプ', vh: '垂直小ジャンプ', fj: '前ジャンプ', fb: '前大ジャンプ', fh: '前小ジャンプ', fm: '前中ジャンプ', bj: '後ろジャンプ', bb: '後ろ大ジャンプ', bh: '後ろ小ジャンプ', bm: '後ろ中ジャンプ' };
   var GR = [['stance', '立ち・しゃがみ'], ['move', '移動'], ['normal', '通常技・特殊技'], ['throw', '投げ'], ['special', '必殺技'], ['airsp', '空中の必殺技'], ['super', '超必殺技（通常版）']];
   var EX = [
@@ -9,16 +9,16 @@
     ['対空', '130;goro;fj_D.20;kim;cC.26'],
     ['地雷震を跳んでかわす', '120;goro;jiraiA;kim;fj_D.28']
   ];
-  var S = { t: 1, d: 50, p: [] }, R = null, N = 1, timer = null, map = null, Q = [{ a: 'cC', f: 11, h: 0 }, { a: 'fj_D', f: 30, h: 0 }], qd = 90;
+  var S = { t: 1, d: 50, p: [], o: [-1, -1] }, R = null, N = 1, timer = null, map = null, Q = [{ a: 'cC', f: 11, h: 0 }, { a: 'fj_D', f: 30, h: 0 }], qd = 90;
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function lim(v, a, b) { v = Math.round(+v) || 0; return Math.max(a, Math.min(b, v)); }
   // ---- 動作の並び ----
   // 1つの動作：a=動作, v=数値（攻撃を出すF／続けるF／ガード回数）, w=遅らせるF, x=キャンセル
   function jp(a) { var m = /^([vfb][jhbm])(?:_(.+))?$/.exec(a); return m ? { j: m[1], b: m[2] || '' } : null; }
-  function kind(c, a) { var A; return jp(a) ? 'jump' : /^g[sc]$/.test(a) ? 'guard' : /^5/.test(a) ? 'normal' : (A = H.find(D[c], a)) && (A.loop || A.hold) ? 'keep' : 'act'; }
+  function kind(c, a) { var A; return jp(a) ? 'jump' : /^g[sca]$/.test(a) ? 'guard' : /^5/.test(a) ? 'normal' : (A = H.find(D[c], a)) && (A.loop || A.hold) ? 'keep' : 'act'; }
   function toSim(c, s, last) {
     var j = jp(s.a), k = kind(c, s.a), o = { wait: s.w || 0, cx: s.x ? 1 : 0 };
-    if (j) { o.jump = j.j; if (j.b) { o.btn = j.b; o.at = s.v; } } else if (k === 'guard') { o.guard = s.a === 'gs' ? 1 : 2; o.times = last ? 99 : s.v; } else { o.id = s.a; if (k === 'keep') o.len = s.v; }
+    if (j) { o.jump = j.j; if (j.b) { o.btn = j.b; o.at = s.v; } } else if (k === 'guard') { o.guard = { gs: 1, gc: 2, ga: 3 }[s.a]; o.times = last ? 99 : s.v; } else { o.id = s.a; if (k === 'keep') o.len = s.v; }
     return o;
   }
   function steps(i) { var p = S.p[i]; return p.s.map(function (s, k) { return toSim(p.c, s, k === p.s.length - 1); }); }
@@ -32,7 +32,7 @@
   function range(c, s) { // 数値の範囲と初期値
     var j = jp(s.a), k = kind(c, s.a), l;
     if (j && j.b) { l = D[c].ja[s.a]; return [l[0][0], l[l.length - 1][0], 20]; }
-    if (k === 'guard') return [1, 6, 1]; if (k === 'keep') return [s.a === 'run' ? 8 : 1, 60, s.a === 'run' ? 16 : 10]; return null;
+    if (k === 'guard') return [1, 8, 1]; if (k === 'keep') return [s.a === 'run' ? 8 : 1, 60, s.a === 'run' ? 16 : 10]; return null;
   }
   function fix(p) {
     p.s.forEach(function (s, k) {
@@ -40,12 +40,12 @@
       if (k) { x = canCx(p.c, p.s[k - 1], s); if (!x) s.x = 0; else if (s.x) s.w = Math.min(s.w, x[1] - x[0]); } else s.x = 0;
     });
   }
-  function valid(c, a) { var j = jp(a); return j ? !!D[c].jumps[j.j] && (!j.b || !!D[c].ja[a]) : /^(g[sc]|5[ABCD])$/.test(a) || !!H.find(D[c], a); }
-  function aname(c, a) { var j = jp(a), A; if (j) return JN[j.j] + (j.b ? '→' + j.b : ''); if (a === 'gs') return '立ちガード'; if (a === 'gc') return 'しゃがみガード'; if (/^5/.test(a)) return '立ち' + a[1]; A = H.find(D[c], a); return A ? A.n : a; }
+  function valid(c, a) { var j = jp(a); return j ? !!D[c].jumps[j.j] && (!j.b || !!D[c].ja[a]) : /^(g[sca]|5[ABCD])$/.test(a) || !!H.find(D[c], a); }
+  function aname(c, a) { var j = jp(a), A; if (j) return JN[j.j] + (j.b ? '→' + j.b : ''); if (a === 'gs') return '立ちガード'; if (a === 'gc') return 'しゃがみガード'; if (a === 'ga') return '正しくガード'; if (/^5/.test(a)) return '立ち' + a[1]; A = H.find(D[c], a); return A ? A.n : a; }
   function opts(c, cur, still) {
     var d = D[c], h = '', j = jp(cur);
     function g(l, a) { h += '<optgroup label="' + l + '">' + a.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === cur || j && x[0] === j.j ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</optgroup>'; }
-    if (!still) g('ガード', [['gs', '立ちガード'], ['gc', 'しゃがみガード']]);
+    if (!still) g('ガード', [['gs', '立ちガード'], ['gc', 'しゃがみガード'], ['ga', '正しくガード（上段も下段も）']]);
     GR.forEach(function (G) {
       var l = d.acts.filter(function (a) { return a.g === G[0] && (still || !/^[nf][ABCD]$/.test(a.id)); }).map(function (a) { return [a.id, a.n]; });
       if (G[0] === 'normal' && !still) l = ['A', 'B', 'C', 'D'].map(function (b) { return ['5' + b, '立ち' + b + '（近・遠は距離で決まる）']; }).concat(l);
@@ -55,39 +55,55 @@
   }
   function slider(i, k, f, lab, v, a, b, unit) { return '<label>' + lab + ' <output>' + v + unit + '</output><input type="range" data-u="' + unit + '" data-i="' + i + '" data-k="' + k + '" data-f="' + f + '" min="' + a + '" max="' + b + '" value="' + v + '"></label>'; }
   function air(i, k, a) { var j = jp(a); return j ? '<label>空中で出す攻撃<select data-i="' + i + '" data-k="' + k + '" data-f="b">' + ['', 'A', 'B', 'C', 'D', 'CD'].map(function (b) { return '<option value="' + b + '"' + (b === j.b ? ' selected' : '') + '>' + (b || '出さない') + '</option>'; }).join('') + '</select></label>' : ''; }
+  // ジャンプ攻撃を出す時点の目安（跳んですぐ・早め・頂点・遅め・着地ぎりぎり）
+  function tiers(c, a) {
+    var j = jp(a), d = D[c], l = d.ja[a], lo = l[0][0], hi = lo, ap = 0, y = -1, i;
+    d.jumps[j.j].f.forEach(function (f, n) { if (f[2] > y) { y = f[2]; ap = n + 1; } });
+    for (i = l.length - 1; i >= 0; i--) if (H.action(d, { jump: j.j, btn: j.b, at: l[i][0] }, 0).f.some(function (f) { return f[2] > 0 && d.poses[f[0]].a.length; })) { hi = l[i][0]; break; }
+    var m = function (a, b) { return Math.round((a + b) / 2); };
+    return ap > lo + 1 && ap < hi - 1 ? [['最速', lo], ['早め', m(lo, ap)], ['頂点', ap], ['遅め', m(ap, hi)], ['ぎりぎり', hi]] : [['最速', lo], ['早め', m(lo, hi)], ['ぎりぎり', hi]];
+  }
+  function brief(i, k) { // 閉じているときの一言
+    var p = S.p[i], s = p.s[k], kd = kind(p.c, s.a), last = k === p.s.length - 1, a = [], r = range(p.c, s);
+    if (k) a.push(s.x ? (s.w ? 'キャンセル・' + s.w + 'F遅らせる' : 'キャンセル') : s.w ? s.w + 'F待って' : 'すぐ'); else if (s.w) a.push(s.w + 'F遅らせる');
+    if (kd === 'jump' && r) a.push(s.v + 'F目に攻撃'); if (kd === 'guard') a.push(last ? '最後まで' : s.v + '回'); if (kd === 'keep' && !last) a.push(s.v + 'F'); return a.join('・');
+  }
   function editor(i) {
     var p = S.p[i], h = '<label>キャラ<select data-i="' + i + '" data-f="c">' + CH.map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === p.c ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select></label>';
     p.s.forEach(function (s, k) {
-      var last = k === p.s.length - 1, r = range(p.c, s), kd = kind(p.c, s.a), x;
+      var last = k === p.s.length - 1, r = range(p.c, s), kd = kind(p.c, s.a), on = S.o[i] === k, x;
+      h += '<div class="st' + (on ? ' on' : '') + '"><button type="button" class="row" aria-expanded="' + on + '" data-i="' + i + '" data-k="' + k + '" data-f="open"><b>' + (k + 1) + '</b><span>' + esc(aname(p.c, s.a)) + '<small>' + brief(i, k) + '</small></span><i>' + (on ? '閉じる' : '変える') + '</i></button>';
+      if (!on) { h += '</div>'; return; }
+      h += '<div class="bd">';
       if (k) {
         x = canCx(p.c, p.s[k - 1], s); var g = kind(p.c, p.s[k - 1].a) === 'guard';
-        h += '<div class="jn">' + (x ? '<label>つなぎ方<select data-i="' + i + '" data-k="' + k + '" data-f="x"><option value="1"' + (s.x ? ' selected' : '') + '>キャンセルして出す</option><option value="0"' + (s.x ? '' : ' selected') + '>前の動作が終わってから出す</option></select></label>' : '') +
-          slider(i, k, 'w', g ? 'ガード硬直が解けてから待つ' : s.x ? 'キャンセルを遅らせる' : '前の動作が終わってから待つ', s.w, 0, s.x ? x[1] - x[0] : 40, 'F') + '</div>';
+        h += (x ? '<label>つなぎ方<select data-i="' + i + '" data-k="' + k + '" data-f="x"><option value="1"' + (s.x ? ' selected' : '') + '>キャンセルして出す</option><option value="0"' + (s.x ? '' : ' selected') + '>前の動作が終わってから出す</option></select></label>' : '') +
+          slider(i, k, 'w', g ? 'ガード硬直が解けてから待つ' : s.x ? 'キャンセルを遅らせる' : '前の動作が終わってから待つ', s.w, 0, s.x ? x[1] - x[0] : 40, 'F');
       }
-      h += '<div class="st"><div class="hd"><span>' + (k + 1) + 'つ目の動作</span>' + (p.s.length > 1 ? '<button type="button" data-i="' + i + '" data-k="' + k + '" data-f="del">消す</button>' : '') + '</div>' +
-        '<select aria-label="' + (i + 1) + 'Pの' + (k + 1) + 'つ目の動作" data-i="' + i + '" data-k="' + k + '" data-f="a">' + opts(p.c, s.a) + '</select>' + air(i, k, s.a);
-      if (kd === 'jump' && r) h += slider(i, k, 'v', '攻撃を出すタイミング（ジャンプの', s.v, r[0], r[1], 'F目）');
+      h += '<label>動作<select data-i="' + i + '" data-k="' + k + '" data-f="a">' + opts(p.c, s.a) + '</select></label>' + air(i, k, s.a);
+      if (kd === 'jump' && r) h += '<div class="seg" role="group" aria-label="攻撃を出す時点">' + tiers(p.c, s.a).map(function (t) { return '<button type="button" data-i="' + i + '" data-k="' + k + '" data-f="tm" data-v="' + t[1] + '" aria-pressed="' + (t[1] === s.v) + '">' + t[0] + '</button>'; }).join('') + '</div>' + slider(i, k, 'v', '攻撃を出すタイミング（ジャンプの', s.v, r[0], r[1], 'F目）');
       if (kd === 'keep') h += last ? '<p>最後の動作なので、そのまま続けます。</p>' : slider(i, k, 'v', '続ける長さ', s.v, r[0], r[1], 'F');
       if (kd === 'guard') h += last ? '<p>最後までガードし続けます。</p>' : slider(i, k, 'v', 'ガードする回数', s.v, r[0], r[1], '回');
       if (!k && kd !== 'guard') h += slider(i, k, 'w', '動き出しを遅らせる', s.w, 0, 60, 'F');
-      h += '</div>';
+      h += (p.s.length > 1 ? '<button type="button" data-i="' + i + '" data-k="' + k + '" data-f="del">この動作を消す</button>' : '') + '</div></div>';
     });
     if (p.s.length < 6) h += '<button type="button" data-i="' + i + '" data-f="add">＋ 続けて出す動作を足す</button>';
     $('e' + i).innerHTML = h;
   }
   function onEdit(e) {
-    var el = e.target.closest('[data-f]'); if (!el) return; var f = el.dataset.f, btn = f === 'add' || f === 'del';
+    var el = e.target.closest('[data-f]'); if (!el) return; var f = el.dataset.f, btn = /^(add|del|open|tm)$/.test(f);
     if (btn !== (e.type === 'click') || (el.type === 'range') !== (e.type === 'input')) return;
     var i = +el.dataset.i, k = +el.dataset.k, p = S.p[i], s = p.s[k], j, n;
+    if (f === 'open') { S.o[i] = S.o[i] === k ? -1 : k; editor(i); $('e' + i).querySelectorAll('.row')[k].focus({ preventScroll: true }); return; }
     if (f === 'c') { p.c = el.value; p.s.forEach(function (s) { if (!valid(p.c, s.a)) { s.a = 'cA'; s.v = 0; } }); }
     else if (f === 'a') { s.a = JN[el.value] ? el.value + '_D' : el.value; s.v = 0; }
     else if (f === 'b') { j = jp(s.a); s.a = j.j + (el.value ? '_' + el.value : ''); }
     else if (f === 'x') { s.x = +el.value; s.w = 0; }
-    else if (f === 'del') p.s.splice(k, 1);
-    else if (f === 'add') { n = { a: 'cA', v: 0, w: 0, x: 0 }; n.x = canCx(p.c, p.s[p.s.length - 1], n) ? 1 : 0; p.s.push(n); }
-    else { s[f] = +el.value; el.previousElementSibling.textContent = el.value + el.dataset.u; change(true); return; }
+    else if (f === 'del') { p.s.splice(k, 1); S.o[i] = -1; } else if (f === 'tm') s.v = +el.dataset.v;
+    else if (f === 'add') { n = { a: 'cA', v: 0, w: 0, x: 0 }; n.x = canCx(p.c, p.s[p.s.length - 1], n) ? 1 : 0; p.s.push(n); S.o[i] = p.s.length - 1; }
+    else { s[f] = +el.value; el.previousElementSibling.textContent = el.value + el.dataset.u; el.closest('.st').querySelector('small').textContent = brief(i, k); if (f === 'v') [].forEach.call(el.closest('.st').querySelectorAll('[data-f=tm]'), function (b) { b.setAttribute('aria-pressed', +b.dataset.v === s.v); }); change(true); return; }
     fix(p); editor(i); change(true);
-    if (f === 'add') $('e' + i).querySelector('.st:last-of-type select').focus();
+    if (f === 'add') $('e' + i).querySelector('.st.on select[data-f=a]').focus({ preventScroll: true });
   }
   // ---- 計算 ----
   function segOf(i, t) { var g = null; R.seg[i].forEach(function (x) { if (x.t <= t) g = x; }); return g; }
@@ -222,7 +238,7 @@
   // ---- 止めて比べる ----
   function qa(i) { var j = jp(Q[i].a), c = D[S.p[i].c]; return H.action(c, j ? { jump: j.j, btn: j.b, at: Q[i].v } : { id: Q[i].a }, 0); }
   function qedit(i) {
-    var c = S.p[i].c, q = Q[i], j = jp(q.a), r; if (!valid(c, q.a) || /^(5|g[sc]$)/.test(q.a)) q.a = 'cC'; r = jp(q.a) && jp(q.a).b ? range(c, q) : null; if (r) q.v = q.v ? lim(q.v, r[0], r[1]) : r[2];
+    var c = S.p[i].c, q = Q[i], j = jp(q.a), r; if (!valid(c, q.a) || /^(5|g[sca]$)/.test(q.a)) q.a = 'cC'; r = jp(q.a) && jp(q.a).b ? range(c, q) : null; if (r) q.v = q.v ? lim(q.v, r[0], r[1]) : r[2];
     var n = qa(i).f.length; q.f = lim(q.f, 1, n);
     $('q' + i).innerHTML = '<p>' + esc(D[c].name) + '</p><label>動作<select data-i="' + i + '" data-f="a">' + opts(c, q.a, true) + '</select></label>' + air(i, 0, q.a) + (r ? slider(i, 0, 'v', '攻撃を出すタイミング（ジャンプの', q.v, r[0], r[1], 'F目）') : '') + slider(i, 0, 'f', 'コマ（全' + n + 'F）', q.f, 1, n, 'F目') + slider(i, 0, 'h', '高さを足す', q.h, 0, 120, 'ドット');
   }
@@ -239,6 +255,77 @@
     $('vs2').textContent = [0, 1].filter(function (i) { return b[i] > -1e8; }).map(function (i) { return (i + 1) + 'Pの攻撃：' + (b[i] > 0 ? b[i] + 'ドット重なる' : b[i] ? -b[i] + 'ドット離れている' : '接しているだけで当たらない'); }).join('／') || 'どちらのコマにも攻撃判定がありません。';
     $('dv2').textContent = qd + 'ドット'; $('d2').value = qd;
     stage($('cv2'), P, [0, 1].map(function (i) { return [aname(S.p[i].c, Q[i].a), Q[i].f + 'F目']; }), null);
+  }
+  // ---- タイミングの幅 ----
+  function side() { return +$('mx').value; }
+  function col(v) { return ['--non', '--h1', '--h2', '--trade', '--gst'][v]; }
+  function fr(a, b, z) { return (a ? a + 'F' : '最速') + (b > a ? '〜' + b + 'F' : '') + (z && b === z ? '以上' : ''); }
+  function margin() {
+    var w = side(), p = S.p[w], k = p.s.length - 1, s = p.s[k], a = [steps(0), steps(1)], x, n, q = [], g = [], t, r, kd = kind(p.c, s.a), T = ['どちらの攻撃も届かない', '1Pの攻撃が当たる', '2Pの攻撃が当たる', '相打ち', '全部ガードになる'];
+    $('mgh').textContent = (w + 1) + 'Pの最後の動作「' + aname(p.c, s.a) + '」を出すタイミング';
+    if (kd === 'guard') { $('mgs').textContent = '最後の動作がガードなので、ずらすタイミングはありません。'; $('mgc').innerHTML = $('mgl').innerHTML = ''; return; }
+    x = s.x ? canCx(p.c, p.s[k - 1], s) : null; n = x ? x[1] - x[0] : k ? 40 : 60;
+    for (t = 0; t <= n; t++) { a[w][k].wait = t; r = H.run(D[S.p[0].c], a[0], D[S.p[1].c], a[1], S.d, 420); q.push(r.res ? r.res.w === 'trade' || r.res.w === 'clash' ? 3 : r.res.w || 4 : r.ev.length ? 4 : 0); }
+    q.forEach(function (v, i) { var l = g[g.length - 1]; if (l && l.v === v) l.b = i; else g.push({ v: v, a: i, b: i }); });
+    var c = g.filter(function (z) { return z.a <= s.w && s.w <= z.b; })[0] || g[0], early = s.w - c.a, late = c.b - s.w;
+    $('mgs').textContent = g.length === 1 ? 'どのタイミングで出しても、結果は同じです。' : 'いまの結果になるのは、' + (x ? 'キャンセルを' : k ? '前の動作から' : '動き出しを') + fr(c.a, c.b, n) + (c.b ? (x || !k ? '遅らせた' : '待った') + 'とき' : 'のとき') + 'です（' + (c.b - c.a + 1) + 'F幅）。いまの位置から、' + (early ? early + 'F早く' : '早くはできず') + (early ? 'ても、' : '、') + (c.b === n ? '遅くしても' : late ? late + 'F遅くても' : '1Fでも遅いと') + (c.b === n || late ? '変わりません。' : '変わります。');
+    $('mgc').innerHTML = q.map(function (v, i) { return '<i data-w="' + i + '" style="background:var(' + col(v) + ')"' + (i === s.w ? ' class="now"' : '') + '></i>'; }).join('');
+    $('mgl').innerHTML = g.length > 1 ? g.map(function (z) { return '<button type="button" data-w="' + (z === c ? s.w : z.a) + '" aria-pressed="' + (z === c) + '"><i style="background:var(' + col(z.v) + ')"></i><b>' + fr(z.a, z.b, n) + '</b><span>' + T[z.v] + '（' + (z.b - z.a + 1) + 'F幅）</span></button>'; }).join('') : '';
+  }
+  function setW(e) { var b = e.target.closest('[data-w]'); if (!b) return; var i = side(), p = S.p[i].s; p[p.length - 1].w = +b.dataset.w; stop(); editor(i); change(true); }
+  // ---- 割り込み・反撃を探す ----
+  var F = null, WM = 24;
+  function cands(c, free) { // [UIの動作, 種類]
+    var l = []; ['5A', '5B', '5C', '5D'].forEach(function (a) { l.push([{ a: a }, 'g']); });
+    D[c].acts.forEach(function (a) { if (/^(normal|special|super|throw|airsp)$/.test(a.g) && !/^[nf][ABCD]$/.test(a.id)) l.push([{ a: a.id }, a.g === 'airsp' || /_f[jhb]_/.test(a.id) ? 'j' : 'g']); });
+    Object.keys(JN).forEach(function (j) { ['A', 'B', 'C', 'D', 'CD'].forEach(function (b) { var n = j + '_' + b; if (D[c].ja[n]) tiers(c, n).forEach(function (t) { l.push([{ a: n, v: t[1], tn: t[0] }, 'j']); }); }); });
+    if (!free) ['rollf', 'rollb', 'bstep', 'vj', 'bj', 'bb', 'fj', 'fb'].forEach(function (a) { l.push([{ a: a }, 'm']); });
+    return l;
+  }
+  function label(c, a) { return aname(c, a.a) + (a.tn ? '（' + a.tn + '）' : ''); }
+  function seek() {
+    var w = side(), me = F = { w: w, c: S.p[w].c, d: S.d, ps: JSON.parse(JSON.stringify(S.p[w].s)), out: [] }, Z = { c: [D[S.p[0].c], D[S.p[1].c]], s: [steps(0), steps(1)], d: S.d, w: w }, P = H.plan(Z), fo = S.p[1 - w].c;
+    me.free = !!P.free; me.gi = H.guardAt(Z.s[w]); me.res = P.res; me.foe = function (k) { return aname(fo, S.p[1 - w].s[k].a); }; 
+    me.names = P.spots.map(function (s) { return s.k >= 0 ? me.foe(s.k) : ''; });
+    var L = cands(me.c, P.free), jobs = []; P.spots.slice(0, 8).forEach(function (s, n) { me.out.push({ s: s, l: [] }); if (s.gap !== 0) L.forEach(function (c) { if (c[1] !== 'm' || s.gap > 0) jobs.push([n, c]); }); });
+    me.bad = P.res && P.res.w === 2 - w ? P : null; if (me.bad && me.out.length) me.bt = me.foe(Math.max(0, H.run(Z.c[0], w ? Z.s[0] : Z.s[0].slice(0, me.gi + 1), Z.c[1], w ? Z.s[1].slice(0, me.gi + 1) : Z.s[1], Z.d, 420).log[P.res.t - 1][1 - w].k));
+    $('sr').innerHTML = ''; var i = 0, all = jobs.length;
+    (function part() {
+      if (F !== me) return; var end = performance.now() + 30;
+      while (i < all && performance.now() < end) {
+        var j = jobs[i++], sp = me.out[j[0]], c = j[1], q, b, v, u = c[0];
+        q = H.tries(Z, sp.s, toSim(me.c, { a: u.a, v: u.v || 0, w: 0, x: 0 }, false), 0, me.free ? 40 : sp.s.gap > 0 ? Math.min(WM, sp.s.gap + 1) : WM);
+        v = c[1] === 'm' ? 'n' : q.indexOf('w') >= 0 ? 'w' : 't'; b = H.best(q, v); if (b) sp.l.push({ u: u, t: c[1], v: v, a: b[0], b: b[1], z: q.length - 1, n: b[1] - b[0] + 1, nm: label(me.c, u) });
+      }
+      $('sg').textContent = i < all ? '探しています… ' + Math.round(i / all * 100) + '%' : sbtn(); if (i < all) return setTimeout(part, 0); found(me);
+    })();
+  }
+  function sbtn() { var w = side(); return (w + 1) + 'P' + (H.guardAt(steps(w)) < 0 ? 'が勝てる技を探す' : 'が割り込める技・反撃できる技を探す'); }
+  function item(me, n, z, k) { return '<button type="button" data-n="' + n + '" data-q="' + k + '"><span>' + esc(z.nm) + '</span><small>' + (z.b === z.a ? (z.a ? z.a + 'F' + (me.free ? '遅らせた' : '待った') + 'とき' : '最速') + 'だけ（1F幅）' : fr(z.a, z.b, z.z) + '（' + z.n + 'F幅）') + '</small></button>'; }
+  function found(me) {
+    var h = '';
+    if (me.gi >= 0 && !me.out.length) h += '<p>' + (me.bad ? '最初の攻撃をガードできないので、割り込む場面がありません。' : 'ガードする場面がありません。距離を近づけるか、相手の動作を変えてください。') + '</p>';
+    me.out.forEach(function (o, n) {
+      var s = o.s, nm = me.names[n], head = me.free ? '' : s.gap < 0 ? '「' + nm + '」をガードした後の反撃' : s.g + '回目の「' + nm + '」をガードした後' + (s.gap ? '（次の攻撃まで' + s.gap + 'F動ける）' : '');
+      if (head) h += '<h3>' + esc(head) + '</h3>'; if (s.gap === 0) { h += '<p>連続ガードなので、割り込めません。</p>'; return; }
+      o.l.sort(function (a, b) { return (a.v === 'w' ? 0 : 1) - (b.v === 'w' ? 0 : 1) || b.n - a.n || a.a - b.a; });
+      var g = [], e = [], t = [], m = []; o.l.forEach(function (z, k) { var x = item(me, n, z, k); if (z.t === 'm') m.push(x); else if (z.v === 't') t.push(x); else if (z.t === 'g' && g.length < 6) g.push(x); else e.push(x); });
+      h += g.length ? '<div class="rs">' + g.join('') + '</div>' : '<p>' + (e.length ? '地上の技では勝てません。' : s.gap < 0 ? '反撃できる技は見つかりません。' : '勝てる技は見つかりません。') + '</p>';
+      if (e.length) h += '<details><summary>ほかに当たる技（' + e.length + '通り、ジャンプ攻撃を含む）</summary><div class="rs">' + e.join('') + '</div></details>';
+      if (t.length) h += '<details><summary>相打ちになる技（' + t.length + '通り）</summary><div class="rs">' + t.join('') + '</div></details>';
+      if (m.length) h += '<details><summary>当たらずによける動作（' + m.length + '通り）</summary><div class="rs">' + m.join('') + '</div></details>';
+    });
+    if (me.bad) h += '<p>このガードでは、次の「' + esc(me.bt || '') + '」' + (me.bad.res.how === 'throw' ? 'に投げられます。' : 'をガードできません。') + (me.bad.res.how !== 'throw' && me.ps[me.gi].a !== 'ga' ? '「正しくガード」に変えると、続きも調べられます。</p><button type="button" data-ga="1">「正しくガード」に変えて探す</button>' : '</p>');
+    if (me.out.length) h += '<p class="sm">F数は、' + (me.free ? '動き出し（2つ目以降の動作なら前の動作の終わり）' : 'ガード硬直が解けたところ') + 'から待つ長さです。幅が広いほど、タイミングがずれても当たります。押すと、上の画面で動きを見られます。</p>';
+    $('sr').innerHTML = h;
+  }
+  function choose(e) {
+    var b = e.target.closest('button'), me = F, o, z, p, s; if (!b || !me) return;
+    if (b.dataset.ga) { S.p[me.w].s[me.gi].a = 'ga'; fix(S.p[me.w]); editor(me.w); change(true); $('sg').click(); return; }
+    o = me.out[+b.dataset.n]; z = o.l[+b.dataset.q]; p = S.p[me.w]; s = { a: z.u.a, v: z.u.v || 0, w: z.a, x: 0 };
+    p.s = JSON.parse(JSON.stringify(me.free ? me.ps.slice(0, -1) : me.ps.slice(0, me.gi + 1))); if (!me.free) p.s[me.gi].v = o.s.g; p.s.push(s);
+    S.o[me.w] = -1; fix(p); me.hold = true; editor(me.w); change(true); me.hold = false;
+    [].forEach.call($('sr').querySelectorAll('.rs button'), function (x) { x.setAttribute('aria-pressed', x === b); }); S.t = 1; play();
   }
   // ---- 早見図 ----
   var MX = { d0: 34, dn: 34, ds: 6, yn: 41 };
@@ -271,12 +358,18 @@
     });
     if (!ps[0] || !ps[1]) return false; S.d = lim(a[0], 30, 300); S.p = ps; return true;
   }
+  function presets() { // 距離のボタン
+    var l = [['密着', 32], ['開幕', 160]], i, m;
+    for (i = 0; i < 2; i++) if ((m = jp(S.p[i].s[0].a)) && m.j[0] === 'f') [['fh', '小'], ['fm', '中'], ['fj', '通常'], ['fb', '大']].forEach(function (j) { var f = D[S.p[i].c].jumps[j[0]].f; l.push([(i + 1) + 'Pの' + j[1] + 'ジャンプで密着', Math.min(300, Math.floor(f[f.length - 1][1] / 256) + 32)]); });
+    $('dp').innerHTML = l.map(function (x) { return '<button type="button" data-d="' + x[1] + '" aria-pressed="' + (x[1] === S.d) + '">' + x[0] + '<small>' + x[1] + '</small></button>'; }).join('');
+  }
   function change(keep) {
     calc(); S.t = R.res || !R.ev.length ? N : R.ev[R.ev.length - 1].t; if (!R.res && !R.ev.length) S.t = 1;
     $('d').value = S.d; $('dv').textContent = S.d + 'ドット' + (S.d === 160 ? '（開幕の距離）' : ''); story(); draw(); history.replaceState(null, '', '#' + enc());
+    if (!(F && F.hold)) { F = null; $('sr').innerHTML = ''; } $('sg').textContent = sbtn(); margin(); presets();
     clearTimeout(change.q); change.q = setTimeout(mkmap, 250); drawmap(); if (!keep) { qedit(0); qedit(1); } qdraw();
   }
-  function load(h) { if (!dec(h)) return false; var l = S.p[1].s; $('mx').value = /^g/.test(l[l.length - 1].a) ? '0' : '1'; editor(0); editor(1); change(); return true; }
+  function load(h) { if (!dec(h)) return false; var l = S.p[1].s; $('mx').value = /^g/.test(l[l.length - 1].a) ? '0' : '1'; S.o = [-1, -1]; editor(0); editor(1); change(); return true; }
   function bind() {
     EX.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.textContent = x[0]; b.onclick = function () { load(x[1]); S.t = 1; play(); $('vd').scrollIntoView({ block: 'nearest' }); }; $('ex').appendChild(b); });
     [0, 1].forEach(function (i) { ['input', 'change', 'click'].forEach(function (t) { $('e' + i).addEventListener(t, onEdit); if (t !== 'click') $('q' + i).addEventListener(t, qon); }); });
@@ -289,7 +382,8 @@
       var b = this, u = location.href, ok = function () { b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = 'この組み合わせのリンクをコピー'; }, 1600); };
       if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, function () { window.prompt('リンク', u); }); else window.prompt('リンク', u);
     };
-    $('mx').onchange = function () { mkmap(); drawmap(); }; $('mapsec').ontoggle = function () { mkmap(); drawmap(); }; $('still').ontoggle = qdraw;
+    $('mx').onchange = function () { F = null; $('sr').innerHTML = ''; $('sg').textContent = sbtn(); margin(); mkmap(); drawmap(); };
+    $('mgc').onclick = $('mgl').onclick = setW; $('sg').onclick = seek; $('sr').onclick = choose; $('dp').onclick = function (e) { var b = e.target.closest('button'); if (b) { S.d = +b.dataset.d; change(true); } }; $('mapsec').ontoggle = function () { mkmap(); drawmap(); }; $('still').ontoggle = qdraw;
     $('mp').onclick = function (e) {
       var q = geo(), b = this.getBoundingClientRect(), x = Math.floor((e.clientX - b.left - q.l) / q.cw), y = Math.floor((e.clientY - b.top - q.t) / q.ch), w = +$('mx').value, p = S.p[w].s, s = p[p.length - 1];
       if (x < 0 || y < 0 || x >= MX.dn || y >= MX.yn) return; S.d = MX.d0 + x * MX.ds; s.w = y; s.x = 0; editor(w); change(true); $('cv').scrollIntoView({ block: 'nearest' });
